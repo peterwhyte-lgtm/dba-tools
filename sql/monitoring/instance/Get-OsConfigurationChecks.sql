@@ -7,6 +7,7 @@ Purpose     : DMV-accessible OS and hardware configuration checks: Lock Pages in
               Pair with Test-OsConfiguration.ps1 for power plan and page file checks.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/)
 Requires    : VIEW SERVER STATE
+Notes       : Physical cores = socket_count x cores_per_socket (SQL Server 2016 SP2+).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -33,8 +34,9 @@ cfg AS (
 )
 SELECT
     osi.cpu_count AS logical_cpu_count,
-    osi.cpu_count / NULLIF(osi.hyperthread_ratio, 0) AS physical_cpu_count,
+    osi.socket_count AS sockets,
     osi.cores_per_socket,
+    osi.socket_count * osi.cores_per_socket AS physical_core_count,
     n.numa_node_count,
     n.online_schedulers AS sql_online_schedulers,
     os_off.offline_count AS sql_offline_schedulers,
@@ -45,9 +47,9 @@ SELECT
         ELSE 'OK'
     END AS scheduler_status,
     CASE
-        WHEN n.numa_node_count > (osi.cpu_count / NULLIF(osi.hyperthread_ratio, 0))
+        WHEN n.numa_node_count > osi.socket_count
         THEN 'INFO - soft-NUMA active (' + CAST(n.numa_node_count AS VARCHAR) +
-             ' SQL NUMA nodes vs ' + CAST(osi.cpu_count / NULLIF(osi.hyperthread_ratio, 0) AS VARCHAR) + ' sockets)'
+             ' SQL NUMA nodes vs ' + CAST(osi.socket_count AS VARCHAR) + ' sockets)'
         WHEN n.numa_node_count = 1 AND osi.cpu_count > 8
         THEN 'INFO - single NUMA node with ' + CAST(osi.cpu_count AS VARCHAR) +
              ' CPUs; consider soft-NUMA for NUMA-aware memory allocation'

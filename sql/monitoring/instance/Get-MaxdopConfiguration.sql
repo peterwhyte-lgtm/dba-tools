@@ -4,6 +4,7 @@ Category    : configuration-and-environment
 Purpose     : Show MAXDOP and cost threshold settings alongside current CPU topology.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-maxdop-configuration/)
 Requires    : VIEW SERVER STATE
+Notes       : Physical cores = socket_count x cores_per_socket (SQL Server 2016 SP2+).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -31,8 +32,9 @@ SELECT
     (SELECT value_in_use FROM sys.configurations WHERE name = 'max degree of parallelism')     AS maxdop,
     (SELECT value_in_use FROM sys.configurations WHERE name = 'cost threshold for parallelism') AS cost_threshold_for_parallelism,
     osi.cpu_count                                                                               AS logical_cpu_count,
-    osi.hyperthread_ratio,
-    osi.cpu_count / osi.hyperthread_ratio                                                       AS physical_cpu_count,
+    osi.socket_count                                                                            AS sockets,
+    osi.cores_per_socket,
+    osi.socket_count * osi.cores_per_socket                                                     AS physical_core_count,
     osi.scheduler_count                                                                         AS online_schedulers,
     osi.numa_node_count,
     osi.cpu_count / NULLIF(osi.numa_node_count, 0)                                              AS logical_cpus_per_numa_node,

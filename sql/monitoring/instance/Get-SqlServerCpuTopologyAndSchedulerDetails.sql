@@ -4,6 +4,8 @@ Category    : configuration-and-environment
 Purpose     : CPU topology, NUMA layout, scheduler summary, and parallelism configuration in one row.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/)
 Requires    : VIEW SERVER STATE
+Notes       : Physical cores = socket_count x cores_per_socket (SQL Server 2016 SP2+).
+              hyperthread_ratio is logical processors per socket, not a core count.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -15,9 +17,9 @@ SELECT
     SERVERPROPERTY('ProductVersion') AS sql_version,
     osi.cpu_count AS logical_cpu_count,
     osi.hyperthread_ratio,
-    osi.cpu_count / osi.hyperthread_ratio AS physical_cpu_count,
     osi.socket_count AS sockets,
     osi.cores_per_socket,
+    osi.socket_count * osi.cores_per_socket AS physical_core_count,
     osi.numa_node_count,
     osi.scheduler_count AS online_schedulers,
     osi.scheduler_total_count AS total_schedulers,
