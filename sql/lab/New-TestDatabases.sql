@@ -43,21 +43,26 @@ BEGIN
 
             DECLARE @DataLogical SYSNAME = NULL;
             DECLARE @LogLogical  SYSNAME = NULL;
+            DECLARE @DataNowMB   INT = NULL;
+            DECLARE @LogNowMB    INT = NULL;
 
-            SELECT @DataLogical = mf.name FROM sys.master_files mf
+            -- A new database starts as a copy of model, so its files can already be larger
+            -- than the sizes above. MODIFY FILE can only grow a file (Msg 5039 otherwise),
+            -- so each file is only grown when it is smaller than the target.
+            SELECT @DataLogical = mf.name, @DataNowMB = mf.size / 128 FROM sys.master_files mf
             WHERE mf.database_id = DB_ID(@Name) AND mf.type_desc = 'ROWS';
 
-            SELECT @LogLogical = mf.name FROM sys.master_files mf
+            SELECT @LogLogical = mf.name, @LogNowMB = mf.size / 128 FROM sys.master_files mf
             WHERE mf.database_id = DB_ID(@Name) AND mf.type_desc = 'LOG';
 
-            IF @DataLogical IS NOT NULL
+            IF @DataLogical IS NOT NULL AND @DataNowMB < @DataSizeMB
             BEGIN
                 SET @SQL = N'ALTER DATABASE [' + @Name + N'] MODIFY FILE (NAME = N''' + @DataLogical
                     + ''', SIZE = ' + CAST(@DataSizeMB AS NVARCHAR(10)) + N'MB);';
                 EXEC sp_executesql @SQL;
             END
 
-            IF @LogLogical IS NOT NULL
+            IF @LogLogical IS NOT NULL AND @LogNowMB < @LogSizeMB
             BEGIN
                 SET @SQL = N'ALTER DATABASE [' + @Name + N'] MODIFY FILE (NAME = N''' + @LogLogical
                     + ''', SIZE = ' + CAST(@LogSizeMB AS NVARCHAR(10)) + N'MB);';
