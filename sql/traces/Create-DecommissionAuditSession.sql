@@ -1,9 +1,8 @@
 /*
 Script Name : Create-DecommissionAuditSession
 Category    : traces
-Purpose     : Creates an Extended Events session that captures all T-SQL batch, RPC, successful login, and failed login activity
-              against a specific database (or all databases). Use before decommissioning or retiring a database to prove zero usage.
-              Run for at least 5–7 business days to catch batch jobs and end-of-period activity.
+Purpose     : Creates an Extended Events session capturing batch, RPC and login activity (successful and
+              failed) on one database or all, to prove a database is unused before decommissioning it.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-create-decommission-audit-session/)
 Requires    : ALTER ANY EVENT SESSION, VIEW SERVER STATE
 */
@@ -11,7 +10,7 @@ Requires    : ALTER ANY EVENT SESSION, VIEW SERVER STATE
 -- IMPACT:Low
 SET NOCOUNT ON;
 
-/* ── Configuration — edit these before running ───────────────────────────── */
+/* ── Configuration: edit these before running ────────────────────────────── */
 DECLARE @SessionName NVARCHAR(128) = N'DecommissionAudit';
 DECLARE @DatabaseName NVARCHAR(128) = N''; /* target database; blank = all databases (high volume on busy servers) */
 DECLARE @TraceFolder NVARCHAR(260) = N'D:\SQLTrace';
@@ -19,10 +18,7 @@ DECLARE @TraceFolder NVARCHAR(260) = N'D:\SQLTrace';
 DECLARE @MaxFileMB INT = 100; /* max size per .xel file in MB */
 DECLARE @MaxFiles INT = 14; /* number of rollover files; oldest is overwritten first */
 DECLARE @RetentionDays INT = 7;
-    /* SQL Server 2025+ (v17+) only: session auto-stops after this many days.
-       On older versions this has no effect — the session runs until you stop
-       it manually. Run for at least 5–7 business days to catch batch jobs
-       and end-of-period processing. */
+    /* SQL Server 2025+ only: auto-stops after this many days; older versions run until stopped. */
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 DECLARE @ProductMajorVersion INT = CAST(SERVERPROPERTY('ProductMajorVersion') AS INT);
@@ -31,7 +27,7 @@ DECLARE @ProductMajorVersion INT = CAST(SERVERPROPERTY('ProductMajorVersion') AS
 DECLARE @FilePathRaw NVARCHAR(260) = @TraceFolder + N'\' + @SessionName + N'.xel';
 DECLARE @FilePathEsc NVARCHAR(522) = REPLACE(@FilePathRaw, N'''', N'''''');
 
-/* Database filter — applied to batch and RPC events; login events are server-level */
+/* Database filter: batch and RPC events only; login events are server-level */
 DECLARE @dbFilter NVARCHAR(500) = N'';
 IF @DatabaseName <> N''
     SET @dbFilter = N'WHERE sqlserver.database_name = N''' + REPLACE(@DatabaseName, N'''', N'''''') + N'''';
@@ -40,8 +36,7 @@ DECLARE @sql NVARCHAR(MAX);
 
 IF EXISTS (SELECT 1 FROM sys.server_event_sessions WHERE name = @SessionName)
 BEGIN
-    /* STOP only if it is actually running - ALTER ... STATE = STOP on an already
-       stopped session raises Msg 25704 and prints a red error over a successful run */
+    /* STOP only if running: stopping a stopped session raises Msg 25704 */
     IF EXISTS (SELECT 1 FROM sys.dm_xe_sessions WHERE name = @SessionName)
     BEGIN
         SET @sql = N'ALTER EVENT SESSION ' + QUOTENAME(@SessionName) + N' ON SERVER STATE = STOP;';
@@ -52,7 +47,7 @@ BEGIN
     PRINT 'Existing session ' + @SessionName + ' stopped and dropped.';
 END;
 
-/* Build WITH clause — MAX_DURATION is SQL Server 2025+ (v17+) only */
+/* Build WITH clause: MAX_DURATION is SQL Server 2025+ (v17+) only */
 DECLARE @WithClause NVARCHAR(500) =
     N'WITH (
     MAX_DISPATCH_LATENCY = 15 SECONDS,

@@ -1,15 +1,10 @@
 /*
 Script Name : Get-XeSessionActivity
 Category    : traces
-Purpose     : Reads and summarises Extended Events file target data for a named session.
-              Returns unique caller combinations (login, hostname, app, database) with occurrence counts and time range.
-              Primary use: reviewing DecommissionAudit or LoginActivity session output to determine if a database or server is still in active use.
+Purpose     : Summarises a named Extended Events session's file target: one row per unique caller
+              (login, hostname, app, database) with occurrence counts and time range.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-xe-session-activity/)
 Requires    : VIEW SERVER STATE, read access to the XE output folder
-Notes       : Windows path handling (backslash split); adjust the separator for a Linux
-              file target. Large captures take real time to shred - a full 14-file rollover
-              set at the Create scripts' defaults exceeded a 10-minute query timeout on the
-              lab; archive old .xel files first if you only need the current window.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -35,7 +30,7 @@ WHERE s.name = @SessionName
 
 IF @FilePath IS NULL
 BEGIN
-    /* Session stopped but definition still exists — get path from session fields */
+    /* Session stopped but still defined: get the path from the session fields */
     SELECT @FilePath = CONVERT(NVARCHAR(500), f.value)
     FROM sys.server_event_sessions ses
     JOIN sys.server_event_session_targets t ON t.event_session_id = ses.event_session_id
@@ -73,8 +68,7 @@ DECLARE @Pattern NVARCHAR(500) = @Folder + N'\' + @SessionName + N'*.xel';
 )
 SELECT
     event_name,
-    /* An action that was collected but empty comes back as '', not NULL, so a plain
-       COALESCE never falls through - NULLIF makes both forms behave the same */
+    /* Empty actions come back as '', not NULL; NULLIF treats both the same */
     COALESCE(NULLIF(database_name, N''), '(server-level)') AS database_name,
     COALESCE(NULLIF(nt_username, N''), NULLIF(username, N''), N'(unknown)') AS login_name,
     client_hostname,
