@@ -16,6 +16,23 @@ Each entry: what was observed, why it matters, what the fix looks like.
 
 ## Open
 
+### `explain_wait` answer points at a causes list it never returned
+
+**Observed 2026-11-20** (0.3.1, datasets 2026-10-06), during a health triage of HPAI01 where
+RESOURCE_SEMAPHORE was 95.6% of wait time. `explain_wait("RESOURCE_SEMAPHORE")` returned the
+verdict and a "What to do" paragraph that says *"it matches the causes above: fix the query
+first..."* and ends in a dangling `STEP 1`. No causes section came back, and no step list
+either. The "When to ignore" field the tool description promises was also missing.
+
+Why it matters: the caller gets "WORTH INVESTIGATING" and a link, but no diagnosis to work
+with. That is the part an agent would actually use in a report, so it falls back to recalled
+knowledge, which is exactly what the server exists to prevent.
+
+Fix: the field extraction is probably cutting the write-up at the first heading inside
+"What to do". Return the causes and the numbered steps, or trim the cross-reference so the
+excerpt can be read without the page. Re-test against the other wait types whose write-ups
+use numbered steps.
+
 ### ~~`check_build` hedges on a train it can already identify~~ — WITHDRAWN
 
 **Withdrawn 2026-08-19.** Raised against 0.2.0 and wrong. The 0.2.1 entry in `CHANGELOG.md`

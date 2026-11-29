@@ -386,6 +386,14 @@ Add `HealthCheck : Yes` (after `Requires`) to any script that runs as part of `I
   file's `max_size` of 268435456 pages, which reads as 2097152.00 MB) gets decoded in the query, not
   explained away in the post. If the post needs a paragraph to excuse a value, fix the query.
 
+### Script-testing lessons (lifted 2026-10-25 from the archived PROMPT-SCRIPT-TESTING-AND-COVERAGE.md)
+
+- **A version guard cannot protect a static column reference.** The whole batch binds before any `IF` runs, so the friendly message never prints. Missing objects defer, missing columns do not. Feature-detect with `COL_LENGTH(...) IS NULL` and keep the guarded query in dynamic SQL (worked examples `Get-MemoryGrantSpills`, `Get-CdcAndChangeTracking`).
+- **`SET NOEXEC ON` (compiles and binds), not `SET PARSEONLY ON`, is the bind check.** It still cannot reach dynamic SQL over absent objects.
+- **A script that "passes" without a required permission may silently return fewer rows** (`Get-ActiveXeSessions`: 3 rows with, 0 without, no error). Never loosen a `Requires:` line on that basis.
+- **`export-mcp-data.py` re-derives from the WORKING TREE, not HEAD.** Never regenerate datasets on top of another session's half-finished edits; `git log` before assuming HEAD; commit only what you touched. `live-final.json` can be rewritten mid-session by another process (re-run, do not debug).
+- **Open conflict with the single-result-set rule:** `Get-PerfmonDelta`, `Get-LinkedServerAndJobInventory` and `Get-IndexFragmentationAcrossDatabases` return several result sets. Move the scripts or relax the invariant (Peter's call, tracked in the internals tasks).
+
 ## Adding new scripts
 
 New SQL script: `sql/<category>/<subfolder>/Get-Something.sql` (or `sql/<category>/Get-Something.sql` if it belongs at the category root).

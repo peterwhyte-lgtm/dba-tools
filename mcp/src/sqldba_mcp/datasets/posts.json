@@ -10,6 +10,11 @@
   "url": "https://sqldba.blog/applying-data-retention-safely-in-sql-server/"
  },
  {
+  "title": "Attach a SQL Server Database Without a Log File",
+  "lead": "FOR ATTACH_REBUILD_LOG brings a cleanly shut down database back from the.mdf alone, with a 504 KB log, SIMPLE recovery and a broken backup chain. Msg 1813 when the shutdown was not clean.",
+  "url": "https://sqldba.blog/attach-a-sql-server-database-without-a-log-file/"
+ },
+ {
   "title": "Azure Data Studio Is Retired: What Replaces Each Job It Did",
   "lead": "Azure Data Studio was retired on 28 February 2026. Where each job it did lives now: SSMS 22 for administration, VS Code with the MSSQL extension for Mac, Linux and notebooks, and how to bring your connections across.",
   "url": "https://sqldba.blog/azure-data-studio-retired-what-replaces-it/"
@@ -90,12 +95,12 @@
   "url": "https://sqldba.blog/dba-scripts-collect-blocking-and-deadlock-events/"
  },
  {
-  "title": "DBA Scripts: Collect Capacity and Temp DB Baselines",
+  "title": "DBA Scripts: Collect TempDB Space, VLF Count and Database Growth Baselines",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-collect-capacity-and-temp-db-baselines/"
  },
  {
-  "title": "DBA Scripts: Collect Health and Configuration Baselines",
+  "title": "DBA Scripts: Collect AG Health, Index Fragmentation, Query Store and Error Log Baselines",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-collect-health-and-configuration-baselines/"
  },
@@ -900,6 +905,11 @@
   "url": "https://sqldba.blog/github-copilot-tools-skills-mcp-ssms/"
  },
  {
+  "title": "Grant VIEW DATABASE PERFORMANCE STATE in SQL Server",
+  "lead": "VIEW DATABASE PERFORMANCE STATE is database scoped: check a login across every database, grant it, and know which DMVs still need the server permission.",
+  "url": "https://sqldba.blog/grant-view-database-performance-state-in-sql-server/"
+ },
+ {
   "title": "Grant VIEW SERVER STATE in SQL Server",
   "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
   "url": "https://sqldba.blog/grant-view-server-state-in-sql-server/"
@@ -1040,6 +1050,11 @@
   "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
  },
  {
+  "title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "lead": "CONVENTIONAL in sql_memory_model_desc means the service account does not hold Lock Pages in Memory. How to check it, when error 17890 says Windows is paging SQL Server out, why max server memory comes first, and how to grant it.",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
   "title": "Locked Out of SQL Server: Regain Sysadmin When Nobody Has It",
   "lead": "Nobody has sysadmin, sa is disabled or its password is gone, and the instance is still running. The supported recovery is single-user mode, and it needs local admin on the box, not a SQL permission.",
   "url": "https://sqldba.blog/locked-out-of-sql-server-regain-sysadmin/"
@@ -1053,6 +1068,11 @@
   "title": "Login Failed or Permission Denied in SQL Server",
   "lead": "A router for every SQL Server login and permission failure. Find your error number, read the real 18456 state from the ERRORLOG, and go straight to the page that owns the fix.",
   "url": "https://sqldba.blog/login-failed-or-permission-denied/"
+ },
+ {
+  "title": "Move a Table to Another Schema in SQL Server",
+  "lead": "ALTER SCHEMA TRANSFER moves a table in one statement and drops every permission on it. What to script first, what blocks it (Msg 15348, 15151), and how to rename a schema.",
+  "url": "https://sqldba.blog/move-a-table-to-another-schema-in-sql-server/"
  },
  {
   "title": "msdb Is Growing: Purge Backup, Job and Mail History Safely",
@@ -1238,6 +1258,11 @@
   "title": "Conversion Failed When Converting the varchar Value to Data Type int (Error 245)",
   "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
   "url": "https://sqldba.blog/sql-server-conversion-failed-245/"
+ },
+ {
+  "title": "Could Not Find Stored Procedure (Error 2812)",
+  "lead": "Could not find stored procedure: the wrong database, the missing schema, and the name SQL Server actually looked for, with a query that finds it anywhere.",
+  "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
  },
  {
   "title": "CREATE DATABASE Permission Denied (Error 262)",

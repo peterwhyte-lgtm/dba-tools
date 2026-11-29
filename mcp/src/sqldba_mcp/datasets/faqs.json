@@ -36,6 +36,30 @@
   "url": "https://sqldba.blog/add-a-filegroup-to-a-sql-server-database/"
  },
  {
+  "question": "Can I just detach and re-attach to shrink a huge log?",
+  "answer": "Do not. It works on a clean database, but it breaks the backup chain, switches the recovery model, and the file permissions set on detach can leave you unable to attach the files again. Fix the reason the log grew instead.",
+  "post_title": "Attach a SQL Server Database Without a Log File",
+  "url": "https://sqldba.blog/attach-a-sql-server-database-without-a-log-file/"
+ },
+ {
+  "question": "The 1813 message mentions read-only. Does a read-only database always fail?",
+  "answer": "Not on SQL Server 2025: a database set READ_ONLY and then detached attached with a new log, and came back read-write. The shutdown state is what decides it.",
+  "post_title": "Attach a SQL Server Database Without a Log File",
+  "url": "https://sqldba.blog/attach-a-sql-server-database-without-a-log-file/"
+ },
+ {
+  "question": "Why is my database in SIMPLE recovery after the attach?",
+  "answer": "Rebuilding the log switched it every time it was tested on SQL Server 2025: in as FULL, out as SIMPLE. Set it back with ALTER DATABASE... SET RECOVERY FULL and take a full backup.",
+  "post_title": "Attach a SQL Server Database Without a Log File",
+  "url": "https://sqldba.blog/attach-a-sql-server-database-without-a-log-file/"
+ },
+ {
+  "question": "Will I lose data with ATTACH_REBUILD_LOG?",
+  "answer": "Not after a clean shutdown: everything was already in the data file, and the test database came back with every row. What you lose is the backup chain, the log size and the recovery model, which is why the full backup afterwards matters.",
+  "post_title": "Attach a SQL Server Database Without a Log File",
+  "url": "https://sqldba.blog/attach-a-sql-server-database-without-a-log-file/"
+ },
+ {
   "question": "Can I still download Azure Data Studio?",
   "answer": "Microsoft keeps the last build as an unsupported archive. Use it to recover a setting or a notebook, not as a daily tool.",
   "post_title": "Azure Data Studio Is Retired: What Replaces Each Job It Did",
@@ -332,25 +356,25 @@
  {
   "question": "The VLF Count and Database Growth tables don't have a timestamp I can filter on, how do I see history?",
   "answer": "Query the paired VlfCountHistory / DatabaseGrowthHistory tables instead, system versioning writes every prior state there automatically. The Current tables intentionally hold only the latest row per key.",
-  "post_title": "DBA Scripts: Collect Capacity and Temp DB Baselines",
+  "post_title": "DBA Scripts: Collect TempDB Space, VLF Count and Database Growth Baselines",
   "url": "https://sqldba.blog/dba-scripts-collect-capacity-and-temp-db-baselines/"
  },
  {
   "question": "Why does comparing a sys.databases column against my own table throw a collation error?",
   "answer": "sys.databases.name (and several other catalog view columns) use a fixed system collation regardless of your server's actual default collation. Any comparison against an ordinary table column, which uses the database's real default collation, can conflict. Add COLLATE DATABASE_DEFAULT to the catalog-sourced column to resolve it.",
-  "post_title": "DBA Scripts: Collect Capacity and Temp DB Baselines",
+  "post_title": "DBA Scripts: Collect TempDB Space, VLF Count and Database Growth Baselines",
   "url": "https://sqldba.blog/dba-scripts-collect-capacity-and-temp-db-baselines/"
  },
  {
   "question": "My table creates fine despite the \"maximum key length\" warning, do I actually need to fix it?",
-  "answer": "Yes. The warning means the table works today and can fail on a future insert once a specific combination of long values occurs, exactly the kind of bug that surfaces at the worst possible moment. Narrow the key columns or switch to a surrogate key before relying on the table in production.",
-  "post_title": "DBA Scripts: Collect Health and Configuration Baselines",
+  "answer": "Yes. A \"maximum key length\" warning at table creation is not something to dismiss because the CREATE TABLE succeeded. It's a deferred failure waiting for the right (or wrong) data: the table works today and can fail on a future insert once a specific combination of long values occurs, exactly the kind of bug that surfaces at the worst possible moment. Treat it the same as an error and fix the key design before deploying: narrow the key columns or switch to a surrogate key.",
+  "post_title": "DBA Scripts: Collect AG Health, Index Fragmentation, Query Store and Error Log Baselines",
   "url": "https://sqldba.blog/dba-scripts-collect-health-and-configuration-baselines/"
  },
  {
-  "question": "Why does the AG Health collector return zero rows on my instance?",
-  "answer": "Either no Availability Group is configured (the honest, correct result on a standalone instance), or the SQL Agent job hasn't run yet. Check sys.availability_groups directly to confirm which case applies.",
-  "post_title": "DBA Scripts: Collect Health and Configuration Baselines",
+  "question": "Why does the AG Health collector show only a NO_AG row on my instance?",
+  "answer": "No Availability Group is configured, so the job writes one NO_AG sentinel row and stops, the honest, correct result on a standalone instance. An empty table means the SQL Agent job hasn't run yet. Check sys.availability_groups directly to confirm which case applies.",
+  "post_title": "DBA Scripts: Collect AG Health, Index Fragmentation, Query Store and Error Log Baselines",
   "url": "https://sqldba.blog/dba-scripts-collect-health-and-configuration-baselines/"
  },
  {
@@ -883,7 +907,7 @@
  },
  {
   "question": "Is OK - SYNCHRONIZED enough for an automatic failover?",
-  "answer": "No. It covers the data: a synchronous-commit SYNCHRONIZED secondary can fail over without data loss. Automatic failover also needs the primary and this replica both set to AUTOMATIC, the cluster to have quorum, and the failure to meet the AG\u2019s failover condition level ( MS Docs ). For the cluster\u2019s own view, is_failover_ready in sys.dm_hadr_database_replica_cluster_states is 1 when the database is marked as synchronized in the cluster and ready for a failover, and 0 when it is not.",
+  "answer": "No. It covers the data: a synchronous-commit SYNCHRONIZED secondary can fail over without data loss, and the label adds automatic only when this replica\u2019s failover mode is AUTOMATIC. Automatic failover also needs the primary set to AUTOMATIC, the cluster to have quorum, and the failure to meet the AG\u2019s failover condition level ( MS Docs ). For the cluster\u2019s own view, is_failover_ready in sys.dm_hadr_database_replica_cluster_states is 1 when the database is marked as synchronized in the cluster and ready for a failover, and 0 when it is not.",
   "post_title": "DBA Scripts: Get AG Failover Readiness and Readable Secondary Usage",
   "url": "https://sqldba.blog/dba-scripts-get-ag-failover-readiness-and-readable-secondary-usage/"
  },
@@ -1537,7 +1561,7 @@
  },
  {
   "question": "days_since_full is NULL. Is that the same as WARN:never-backed-up?",
-  "answer": "For a user database, yes, they are the same fact shown twice: no full backup means there is no date to count from. For a system database it is neither, because the backup checks only apply to database_id > 4. That is why master and msdb can show an empty backup date and a blank notes column at the same time.",
+  "answer": "For a user database, master, model or msdb, yes, they are the same fact shown twice: no full backup means there is no date to count from. The exceptions are tempdb and database snapshots. Neither can be backed up, so an empty backup date there is expected and the notes column stays blank.",
   "post_title": "DBA Scripts: Get Database Summary",
   "url": "https://sqldba.blog/dba-scripts-get-database-summary/"
  },
@@ -2268,6 +2292,12 @@
   "url": "https://sqldba.blog/dba-scripts-get-missing-indexes/"
  },
  {
+  "question": "How does sql_text work for a sleeping session?",
+  "answer": "A sleeping session has no request to read, so the script falls back to most_recent_sql_handle in sys.dm_exec_connections, the last batch the connection sent. It can still be NULL for a system session with no client connection, or when the plan cache has already dropped that text.",
+  "post_title": "DBA Scripts: Get Open Transactions",
+  "url": "https://sqldba.blog/dba-scripts-get-open-transactions/"
+ },
+ {
   "question": "Is it safe to just kill a session with a long-open transaction?",
   "answer": "Confirm what it\u2019s doing first. A long-running but legitimate operation (a large batch load, an index rebuild) will roll back if killed, which can take as long as the operation itself did to reach that point. Killing is the right call for a genuinely forgotten or stuck transaction, not a default first response.",
   "post_title": "DBA Scripts: Get Open Transactions",
@@ -2280,14 +2310,8 @@
   "url": "https://sqldba.blog/dba-scripts-get-open-transactions/"
  },
  {
-  "question": "Why does sql_text show NULL for some rows?",
-  "answer": "SQL text is only available for a session with a currently active request. A session that\u2019s sleeping with an open transaction already finished its last statement, the transaction itself is just still open, so there\u2019s no current request to read text from.",
-  "post_title": "DBA Scripts: Get Open Transactions",
-  "url": "https://sqldba.blog/dba-scripts-get-open-transactions/"
- },
- {
   "question": "Can a Windows group be orphaned, not just a user?",
-  "answer": "Yes, and it is the version most likely to be missed. A WINDOWS_GROUP user orphans when the group is deleted and recreated, or when the database comes from another domain, and the result is that every member loses access at once while no individual login looks wrong. The script reports group orphans alongside user orphans and labels them in user_type.",
+  "answer": "Yes, and it is the version most likely to be missed. A WINDOWS_GROUP user orphans when the group is deleted and recreated, or when the database comes from another domain, and the result is that every member loses access at once while no individual login looks wrong. The script reports group orphans alongside user orphans and labels them in user_type. On a server with Windows group logins they read CHECK rather than ORPHANED, because members may still get in through another group.",
   "post_title": "DBA Scripts: Get Orphaned Users",
   "url": "https://sqldba.blog/dba-scripts-get-orphaned-users/"
  },
@@ -2322,8 +2346,8 @@
   "url": "https://sqldba.blog/dba-scripts-get-os-and-hardware-info/"
  },
  {
-  "question": "Why does hyperthread_ratio show 1 with no hyperthreading?",
-  "answer": "hyperthread_ratio is the ratio of logical to physical schedulers, 1 means each logical CPU maps to its own physical core, no hyperthreading in effect. A value of 2 would mean each physical core presents two logical CPUs.",
+  "question": "Why is hyperthread_ratio not in the output?",
+  "answer": "It is logical CPUs per socket, not threads per core, so it reads 8 on a 4-core hyperthreaded socket. socket_count and cores_per_socket answer the question directly.",
   "post_title": "DBA Scripts: Get OS and Hardware Info",
   "url": "https://sqldba.blog/dba-scripts-get-os-and-hardware-info/"
  },
@@ -2617,7 +2641,7 @@
  },
  {
   "question": "Does this script show job step details or just the overall outcome?",
-  "answer": "Just the overall outcome. For step-by-step failure detail on jobs that have failed, review the job history directly in SSMS or extend this query to join msdb.dbo.sysjobhistory.",
+  "answer": "Just the overall outcome. For the failed step and its error message, run Get SQL Agent Job Failure Summary, which reads msdb.dbo.sysjobhistory for the last 7 days.",
   "post_title": "DBA Scripts: Get SQL Agent Job Overview",
   "url": "https://sqldba.blog/dba-scripts-get-sql-agent-job-overview/"
  },
@@ -3247,13 +3271,13 @@
  },
  {
   "question": "Can I roll back a CU if something breaks?",
-  "answer": "Yes, CUs uninstall from Programs and Features (or wusa ), and SQL Server drops back to the previous build after another restart. Two cautions: take backups before patching anyway, and if you raised any database compatibility level after patching, that is a separate change with its own rollback. The dry run and a test server first beat relying on rollback.",
+  "answer": "Yes, CUs uninstall from Programs and Features (or wusa ), and SQL Server drops back to the previous build after another restart. A couple of cautions: take backups before patching anyway, and if you raised any database compatibility level after patching, that is a separate change with its own rollback. The dry run and a test server first beat relying on rollback.",
   "post_title": "DBA Scripts: Patch SQL Server and Check Status",
   "url": "https://sqldba.blog/dba-scripts-patch-sql-server/"
  },
  {
   "question": "Do I need to install Cumulative Updates in order?",
-  "answer": "No. CUs are cumulative, the clue is in the name: the latest one contains every fix from all the earlier ones, so a server on CU2 goes straight to CU8 in a single install. There is no chain to walk.",
+  "answer": "No. CUs are cumulative, the clue is in the name: the latest one contains every fix from all the earlier ones, so a server on CU2 goes straight to CU10 in a single install. There is no chain to walk.",
   "post_title": "DBA Scripts: Patch SQL Server and Check Status",
   "url": "https://sqldba.blog/dba-scripts-patch-sql-server/"
  },
@@ -3870,6 +3894,48 @@
   "url": "https://sqldba.blog/github-copilot-tools-skills-mcp-ssms/"
  },
  {
+  "question": "Does VIEW SERVER STATE include it?",
+  "answer": "Yes. VIEW SERVER STATE covers VIEW SERVER PERFORMANCE STATE, which covers VIEW DATABASE PERFORMANCE STATE. A lab login with only VIEW SERVER STATE came back 1 for all three.",
+  "post_title": "Grant VIEW DATABASE PERFORMANCE STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-database-performance-state-in-sql-server/"
+ },
+ {
+  "question": "Does db_owner have it?",
+  "answer": "Yes, through CONTROL on the database, which covers VIEW DATABASE STATE and so this permission. It does not reach the server-scoped views listed above.",
+  "post_title": "Grant VIEW DATABASE PERFORMANCE STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-database-performance-state-in-sql-server/"
+ },
+ {
+  "question": "HAS_PERMS_BY_NAME says 1 but the tool still fails. Why?",
+  "answer": "The view it reads is server-scoped. Check the message: Msg 300 naming VIEW SERVER PERFORMANCE STATE means it needs the server permission, not this one.",
+  "post_title": "Grant VIEW DATABASE PERFORMANCE STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-database-performance-state-in-sql-server/"
+ },
+ {
+  "question": "Is VIEW DATABASE PERFORMANCE STATE database scoped?",
+  "answer": "Yes. It is granted to a user inside one database and only applies there. The server-level VIEW SERVER PERFORMANCE STATE covers it in every database the login has a user in.",
+  "post_title": "Grant VIEW DATABASE PERFORMANCE STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-database-performance-state-in-sql-server/"
+ },
+ {
+  "question": "Can I give it to a database role?",
+  "answer": "No. VIEW SERVER STATE is a server permission, so it goes to a login, an AD group login or a user-defined server role. A database role can only hold database permissions such as VIEW DATABASE STATE.",
+  "post_title": "Grant VIEW SERVER STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-server-state-in-sql-server/"
+ },
+ {
+  "question": "How do I see who has VIEW SERVER STATE?",
+  "answer": "Run the who has it query. It lists direct grants, the built-in server roles, CONTROL SERVER and sysadmin members in one result, says whether each one covers all of VIEW SERVER STATE or only one of the 2022 halves, and flags a DENY that cancels the grant.",
+  "post_title": "Grant VIEW SERVER STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-server-state-in-sql-server/"
+ },
+ {
+  "question": "How often do you need to grant VIEW SERVER STATE?",
+  "answer": "Rarely, and once per login per instance: when a monitoring tool, a service account or a DBA who is not sysadmin is set up, on every replica of an Availability Group because server permissions do not travel, and again if the login is dropped and recreated. Members of sysadmin never need it.",
+  "post_title": "Grant VIEW SERVER STATE in SQL Server",
+  "url": "https://sqldba.blog/grant-view-server-state-in-sql-server/"
+ },
+ {
   "question": "I granted it and nothing changed.",
   "answer": "Look for a DENY, including one inherited from a Windows group. DENY beats GRANT no matter which is more specific or which came last, for every login except a sysadmin member.",
   "post_title": "Grant VIEW SERVER STATE in SQL Server",
@@ -4200,6 +4266,60 @@
   "url": "https://sqldba.blog/installing-windows-terminal-on-windows/"
  },
  {
+  "question": "Do I grant it on every node of a cluster or availability group?",
+  "answer": "Yes. The right is assigned per Windows server, so grant it on every node and check sql_memory_model_desc after a failover, or the instance runs CONVENTIONAL on the node that missed it.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "Does Lock Pages in Memory need a restart?",
+  "answer": "Yes. SQL Server picks its memory model when the service starts, so sql_memory_model_desc stays CONVENTIONAL until the next restart.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "Does Standard edition need trace flag 845?",
+  "answer": "No. Since SQL Server 2012, Standard edition uses locked pages once the service account holds the right, and 845 must not be used.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "How do I turn it off?",
+  "answer": "Remove the service account or service SID from the Lock pages in memory policy and restart the service.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "I granted it and it still says CONVENTIONAL. Why?",
+  "answer": "Usually the service has not been restarted, the right went to a different account than service_account in sys.dm_server_services shows, or a domain Group Policy replaced the local grant.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "Should I turn Lock Pages in Memory on?",
+  "answer": "Opinion is split. Microsoft recommends it when there are signs Windows is paging SQL Server out, such as error 17890, and only after max server memory is set. Brent Ozar says probably not: SQL Server should be alone on the box with enough memory, so paging points at a sizing problem that LPIM would only hide. VMware's SQL Server guidance recommends it for tier-1 virtual machines, together with a full memory reservation. Where they agree: set max server memory first, and treat 17890 as the reason to look closer.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "When does SQL Server write error 17890?",
+  "answer": "When SQL Server detects that the working set of the process is less than 50% of its committed memory, according to the Cause section of the 17890 page on Microsoft Learn. The memory utilization figure at the end of the line is that ratio.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "Why does an instance nobody configured show LOCK_PAGES?",
+  "answer": "The built-in Local System account holds Lock pages in memory by default. Move the service to another account and the model goes back to CONVENTIONAL at the next restart unless you grant it.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
+  "question": "Will SQL Server still give memory back with LPIM on?",
+  "answer": "Yes. LPIM does not change dynamic memory management, so SQL Server still grows and shrinks within its min and max settings. What it stops is Windows paging those pages out from under it.",
+  "post_title": "Lock Pages in Memory (LPIM) in SQL Server: Check It, Enable It, and When Not To",
+  "url": "https://sqldba.blog/lock-pages-in-memory-sql-server/"
+ },
+ {
   "question": "Can I do this without an outage?",
   "answer": "No. Single-user mode is a startup option, so the instance has to be restarted into it and restarted again out of it, and in between it serves one connection. Budget two restarts plus the recovery time of your largest database. The only version of this that needs no outage is finding out at the first check that a Windows group in the sysadmin role still has a member.",
   "post_title": "Locked Out of SQL Server: Regain Sysadmin When Nobody Has It",
@@ -4294,6 +4414,24 @@
   "answer": "Because several of these errors print the words \"login failed\" after authentication has already succeeded. 4060, 4064 and 916 all mean the credentials were accepted and a database then refused the principal. If the ERRORLOG state is 38, 40 or 46, the password was never part of the story. Go to Step 3.",
   "post_title": "Login Failed or Permission Denied in SQL Server",
   "url": "https://sqldba.blog/login-failed-or-permission-denied/"
+ },
+ {
+  "question": "Can I test the move without the risk?",
+  "answer": "Run it on a restored copy, then run every procedure from the dependency list against it. A schemabound view or a missing permission shows up there rather than in production.",
+  "post_title": "Move a Table to Another Schema in SQL Server",
+  "url": "https://sqldba.blog/move-a-table-to-another-schema-in-sql-server/"
+ },
+ {
+  "question": "Do indexes and constraints move with the table?",
+  "answer": "Yes. The clustered and nonclustered indexes and the check constraint all stayed with the table in the test. Explicit permissions on it did not.",
+  "post_title": "Move a Table to Another Schema in SQL Server",
+  "url": "https://sqldba.blog/move-a-table-to-another-schema-in-sql-server/"
+ },
+ {
+  "question": "Does moving a table copy the data?",
+  "answer": "No. It is a metadata change, fast even for a large table. The wait, if any, is for the schema modification lock.",
+  "post_title": "Move a Table to Another Schema in SQL Server",
+  "url": "https://sqldba.blog/move-a-table-to-another-schema-in-sql-server/"
  },
  {
   "question": "Can I just TRUNCATE TABLE backupset?",
@@ -5202,6 +5340,30 @@
   "url": "https://sqldba.blog/sql-server-conversion-failed-245/"
  },
  {
+  "question": "Does TRY...CATCH catch error 2812?",
+  "answer": "Yes. Tested on SQL Server 2025, BEGIN TRY EXEC dbo.usp_Nope; END TRY BEGIN CATCH... END CATCH caught it with ERROR_NUMBER() 2812.",
+  "post_title": "Could Not Find Stored Procedure (Error 2812)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
+  "question": "Is it ever a permissions problem?",
+  "answer": "Not when the procedure exists. A user without EXECUTE on it got error 229, which names the object.",
+  "post_title": "Could Not Find Stored Procedure (Error 2812)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
+  "question": "It works for me and fails for the application. Why?",
+  "answer": "The application connects to a different default database, or as a user with a different default schema. Schema-qualify every call, and use a three-part name or set the database on the connection string.",
+  "post_title": "Could Not Find Stored Procedure (Error 2812)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
+  "question": "The procedure is right there in Object Explorer. Why can SQL Server not find it?",
+  "answer": "Because Object Explorer shows every database and your query runs in one. Check SELECT DB_NAME(), SCHEMA_NAME(); in the window that failed, then call it with its schema, or its full three-part name.",
+  "post_title": "Could Not Find Stored Procedure (Error 2812)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
   "question": "My application hit this, not a person. Same fix?",
   "answer": "Same fix, applied to the login in the application\u2019s connection string. Find the login name in the error output or the connection string, then use the smallest grant that fits what the application genuinely needs to do at runtime rather than what its installer needed once.",
   "post_title": "CREATE DATABASE Permission Denied (Error 262)",
@@ -5275,7 +5437,7 @@
  },
  {
   "question": "Why did my recovery model change to SIMPLE after the repair?",
-  "answer": "Rebuilding the log resets it. On the lab it went from FULL to SIMPLE. Set it back and take a full backup to start a new chain.",
+  "answer": "In our lab on SQL Server 2025 CU8 it went in as FULL and came back SIMPLE after EMERGENCY mode and REPAIR_ALLOW_DATA_LOSS. Check recovery_model_desc in sys.databases afterwards, set it back if it changed, and take a full backup to start a new chain.",
   "post_title": "Database in Recovery Pending: Cannot Be Opened (SQL Server Error 945)",
   "url": "https://sqldba.blog/sql-server-database-cannot-be-opened-945/"
  },
@@ -5473,25 +5635,25 @@
  },
  {
   "question": "Can I downgrade in place?",
-  "answer": "No. There is no supported in-place downgrade path, which is why the runbook routes you into a side-by-side migration instead.",
+  "answer": "No. Setup has no downgrade option. Microsoft documents an uninstall and reinstall with the old system databases put back, which is why the runbook routes you into a side-by-side migration instead, with the old server still running as the rollback.",
   "post_title": "SQL Server Edition Change Runbook: Upgrade and Downgrade",
   "url": "https://sqldba.blog/sql-server-edition-change-runbook/"
  },
  {
   "question": "Does an edition upgrade need an outage?",
-  "answer": "It needs a restart, so plan for one. The setup itself is usually quick; the outage is the restart and the recovery of large databases afterwards.",
+  "answer": "Yes, a short one. Setup restarts the SQL Server services to activate the new edition. The setup itself is usually quick; the outage is the restart and the recovery of large databases afterwards. On a failover cluster instance you run the edition upgrade on any single node, then restart the instance or fail it over to another node.",
   "post_title": "SQL Server Edition Change Runbook: Upgrade and Downgrade",
   "url": "https://sqldba.blog/sql-server-edition-change-runbook/"
  },
  {
   "question": "What most often blocks a Standard downgrade?",
-  "answer": "Readable secondaries, then online index rebuilds hiding inside maintenance plans. TDE belongs on that list only if you are on SQL Server 2017 or earlier, because it moved to Standard in 2019. The last one is quiet: nothing fails until the next maintenance run.",
+  "answer": "Readable secondaries, then online index rebuilds hiding inside maintenance plans. TDE belongs on that list only if the target is SQL Server 2017 or earlier, because it moved to Standard in 2019, and Resource Governor only if the target is 2022 or earlier. The online rebuilds are the quiet one: nothing fails until the next maintenance run.",
   "post_title": "SQL Server Edition Change Runbook: Upgrade and Downgrade",
   "url": "https://sqldba.blog/sql-server-edition-change-runbook/"
  },
  {
   "question": "Will Enterprise features turn on automatically after upgrading?",
-  "answer": "No. The upgrade removes the restriction, it does not configure anything. Compression, online rebuilds and the availability features all still need someone to enable them.",
+  "answer": "No. The upgrade removes the restriction, it does not configure anything. Online index rebuilds, readable secondaries and full availability groups all still need someone to set them up.",
   "post_title": "SQL Server Edition Change Runbook: Upgrade and Downgrade",
   "url": "https://sqldba.blog/sql-server-edition-change-runbook/"
  },
@@ -5695,13 +5857,13 @@
  },
  {
   "question": "How do I know which config values are non-default?",
-  "answer": "Compare value with value_in_use in sys.configurations, and treat every difference as a question rather than a fault. Somebody set it deliberately, and finding out why is part of taking the server on.",
+  "answer": "sys.configurations has no default column, and value against value_in_use only shows changes still waiting on RECONFIGURE or a restart, as in step 3. For the settings that matter, Get Instance Configuration Score checks each one and says PASS, WARN or FAIL. Treat every surprise as a question rather than a fault: somebody set it deliberately, and finding out why is part of taking the server on.",
   "post_title": "The First Hour on a SQL Server You Have Never Seen",
   "url": "https://sqldba.blog/sql-server-first-hour-unfamiliar-instance/"
  },
  {
   "question": "Is there anything worth changing on day one?",
-  "answer": "Rarely. The exception is something actively dangerous and reversible, such as a backup job that has been failing silently. Even then, fix the job rather than the schema.",
+  "answer": "Rarely. The exception is something actively dangerous and reversible, such as a backup job that has been failing silently. Even then, fix the job rather than the schema. Get SQL Agent Job Failure Summary shows what has failed in the last 7 days.",
   "post_title": "The First Hour on a SQL Server You Have Never Seen",
   "url": "https://sqldba.blog/sql-server-first-hour-unfamiliar-instance/"
  },
@@ -6313,7 +6475,7 @@
  },
  {
   "question": "My RESOURCE_SEMAPHORE waits look enormous. Is that the cause?",
-  "answer": "Check the total against instance uptime before concluding anything. Measured while writing this post: 216 waits totalling over 18 hours on an instance up for 24 hours, with a single wait recorded at 8 hours. Both numbers were artifacts of parallel accumulation and a host that had been suspended. Take a delta over a window you choose, or read the live DMVs instead.",
+  "answer": "Check the total against uptime and against what is queued right now. In the capture above the total was small, 3 waits adding up to about 54 seconds, 0.1% of uptime, with 0 grants pending and 0 requests waiting. The reading works the same way when the total is hours. A cumulative total shows it happened at some point since startup, not that it is happening. Take a delta over a window you choose, or read the live DMVs instead.",
   "post_title": "Insufficient System Memory and Memory Grant Timeouts (Errors 701 and 8645)",
   "url": "https://sqldba.blog/sql-server-memory-errors-701-8645/"
  },
@@ -6337,7 +6499,7 @@
  },
  {
   "question": "Can I add replicas running a newer SQL Server version?",
-  "answer": "For a rolling upgrade the direction matters: you upgrade secondaries first, then fail over. What you cannot do is leave a mixed-version AG running as a permanent state.",
+  "answer": "Only as a rolling upgrade: secondaries first, then fail over. Microsoft does not support a mixed-version AG outside that window, and once the newer replica is primary it can no longer ship log to the older ones, so failing back means upgrading them first ( upgrading availability group replicas ).",
   "post_title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
@@ -6350,6 +6512,12 @@
  {
   "question": "How do I know synchronisation is really finished?",
   "answer": "Look at the redo queue on the secondary rather than at a green health icon. Data that has arrived but not been applied is exactly the data that extends your failover time.",
+  "post_title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
+  "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
+ },
+ {
+  "question": "What if the new servers are in a different cluster?",
+  "answer": "Then adding replicas is not an option, because an availability group lives inside one Windows Server Failover Cluster. A distributed availability group spans two AGs on separate clusters, and migration to new hardware or a new operating system is one of the uses Microsoft names for it. It is Enterprise edition only.",
   "post_title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
@@ -7855,7 +8023,7 @@
  },
  {
   "question": "Is an in-place Windows upgrade safe under SQL Server?",
-  "answer": "It is supported on specific paths, and the compatibility matrix in the runbook tells you which. What makes it risky is not the upgrade itself but doing it without a verified backup and a rollback you have thought through.",
+  "answer": "It is supported on specific paths, and two checks decide it: the Windows upgrade path itself, and whether your SQL Server version is supported on the new OS at all. Windows Server 2025 starts at SQL Server 2019. What makes it risky is not the upgrade itself but doing it without a verified backup and a rollback you have thought through.",
   "post_title": "Windows Server OS Upgrade Runbook for SQL Server",
   "url": "https://sqldba.blog/windows-server-os-upgrade-runbook-for-sql-server/"
  },
@@ -7867,7 +8035,7 @@
  },
  {
   "question": "What should I check immediately afterwards?",
-  "answer": "That SQL Server started, that TLS 1.2 is enabled, that Agent jobs are running, and then a full health check. In that order, because each one rules out a class of problem.",
+  "answer": "That SQL Server started, that clients still connect over TLS 1.2, that Agent jobs are running, and then a full health check. In that order, because each one rules out a class of problem.",
   "post_title": "Windows Server OS Upgrade Runbook for SQL Server",
   "url": "https://sqldba.blog/windows-server-os-upgrade-runbook-for-sql-server/"
  }
