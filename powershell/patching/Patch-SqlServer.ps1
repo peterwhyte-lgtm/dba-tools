@@ -74,10 +74,10 @@ function Get-FreeGB([string]$path) {
 # Url is the direct installer link where Microsoft publishes one; when blank, the
 # script opens the KB page for you and you rerun with -InstallerPath.
 $latest = @{
-    17 = @{ Label = 'SQL Server 2025 CU8';  Build = '17.0.4075.5'; KB = 'KB5104822'; KbUrl = 'https://support.microsoft.com/help/5104822'; Url = ''; FileName = 'SQLServer2025-KB5104822-x64.exe' }
-    16 = @{ Label = 'SQL Server 2022 CU26'; Build = '16.0.4265.3'; KB = 'KB5093420'; KbUrl = 'https://support.microsoft.com/help/5093420'; Url = ''; FileName = 'SQLServer2022-KB5093420-x64.exe' }
-    15 = @{ Label = 'SQL Server 2019 CU32'; Build = '15.0.4430.1'; KB = 'KB5054833'; KbUrl = 'https://support.microsoft.com/help/5054833'; Url = 'https://download.microsoft.com/download/6/e/7/6e72dddf-dfa4-4889-bc3d-e5d3a0fd11ce/SQLServer2019-KB5054833-x64.exe'; FileName = 'SQLServer2019-KB5054833-x64.exe' }
-    14 = @{ Label = 'SQL Server 2017 CU31 + GDR'; Build = '14.0.3495.9'; KB = 'KB5058714'; KbUrl = 'https://support.microsoft.com/help/5058714'; Url = ''; FileName = 'SQLServer2017-KB5058714-x64.exe' }
+    17 = @{ Label = 'SQL Server 2025 CU11'; Build = '17.0.5065.9'; KB = 'KB5129223'; KbUrl = 'https://support.microsoft.com/help/5129223'; Url = ''; FileName = 'SQLServer2025-KB5129223-x64.exe' }
+    16 = @{ Label = 'SQL Server 2022 CU28'; Build = '16.0.4325.4'; KB = 'KB5125472'; KbUrl = 'https://support.microsoft.com/help/5125472'; Url = ''; FileName = 'SQLServer2022-KB5125472-x64.exe' }
+    15 = @{ Label = 'SQL Server 2019 CU32 + GDR'; Build = '15.0.4510.2'; KB = 'KB5132745'; KbUrl = 'https://support.microsoft.com/help/5132745'; Url = ''; FileName = 'SQLServer2019-KB5132745-x64.exe' }
+    14 = @{ Label = 'SQL Server 2017 CU31 + GDR'; Build = '14.0.3570.2'; KB = 'KB5132746'; KbUrl = 'https://support.microsoft.com/help/5132746'; Url = ''; FileName = 'SQLServer2017-KB5132746-x64.exe' }
 }
 # -- END GENERATED LATEST-CU TABLE ------------------------------------------------
 

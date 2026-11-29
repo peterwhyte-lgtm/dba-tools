@@ -36,9 +36,12 @@ $cuMap = @{
     '17.0.5005.3'  = 'SQL 2025 CU9'
     '17.0.5015.4'  = 'SQL 2025 CU9 + GDR'
     '17.0.5035.5'  = 'SQL 2025 CU10'
+    '17.0.5045.3'  = 'SQL 2025 CU10 + GDR'
+    '17.0.5065.9'  = 'SQL 2025 CU11'
     '17.0.1125.2'  = 'SQL 2025 GDR (Jul 2026)'
     '17.0.1135.8'  = 'SQL 2025 GDR (Sep 2026)'
     '17.0.1145.4'  = 'SQL 2025 GDR (Oct 2026)'
+    '17.0.1155.3'  = 'SQL 2025 GDR (Nov 2026)'
     # SQL Server 2022 (16.x)
     '16.0.1000.6'  = 'SQL 2022 RTM'
     '16.0.4003.1'  = 'SQL 2022 CU1'
@@ -70,8 +73,11 @@ $cuMap = @{
     '16.0.4275.2'  = 'SQL 2022 CU26 + GDR'
     '16.0.4295.3'  = 'SQL 2022 CU27'
     '16.0.4305.5'  = 'SQL 2022 CU27 + GDR'
+    '16.0.4315.2'  = 'SQL 2022 CU27 + GDR'
+    '16.0.4325.4'  = 'SQL 2022 CU28'
     '16.0.1200.5'  = 'SQL 2022 GDR (Sep 2026)'
     '16.0.1210.3'  = 'SQL 2022 GDR (Oct 2026)'
+    '16.0.1220.3'  = 'SQL 2022 GDR (Nov 2026)'
     # SQL Server 2019 (15.x)
     '15.0.2000.5'  = 'SQL 2019 RTM'
     '15.0.4003.23' = 'SQL 2019 CU1'
@@ -109,8 +115,10 @@ $cuMap = @{
     '15.0.4430.1'  = 'SQL 2019 CU32'
     '15.0.4490.9'  = 'SQL 2019 CU32 + GDR'
     '15.0.4500.2'  = 'SQL 2019 CU32 + GDR'
+    '15.0.4510.2'  = 'SQL 2019 CU32 + GDR'
     '15.0.2190.7'  = 'SQL 2019 GDR (Sep 2026)'
     '15.0.2200.2'  = 'SQL 2019 GDR (Oct 2026)'
+    '15.0.2210.4'  = 'SQL 2019 GDR (Nov 2026)'
     # SQL Server 2017 (14.x)
     '14.0.1000.169'= 'SQL 2017 RTM'
     '14.0.3006.16' = 'SQL 2017 CU1'
@@ -121,8 +129,10 @@ $cuMap = @{
     '14.0.3490.10' = 'SQL 2017 Azure Connect Pack'
     '14.0.3550.4'  = 'SQL 2017 CU31 + GDR'
     '14.0.3560.2'  = 'SQL 2017 CU31 + GDR'
+    '14.0.3570.2'  = 'SQL 2017 CU31 + GDR'
     '14.0.2130.4'  = 'SQL 2017 GDR (Sep 2026)'
     '14.0.2140.2'  = 'SQL 2017 GDR (Oct 2026)'
+    '14.0.2150.2'  = 'SQL 2017 GDR (Nov 2026)'
     # SQL Server 2016 (13.x)
     '13.0.6300.2'  = 'SQL 2016 SP3'
     '13.0.6419.1'  = 'SQL 2016 SP3 + GDR'
@@ -132,12 +142,12 @@ $cuMap = @{
 # CU + GDR on top of it where that is the higher build. An instance at or above this
 # build reports 'current'. Update alongside the CU map each patch cycle.
 # Source: https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2025/build-versions
-# (and the 2022/2019/2017 equivalents), checked 2026-10-31.
+# (and the 2022/2019/2017 equivalents) and each KB page, checked 2026-11-17.
 $latestBuild = @{
-    17 = '17.0.5035.5'   # SQL 2025 CU10 (KB5125471)
-    16 = '16.0.4305.5'   # SQL 2022 CU27 + GDR (KB5126934)
-    15 = '15.0.4500.2'   # SQL 2019 CU32 + GDR (KB5128494)
-    14 = '14.0.3560.2'   # SQL 2017 CU31 + GDR (KB5128496)
+    17 = '17.0.5065.9'   # SQL 2025 CU11 (KB5129223)
+    16 = '16.0.4325.4'   # SQL 2022 CU28 (KB5125472)
+    15 = '15.0.4510.2'   # SQL 2019 CU32 + GDR (KB5132745)
+    14 = '14.0.3570.2'   # SQL 2017 CU31 + GDR (KB5132746)
 }
 
 function Get-CuLabel([string]$version) {
