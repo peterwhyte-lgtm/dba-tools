@@ -1,17 +1,11 @@
 /*
 Script Name : Get-LogReuseWaits
 Category    : monitoring
-Purpose     : Reports why each database's transaction log cannot truncate and reuse
-              space, the log_reuse_wait_desc reason per database, with recovery model,
-              log size, and last log backup for context. This is the first question to
-              answer when a log file is full or growing and won't shrink.
+Purpose     : Why each database's transaction log cannot truncate (log_reuse_wait_desc), with
+              recovery model, log size and last log backup for context.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-log-reuse-waits/)
 Requires    : VIEW ANY DATABASE, db_datareader on msdb
-Notes       : NOTHING / CHECKPOINT are healthy. LOG_BACKUP means the FULL/BULK_LOGGED
-              log is waiting on a log backup (the most common cause of a full log).
-              ACTIVE_TRANSACTION points at a long-running or orphaned transaction,
-              so run Get-OpenTransactions next. AVAILABILITY_REPLICA / DATABASE_MIRRORING /
-              REPLICATION mean a partner or agent hasn't consumed the log yet.
+Notes       : NOTHING and CHECKPOINT are healthy; LOG_BACKUP is the most common cause of a full log.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

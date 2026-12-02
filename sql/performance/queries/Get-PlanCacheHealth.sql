@@ -1,9 +1,8 @@
 /*
 Script Name : Get-PlanCacheHealth
 Category    : performance
-Purpose     : Summarises plan cache composition by object type — highlights single-use
-              plan bloat, ad-hoc SQL pressure, and total memory consumption. A high single-use
-              percentage on Adhoc plans means the application is not parameterising its queries.
+Purpose     : Plan cache composition by object type: single-use plan bloat, ad-hoc SQL pressure
+              and total memory. A high single-use share on Adhoc plans means unparameterised queries.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/)
 Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL Server 2022 and later)
 Notes       : WARN needs both a single-use ratio over 60% and at least 100 MB of single-use Adhoc

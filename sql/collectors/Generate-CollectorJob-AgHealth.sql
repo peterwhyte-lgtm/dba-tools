@@ -4,7 +4,7 @@ Category    : collectors
 Purpose     : Generates DDL to create the DBA - Collect AG Health SQL Agent job.
               Creates the target database and a system-versioned (temporal) collector table
               if absent, then outputs T-SQL to install a recurring AG replica state MERGE job.
-              Each run upserts current replica and database synchronization state — SQL Server
+              Each run upserts current replica and database synchronization state, SQL Server
               automatically records every change in the paired history table, capturing exactly
               when replicas became disconnected, unsynchronized, or changed role.
               On instances with no AG configured, a NO_AG sentinel row is inserted once
@@ -13,7 +13,7 @@ Purpose     : Generates DDL to create the DBA - Collect AG Health SQL Agent job.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-collect-health-and-configuration-baselines/)
 Requires    : sysadmin (to run generated DDL); VIEW SERVER STATE at job runtime
 Notes       : Default interval: every 5 minutes. Requires SQL Server 2016+ (temporal support).
-              History is written only when state/health/connected columns change — lag metrics
+              History is written only when state/health/connected columns change, lag metrics
               (queue sizes, timing) are not tracked in history to avoid noise.
               Filter WHERE ag_name <> 'NO_AG' when querying production replica data.
               If upgrading from the non-temporal version, drop collector.AgHealth manually first.

@@ -1,7 +1,8 @@
 /*
 Script Name : Get-StoredProcedurePerformance
 Category    : performance
-Purpose     : Stored procedures from the plan cache ranked by total elapsed time — shows execution count, average and max duration, CPU, and logical reads. Resets on SQL Server restart or plan eviction.
+Purpose     : Stored procedures from the plan cache ranked by total elapsed time, with execution count,
+              average and max duration, CPU and logical reads. Resets on restart or plan eviction.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/)
 Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL Server 2022 and later),
               plus VIEW ANY DEFINITION, or VIEW DEFINITION in each database, to resolve procedure names

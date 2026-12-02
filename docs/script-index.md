@@ -1,4 +1,4 @@
-# Script Index
+﻿# Script Index
 
 All scripts with one-line descriptions, organised by layer and category.
 Re-generate with `.\tools\Generate-ScriptIndex.ps1` after adding scripts.
@@ -7,7 +7,7 @@ Re-generate with `.\tools\Generate-ScriptIndex.ps1` after adding scripts.
 
 Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 
-### backups  (14 scripts)
+### backups  (13 scripts)
 
 | Script | Purpose |
 |--------|---------|
@@ -15,16 +15,15 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Generate-FullBackupScript` | Generate a FULL backup script for all online user databases. |
 | `Generate-RestoreScript` | Generate a RESTORE DATABASE script for all online user databases. |
 | `Generate-TLogBackupScript` | Generate a transaction log backup script for all online user databases |
-| `Get-BackupChainIntegrity` | LSN continuity analysis for each user database. Verifies the log backup chain |
+| `Get-BackupChainIntegrity` | LSN continuity check per user database: is the log backup chain from the last full |
 | `Get-BackupCoverage` | Review backup coverage per database with a status flag for quick health assessment. |
 | `Get-BackupEncryptionStatus` | Shows TDE status and backup encryption coverage per database. Identifies |
-| `Get-BackupRestoreCompletionTime` | Monitor active backup and restore operations with estimated completion time. |
-| `Get-BackupRestoreDurationEstimate` | Analyze backup duration and throughput metrics from msdb for performance baseline. |
-| `Get-BackupSizeTrend` | Monthly backup size trend per database over the last 12 months — an indirect proxy for data growth rate. Shrinking backups can indicate unexpected data loss; growing backups inform storage planning. |
+| `Get-BackupRestoreDurationEstimate` | Backup duration and throughput from msdb: the largest set per database, |
+| `Get-BackupSizeTrend` | Monthly backup size per database and backup type over the last 12 months. |
 | `Get-DatabaseBackupHistory` | Review detailed backup history for all databases over the last 2 months. |
 | `Get-LastDatabaseBackupTimes` | Display the latest backup timestamp per type (Full, Differential, Log) per database. |
-| `Get-LastRestoreHistory` | Full restore history from msdb — when each database was last restored, from which backup, and by whom. Use to verify DR restore tests have actually been run. |
-| `Get-RecoveryModelAudit` | Audits each database's recovery model against its actual backup posture and |
+| `Get-LastRestoreHistory` | Last restore per database from msdb: when, from which backup, and by whom. |
+| `Get-RecoveryModelAudit` | Checks every database's recovery model against its backup history and |
 
 ### collectors  (16 scripts)
 
@@ -53,16 +52,16 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 
 | Script | Purpose |
 |--------|---------|
-| `Get-AgFailoverReadiness` | Per-AG, per-database failover readiness with quantified RPO and RTO estimates. |
+| `Get-AgFailoverReadiness` | Per-AG, per-database failover readiness. RTO = seconds to drain the redo queue at the |
 | `Get-AvailabilityGroupLatency` | Display AG replica synchronization timing, queue health, and replication rates. |
 | `Get-AvailabilityGroupReplicaState` | Show AG replica health, connection state, and synchronization status for failover readiness. |
-| `Get-ReadableSecondaryUsage` | Shows Availability Group replica connection modes and read-only routing |
+| `Get-ReadableSecondaryUsage` | AG replica connection modes and read-only routing: which replicas allow readable |
 
 #### high-availability/fci  (1 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-LastNodeBlip` | Returns SQL Server error log entries that mention failover, alongside the current |
+| `Get-LastNodeBlip` | Error log entries that mention failover, with the current instance start time. On an FCI |
 
 #### high-availability/logshipping  (1 scripts)
 
@@ -75,32 +74,31 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | Script | Purpose |
 |--------|---------|
 | `Get-MirroringEndpointHealth` | Returns the state, port, role, and authentication configuration of the database |
-| `Get-MirroringStatus` | Shows health, state, and point-in-time latency for all mirrored databases on this |
+| `Get-MirroringStatus` | Health, state and latency for every mirrored database: operating mode, mirroring state, |
 
 #### high-availability/replication  (4 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-DistributionAgentStatus` | Monitors Distribution Agent activity — status, delivery latency (current and overall), |
-| `Get-LogReaderAgentStatus` | Monitors Log Reader Agent activity — status, delivery latency, transaction and command |
-| `Get-ReplicationStatus` | Lists all publications and subscriptions from the distribution database, including |
-| `Get-UndistributedCommands` | Shows how many commands have been written to the distribution database but not yet |
+| `Get-DistributionAgentStatus` | Distribution Agent history for the last 24 hours: status, latency, counts and errors. |
+| `Get-LogReaderAgentStatus` | Log Reader Agent history for the last 24 hours: status, latency, counts and errors. |
+| `Get-ReplicationStatus` | Publications and subscriptions from the distribution database: type, subscriber and status. |
+| `Get-UndistributedCommands` | Commands in the distribution database not yet delivered to each subscriber. |
 
-### inventory  (12 scripts)
+### inventory  (11 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-DatabaseInventory` | Inventory user databases for migration readiness — compatibility level, recovery model, state. |
-| `Get-Databases` | Lists all databases with key properties and allocated file sizes. |
-| `Get-DatabaseSnapshotInventory` | Lists all database snapshots with source database, age, and allocated size — snapshots silently consume filegroup space if forgotten. |
-| `Get-DatabaseSummary` | One-row-per-database view of every database on the instance: state, |
+| `Get-DatabaseInventory` | Inventory user databases for migration readiness: compatibility level, recovery model, state. |
+| `Get-DatabaseSnapshotInventory` | Every database snapshot with its source, age and the real size of its sparse file on disk. |
+| `Get-DatabaseSummary` | One row per database: state, recovery model, log reuse wait, file sizes, backup currency |
 | `Get-JobInventory` | Inventory SQL Agent jobs with owner for migration dependency checks. |
 | `Get-LinkedServerAndJobInventory` | Inventory logins, linked servers, and SQL Agent jobs for pre-migration reviews. |
 | `Get-LinkedServerInventory` | Inventory linked servers for migration and connectivity dependency mapping. |
-| `Get-LoginInventory` | Inventory server logins by type and status for migration and access review. |
+| `Get-LoginInventory` | Server logins by type and status: the SQL logins, Windows logins and groups a migration has |
 | `Get-OsAndHardwareInfo` | Show OS version, hardware specs (CPU, RAM), and SQL Server uptime in one row. |
-| `Get-PatchLevel` | Reports SQL Server version, Cumulative Update level, edition, and build |
-| `Get-ServicesInformation` | SQL Server services — startup type, running status, and service account with |
+| `Get-PatchLevel` | SQL Server version, Cumulative Update level, edition and build number, for patch tracking. |
+| `Get-ServicesInformation` | SQL Server services with startup type, running status and service account, |
 | `Get-VersionAndEdition` | Display core instance version, edition, cluster status, and patch level. |
 
 ### maintenance  (6 scripts)
@@ -110,8 +108,8 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Generate-BackupJobs` | Generates SQL Agent DDL to create three scheduled maintenance jobs: |
 | `Generate-IndexMaintenanceJobs` | Generates SQL Agent DDL for: |
 | `Generate-IndexMaintenanceScript` | Generates ALTER INDEX REBUILD / REORGANIZE statements for fragmented indexes |
-| `Generate-MaintenanceJobs` | Generates SQL Agent DDL for routine housekeeping jobs: |
-| `Get-MaintenanceJobStatus` | Reports last run outcome, duration, and next scheduled run for all |
+| `Generate-MaintenanceJobs` | Generates SQL Agent DDL for three weekly housekeeping jobs: DBA - Integrity Check (CHECKDB), |
+| `Get-MaintenanceJobStatus` | Last run outcome, duration and next scheduled run for every DBA maintenance |
 | `Set-AgentJobState` | Save, disable and restore SQL Agent job state as one operation, so a maintenance |
 
 ### migration  (14 scripts)
@@ -120,107 +118,110 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 |--------|---------|
 | `Fix-OrphanedUsers` | Generate ALTER USER statements to re-map orphaned database users to their |
 | `Generate-AgentJobScript` | Generate sp_add_job DDL to recreate all SQL Agent jobs on the target server. |
-| `Generate-LinkedServerScript` | Generate sp_addlinkedserver + sp_addlinkedsrvlogin DDL for all linked servers. |
+| `Generate-LinkedServerScript` | Generate sp_addlinkedserver + sp_serveroption + sp_addlinkedsrvlogin DDL for all linked servers. |
 | `Generate-LoginScript` | Generate CREATE LOGIN DDL for all non-system logins with SIDs and hashed passwords preserved. |
 | `Generate-RestoreWithMoveScript` | Generate RESTORE DATABASE ... WITH MOVE statements from each database's latest |
 | `Generate-UserMappingScript` | Generate CREATE USER and role membership DDL for all user databases. |
-| `Get-CompatibilityLevelAudit` | Lists all user databases with current compatibility level, equivalent SQL version name, and the instance's native compatibility level. Use to plan compat level upgrades before or after migration. |
+| `Get-CompatibilityLevelAudit` | User databases with their compatibility level, the SQL Server version it maps to, |
 | `Get-DeprecatedFeaturesInUse` | Lists deprecated SQL Server features used since the last service restart, ranked by usage count. Zero rows means no deprecated features have been called. |
 | `Get-EditionFeatureUsage` | Audits Enterprise-only features in active use on this instance. |
-| `Get-LoginMigrationParity` | Compare logins between two servers to verify a migration. Returns one comparable |
-| `Get-MigrationLoginAudit` | Audits all server-level principals that need to be migrated — SQL logins, Windows logins, and server roles — with migration risk and action per login type. |
-| `Get-MigrationRiskAssessment` | Pre-migration risk scan — returns categorised HIGH/MEDIUM/INFO findings for compatibility, database settings, linked server dependencies, and sizing. |
+| `Get-LoginMigrationParity` | One comparable fingerprint row per login (SID, disabled state, deny connect, default |
+| `Get-MigrationLoginAudit` | Audits all server-level principals that need to be migrated (SQL logins, Windows logins, certificate logins and server roles) with migration risk and action per login type. |
+| `Get-MigrationRiskAssessment` | Pre-migration risk scan: HIGH/MEDIUM/INFO findings for compatibility, database settings, |
 | `Get-PostMigrationValidation` | Run on both SOURCE and TARGET and compare the CSV outputs to confirm the |
-| `Get-VersionUpgradeReadiness` | Pre-upgrade readiness summary for SQL Server version upgrades. |
+| `Get-VersionUpgradeReadiness` | Pre-upgrade readiness summary. One result set with a section column: instance |
 
-### monitoring  (47 scripts)
+### monitoring  (50 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-ActiveConnectionsByDatabase` | Session count, active requests, open transactions, and blocked sessions grouped by database — essential check before taking any database offline or starting a decommission. |
+| `Get-ActiveConnectionsByDatabase` | Sessions, active requests, open transactions and blocked sessions per database. |
 | `Get-LinkedServerConnectivity` | Inventories all linked servers and tests each one for connectivity using sp_testlinkedserver. |
 
-#### monitoring/databases  (4 scripts)
+#### monitoring/databases  (5 scripts)
 
 | Script | Purpose |
 |--------|---------|
 | `Get-DatabaseHealth` | Review the health and sizing posture of user databases. |
 | `Get-DatabaseIntegrityChecks` | Pre-check database readiness and configuration for integrity validation runs. |
+| `Get-IdentityColumnUsage` | Show how close every identity column on the instance is to the maximum value its |
 | `Get-LastDbccCheckdb` | Show when each user database last had a successful DBCC CHECKDB run. |
-| `Get-SuspectPages` | Show any pages recorded in msdb.dbo.suspect_pages — evidence of I/O or corruption errors. |
+| `Get-SuspectPages` | Show any pages recorded in msdb.dbo.suspect_pages, evidence of I/O or corruption errors. |
 
-#### monitoring/disk-space  (12 scripts)
+#### monitoring/disk-space  (11 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-AutogrowthHistory` | Reads autogrowth events from the SQL Server default trace. |
+| `Get-AutogrowthHistory` | Reads autogrowth events from the SQL Server default trace: which file grew, |
 | `Get-DatabaseFilesDetail` | Show per-file details for all user databases: path, size, max size, growth settings. |
-| `Get-DatabaseFreeSpaceSummary` | Allocated, used, and free space for all online databases, ordered by total free space descending. |
-| `Get-DatabaseGrowthEvents` | Show recent autogrowth events from the default trace for capacity planning. |
-| `Get-DatabaseGrowthForecast` | Project when database files will exhaust their configured size limits, |
+| `Get-DatabaseFreeSpaceSummary` | Allocated, used and free space for every online database, split into data and log, |
+| `Get-DatabaseGrowthForecast` | Projects when database files will reach their configured size limits, from the |
 | `Get-DatabaseGrowthRisk` | Flag databases approaching their configured file size limits. |
 | `Get-DatabaseSizesAndFreeSpace` | Data and log file sizes with used and free space for all online user databases. |
 | `Get-DiskSpace` | Show free and used space per volume that hosts SQL Server database files. |
-| `Get-FilegroupSpace` | Allocated, used, and free space per filegroup across all online databases — ordered by lowest free percentage first. |
-| `Get-LogReuseWaits` | Reports why each database's transaction log cannot truncate and reuse |
+| `Get-FilegroupSpace` | Allocated, used and free space per filegroup across all online databases, lowest free % first. |
+| `Get-LogReuseWaits` | Why each database's transaction log cannot truncate (log_reuse_wait_desc), with |
 | `Get-TransactionLogSizeAndUsage` | Show transaction log size, used space, free space, and percent used per database. |
-| `Get-VlfCount` | Reports virtual log file (VLF) count per database transaction log, |
+| `Get-VlfCount` | Virtual log file (VLF) count per database transaction log, ranked by severity. |
 
 #### monitoring/error-log  (3 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-ErrorLogPatterns` | Reads the current SQL Server error log and groups entries by category — surfaces memory pressure, login failures, IO issues, corruption warnings, and auto-growth events without scrolling through raw entries. |
+| `Get-ErrorLogPatterns` | Reads the current SQL Server error log and groups entries by category, with a count |
 | `Get-RecentErrorLogEntries` | Show SQL Server error log entries from the last 24 hours, filtering routine noise. |
-| `Get-SchemaChangeHistory` | Recent DDL changes (CREATE, ALTER, DROP) captured by the SQL Server default trace — answers "what changed on this server recently?" after an incident or unexpected behaviour. |
+| `Get-SchemaChangeHistory` | Recent DDL changes (CREATE, ALTER, DROP) from the SQL Server default trace, reading every |
 
 #### monitoring/features  (8 scripts)
 
 | Script | Purpose |
 |--------|---------|
 | `Get-CdcAndChangeTracking` | CDC (Change Data Capture) and Change Tracking enabled databases with retention, |
-| `Get-CollationConflicts` | Databases whose collation differs from the server collation — a common source of implicit conversion errors and failed JOIN operations. |
-| `Get-CompressionCandidates` | Largest uncompressed tables and heaps in the current database, ordered by reserved space — identifies the best candidates for row or page compression. |
-| `Get-CrossDatabaseDependencies` | Objects in the current database that reference other databases via 3-part names or linked servers — critical to find before a migration, rename, or decommission. |
-| `Get-DatabaseMailQueue` | Database Mail items that are failed, retrying, or unsent — plus last 24 hours of sent mail for context. Shows error detail for failed items. |
-| `Get-ExtendedEventsSessions` | Active Extended Events sessions — name, state, targets, and estimated disk impact. |
+| `Get-CollationConflicts` | Databases whose collation differs from the server collation, a common cause of |
+| `Get-CompressionCandidates` | Largest uncompressed tables and heaps in the current database, by reserved space: |
+| `Get-CrossDatabaseDependencies` | Objects in the current database that reference other databases or linked servers. |
+| `Get-DatabaseMailQueue` | Database Mail items that are failed, retrying or unsent, with the error detail, plus the |
+| `Get-ExtendedEventsSessions` | Active Extended Events sessions â€” name, state, targets, and estimated disk impact. |
 | `Get-QueryStoreStatus` | Query Store enablement, fill ratio, capture mode, and health across all user databases. |
-| `Get-ServiceBrokerHealth` | Service Broker health across all user databases. Orphaned/disconnected |
+| `Get-ServiceBrokerHealth` | Service Broker health across all user databases: conversation endpoints by state, |
 
-#### monitoring/instance  (9 scripts)
+#### monitoring/instance  (10 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-InstanceConfigurationScore` | Scores the SQL Server instance across ~20 key configuration checks. Returns PASS/WARN/FAIL per item with finding and recommended action. Run this first when taking ownership of a new instance. |
+| `Get-CpuUtilizationHistory` | CPU use minute by minute for roughly the last four hours, split into SQL Server, other processes and idle. |
+| `Get-InstanceConfigurationScore` | Scores the instance across about 20 configuration checks: PASS, WARN or FAIL per item, |
 | `Get-InstanceConfigurationSnapshot` | Capture all sp_configure settings for baseline review and change tracking. |
 | `Get-MaxdopConfiguration` | Show MAXDOP and cost threshold settings alongside current CPU topology. |
 | `Get-MemoryConfigurationAndUsage` | Show configured memory limits alongside current SQL Server memory consumption. |
-| `Get-OsConfigurationChecks` | DMV-accessible OS and hardware configuration checks: Lock Pages in Memory, |
-| `Get-ResourceGovernorConfig` | Resource Governor configuration, enabled state, resource pools, workload groups, |
+| `Get-OsConfigurationChecks` | OS and hardware checks visible from DMVs: Lock Pages in Memory, NUMA topology, |
+| `Get-ResourceGovernorConfig` | Resource Governor enabled state, resource pools, workload groups and classifier. |
 | `Get-SilentFailureAudit` | Find the SQL Server problems that never raise an error. One row per finding across |
 | `Get-SqlServerCpuTopologyAndSchedulerDetails` | CPU topology, NUMA layout, scheduler summary, and parallelism configuration in one row. |
 | `Get-TraceFlags` | Active global and session trace flags, what each one does, and whether it still |
 
-#### monitoring/jobs  (5 scripts)
+#### monitoring/jobs  (7 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-AgentAlertsAndOperators` | SQL Agent alerts and operators with severity gap analysis, plus the notification |
-| `Get-JobDurationTrends` | SQL Agent job duration over the last 30 days — flags jobs that are running significantly longer than their average. |
+| `Get-AgentAlertsAndOperators` | SQL Agent alerts and operators, with the gaps in severity 17-25 coverage and the |
+| `Get-JobDurationTrends` | SQL Agent job duration over the last 30 days, flagging jobs that run much longer than their average. |
 | `Get-JobScheduleSummary` | Show enabled SQL Agent jobs with their schedules and next scheduled run time. |
+| `Get-RunningAgentJobs` | SQL Agent jobs running right now, how long, which step, and how that compares with the usual duration. |
 | `Get-SqlAgentJobFailureSummary` | Show SQL Agent job failures from the last 7 days with readable timestamps and error messages. |
 | `Get-SqlAgentJobOverview` | Show all SQL Agent jobs with enabled state, owner, and last run outcome. |
+| `Get-SqlAgentJobOwnerAccess` | Check every SQL Agent job owner the way Agent does before a job starts, and list the jobs that will fail with "Unable to determine if the owner ... has server access" (error 15404) or "does not have server access". |
 
 #### monitoring/tempdb  (4 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-TempDbConfiguration` | Reviews TempDB file configuration — file count, sizing parity, autogrowth |
-| `Get-TempDbFileBalance` | TempDB data file configuration — checks for size imbalance, growth mismatches, percent-based growth, and file count vs CPU count. |
+| `Get-TempDbConfiguration` | TempDB file configuration: file count against CPU count, equal sizing and |
+| `Get-TempDbFileBalance` | TempDB data file configuration: size imbalance, growth mismatches, percent growth, |
 | `Get-TempdbHotspots` | Identify sessions consuming the most TempDB space for contention and spill triage. |
 | `Get-TempdbUsage` | Show TempDB file sizes, free space, and allocation breakdown per file. |
 
-### performance  (37 scripts)
+### performance  (42 scripts)
 
 | Script | Purpose |
 |--------|---------|
@@ -229,107 +230,112 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-TableSizes` | Largest tables across all online user databases by total size (data + index). |
 | `Get-WaitStatistics` | Top wait types since last SQL Server restart, filtered to actionable waits only. |
 
-#### performance/active-sessions  (5 scripts)
+#### performance/active-sessions  (8 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-ActiveRequests` | Point-in-time snapshot of all active requests — sessions with a |
-| `Get-ActiveRequestsWithPlan` | Point-in-time snapshot of all active requests with XML execution |
+| `Get-ActiveRequests` | Snapshot of every active request: wait type, blocking, CPU, reads, writes, elapsed |
+| `Get-ActiveRequestsWithPlan` | Get-ActiveRequests plus query_plan (xml, a link to the graphical plan in SSMS). |
 | `Get-ActiveSessions` | Show all active user sessions with current wait type, blocking, elapsed time, and statement. |
-| `Get-LongRunningQueries` | Active requests with elapsed and wait details — ordered by elapsed time descending. |
+| `Get-LongRunningQueries` | Active requests with elapsed and wait details, ordered by elapsed time descending. |
+| `Get-QueryMemoryGrants` | Every query holding or waiting for a memory grant right now, with how much it asked for, got and used, against the semaphore it is queued on. |
+| `Get-RollbackProgress` | Sessions rolling back a transaction (KILLED/ROLLBACK or a normal rollback), with percent complete, time left and log still to undo. |
+| `Get-SessionInputBuffer` | The last batch every user session sent, including idle sessions holding an open transaction, with who it is blocking. |
 | `Get-WorkerThreadsAndActiveSessions` | Active user sessions with CPU, elapsed time, and current worker thread pool usage. |
 
 #### performance/blocking-locking  (8 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-BlockingChains` | Traces all active blocking chains using a recursive CTE. Returns |
-| `Get-BlockingChainsWithPlan` | Same as Get-BlockingChains.sql with the addition of query_plan for |
-| `Get-BlockingSessions` | Show sessions involved in blocking chains with wait type, timing, and current statement. |
-| `Get-BlockingSummary` | Head blockers with context — who is blocking, how many sessions, and what they are running. |
-| `Get-ContentionAnalysis` | Unified contention summary across lock waits, latch waits, TempDB allocation |
+| `Get-BlockingChains` | Every active blocking chain, head blocker down to the last waiting |
+| `Get-BlockingChainsWithPlan` | Get-BlockingChains plus the query plan of every session in the chain. |
+| `Get-BlockingSummary` | Head blockers with context: who is blocking, how many sessions, and what they are running. |
+| `Get-ContentionAnalysis` | Lock, latch, page latch and spinlock contention in one summary, |
 | `Get-DeadlockSummary` | Show recent deadlock events from the system_health XEvent ring buffer. |
-| `Get-LockEscalationStats` | Shows tables with the most lock escalations since last restart. |
-| `Get-OpenTransactions` | Active transactions with age, session details, and the SQL currently running or last executed — long-running open transactions cause log growth and block readers in READ_COMMITTED isolation. |
+| `Get-LockEscalationStats` | Tables with the most lock escalations since the last restart. |
+| `Get-OpenTransactions` | Active transactions with age, session details and the SQL running or last executed. |
+| `Get-SessionLocks` | Locks held and requested per session, grouped by table, with plain-English lock modes. |
 
 #### performance/indexes  (8 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-DuplicateIndexes` | Exact duplicate and overlapping (prefix) indexes across all user databases. |
-| `Get-Heaps` | Lists tables with no clustered index (heaps) across all online user databases. |
-| `Get-IndexDesignIssues` | Tables with index design problems: excessive index count (write amplification), |
+| `Get-DuplicateIndexes` | Exact duplicate and overlapping (left-prefix) indexes across all user databases, |
+| `Get-Heaps` | Tables with no clustered index (heaps) across all online user databases. |
+| `Get-IndexDesignIssues` | Tables with index design problems: too many indexes, wide key columns (over 900 bytes), |
 | `Get-IndexFragmentation` | Top fragmented indexes across all user databases, ranked by fragmentation pct. |
-| `Get-IndexFragmentationAcrossDatabases` | Check index fragmentation details across all user databases for maintenance planning. |
-| `Get-IndexUsageStats` | Show how indexes across all user databases are being used — seeks, scans, lookups, updates. |
+| `Get-IndexFragmentationAcrossDatabases` | Check index fragmentation across all user databases in one result set, worst first, for maintenance planning. |
+| `Get-IndexUsageStats` | How indexes across all user databases are used: seeks, scans, lookups, updates. |
 | `Get-MissingIndexes` | Missing index candidates from DMVs, ranked by impact score (seeks x cost x impact). |
-| `Get-UnusedIndexes` | Identifies indexes with zero read activity but non-zero write overhead |
+| `Get-UnusedIndexes` | Indexes with zero reads but write overhead since the last restart, in the current database. |
 
-#### performance/queries  (9 scripts)
+#### performance/queries  (10 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-ImplicitConversions` | Scans the plan cache for implicit conversion warnings. These cause index range |
-| `Get-MemoryGrantSpills` | Top queries by memory grant spills to TempDB. Spills occur when SQL grants |
-| `Get-PlanCacheHealth` | Summarises plan cache composition by object type — highlights single-use |
-| `Get-QueryVariance` | Queries from the plan cache where max execution time is at least 5x the minimum — the primary signal for parameter sniffing and plan instability. High execution count with high variance means the same query performs very differently depending on the parameter values in the cached plan. |
-| `Get-SlowQueriesFromCache` | Top 20 queries by average elapsed time from the plan cache — identifies habitually slow queries. |
-| `Get-StatisticsHealth` | Identifies stale, low-sample, and never-updated statistics in the current database. |
-| `Get-StoredProcedurePerformance` | Stored procedures from the plan cache ranked by total elapsed time — shows execution count, average and max duration, CPU, and logical reads. Resets on SQL Server restart or plan eviction. |
+| `Get-ImplicitConversions` | Scans the plan cache for implicit conversion warnings (PlanAffectingConvert), one row |
+| `Get-MemoryGrantSpills` | Top queries by memory grant spills to TempDB, where a sort or hash join got less |
+| `Get-PlanCacheHealth` | Plan cache composition by object type: single-use plan bloat, ad-hoc SQL pressure |
+| `Get-QueryVariance` | Queries from the plan cache where max execution time is at least 5x the minimum, |
+| `Get-SingleUsePlanSources` | Groups the single-use ad hoc plans in the plan cache by query shape (query_hash), |
+| `Get-SlowQueriesFromCache` | Top 20 queries by average elapsed time from the plan cache: the habitually slow ones. |
+| `Get-StatisticsHealth` | Stale, low-sample and never-updated statistics in the current database, with the |
+| `Get-StoredProcedurePerformance` | Stored procedures from the plan cache ranked by total elapsed time, with execution count, |
 | `Get-TopCpuQueries` | List top 20 CPU-consuming queries with execution counts and timing metrics. |
-| `Get-TopIoQueries` | Top 20 queries by total logical reads since last restart — primary I/O pressure source. |
+| `Get-TopIoQueries` | Top 20 cached queries by total logical reads, the main source of I/O pressure. |
 
-#### performance/query-store  (3 scripts)
+#### performance/query-store  (4 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-QueryStoreForcedPlans` | Forced plans in Query Store with failure counts, plan age, forcing reason, |
-| `Get-QueryStoreRegressions` | Queries that regressed in the last 24 hours vs their 7-day average CPU/duration. |
+| `Get-MemoryGrantFeedback` | Queries in the current database that memory grant feedback has had to correct, |
+| `Get-QueryStoreForcedPlans` | Forced plans in Query Store with failure counts, plan age and forcing reason, and whether |
+| `Get-QueryStoreRegressions` | Queries that regressed in the last 24 hours against their 7-day average: more than twice |
 | `Get-QueryStoreTopQueries` | Top queries from Query Store by CPU, duration, execution count, or plan regressions. |
 
 ### security  (18 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-AuditSpecifications` | SQL Server Audit objects and specifications with compliance gap analysis. |
-| `Get-DatabaseMailAndXpCmdShell` | Security surface area audit — xp_cmdshell, CLR, Database Mail, force encryption, and active NTLM connections. |
-| `Get-DdlTriggers` | Server-level DDL triggers. These fire on schema changes (CREATE/ALTER/DROP) |
-| `Get-LinkedServerSecurity` | Lists linked servers with their security context — how local logins are |
-| `Get-ProxyAndCredentials` | Lists SQL Agent proxies and server-level credentials with their identity |
+| `Get-AuditSpecifications` | SQL Server Audit objects and specifications, server and database level, with the |
+| `Get-DatabaseMailAndXpCmdShell` | Security surface area audit: xp_cmdshell, CLR, Database Mail, force encryption, and active NTLM connections. |
+| `Get-DdlTriggers` | Server-level DDL triggers: they fire on CREATE/ALTER/DROP and can block or audit DDL. |
+| `Get-LinkedServerSecurity` | Lists linked servers with their security context: how local logins map to |
+| `Get-ProxyAndCredentials` | SQL Agent proxies and server-level credentials, with their identity and subsystems. |
 
 #### security/access  (10 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Get-DatabasePermissions` | Returns all explicit object- and schema-level GRANT/DENY permissions in the |
+| `Get-DatabasePermissions` | Explicit GRANT/DENY permissions in the current database: database, schema, |
 | `Get-DatabaseRoleMembers` | List database role memberships across all online user databases. |
-| `Get-FailedLoginSummary` | Aggregated failed login analysis from the SQL Server error log and current |
-| `Get-LoginLastActivity` | All SQL and Windows logins with current session status, connection details, and disabled/locked state. |
+| `Get-FailedLoginSummary` | Failed logins grouped from the SQL Server error log, with the current lockout |
+| `Get-LoginLastActivity` | All SQL and Windows logins with current session status, connection details, and |
 | `Get-LoginPermissions` | Show explicit server-level permissions granted or denied to logins. |
-| `Get-OrphanedUsers` | Find database users with no matching server login — common after migrations or login drops. |
-| `Get-ServerRoleMembers` | List members of every fixed and user-defined server role — the comprehensive server-privilege audit. |
-| `Get-SysadminMembers` | List members of the sysadmin fixed server role — the focused privileged-access check (sysadmin only). |
-| `Get-UserPermissionsAudit` | Audit one login's effective access across the whole instance in a single pass: |
-| `Get-WeakLoginSettings` | Identify SQL logins with weak security settings: policy off, expiration off, or sa enabled. |
+| `Get-OrphanedUsers` | Database users whose SID matches no server login, and whether a login of the |
+| `Get-ServerRoleMembers` | List members of every fixed and user-defined server role. |
+| `Get-SysadminMembers` | List members of the sysadmin fixed server role. |
+| `Get-UserPermissionsAudit` | One login's effective access across the instance: server roles plus per-database roles, |
+| `Get-WeakLoginSettings` | SQL logins with weak security settings: a blank password, a password equal to |
 
 #### security/encryption  (3 scripts)
 
 | Script | Purpose |
 |--------|---------|
 | `Get-CertificateExpiryWarnings` | All user-managed certificates across server and user databases with days until expiry. |
-| `Get-CertificatesAndKeys` | Server-level certificates and asymmetric keys with expiry, usage detection, |
+| `Get-CertificatesAndKeys` | Certificates and asymmetric keys in the current database (run it in master for |
 | `Get-TdeStatus` | Transparent Data Encryption (TDE) status across all databases. Includes |
 
 ### traces  (6 scripts)
 
 | Script | Purpose |
 |--------|---------|
-| `Create-DecommissionAuditSession` | Creates an Extended Events session that captures all T-SQL batch, RPC, successful login, and failed login activity |
-| `Create-LoginActivitySession` | Creates a lightweight Extended Events session that captures every successful and failed login to the server — who, from where, and using which application. |
-| `Create-SpExecutionSession` | Creates an Extended Events session capturing stored procedure and RPC execution — procedure name, duration, login, and hostname. |
+| `Create-DecommissionAuditSession` | Creates an Extended Events session capturing batch, RPC and login activity (successful and |
+| `Create-LoginActivitySession` | Creates a lightweight Extended Events session capturing every successful and failed |
+| `Create-SpExecutionSession` | Creates an Extended Events session capturing stored procedure (RPC) calls: |
 | `Get-ActiveXeSessions` | Shows all currently running Extended Events sessions with their targets and file output paths. |
-| `Get-XeSessionActivity` | Reads and summarises Extended Events file target data for a named session. |
-| `Remove-XeSession` | Lists all DBA-created Extended Events sessions (running and stopped) and generates the DDL to stop and drop each one. |
+| `Get-XeSessionActivity` | Summarises a named Extended Events session's file target: one row per unique caller |
+| `Remove-XeSession` | Lists DBA-created Extended Events sessions (running and stopped) with the DDL to |
 
 ## PowerShell Scripts
 
@@ -419,7 +425,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `MultiServer-TestSqlPort` | — |
 | `Review-HealthCheckOutput` | Reads a health-check output folder and surfaces flagged findings with severity ratings. |
 
-### wrappers/backups  (14 wrappers)
+### wrappers/backups  (13 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
@@ -430,7 +436,6 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-BackupChainIntegrity` | LSN continuity analysis for all user databases — detects log chain gaps that break point-in-time restore. |
 | `Get-BackupCoverage` | Runs the backup coverage review query for the current SQL Server instance. |
 | `Get-BackupEncryptionStatus` | Shows TDE status and backup encryption coverage per database. Identifies |
-| `Get-BackupRestoreCompletionTime` | Monitors active backup and restore operations with estimated completion time. |
 | `Get-BackupRestoreDurationEstimate` | Shows backup duration and throughput metrics from msdb for baseline planning. |
 | `Get-BackupSizeTrend` | Running backup size trend analysis. |
 | `Get-DatabaseBackupHistory` | Shows detailed backup history for all databases over the last 2 months. |
@@ -455,12 +460,11 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-ReplicationStatus` | Lists all publications and subscriptions from the distribution database. |
 | `Get-UndistributedCommands` | Shows count of commands pending delivery to each subscriber — a high number signals Distribution Agent lag or failure. |
 
-### wrappers/inventory  (12 wrappers)
+### wrappers/inventory  (11 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-DatabaseInventory` | Inventories user databases for migration readiness — compatibility, recovery model, state. |
-| `Get-Databases` | Lists all databases with key properties and allocated file sizes. |
 | `Get-DatabaseSnapshotInventory` | Lists all database snapshots with source database, age, and allocated size. |
 | `Get-DatabaseSummary` | Runs the database summary query for the current SQL Server instance. |
 | `Get-JobInventory` | Inventories SQL Agent jobs with owner for migration dependency checks. |
@@ -497,30 +501,30 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-PostMigrationValidation` | Runs post-migration validation checks and produces a summary result set for comparison between source and target. |
 | `Get-VersionUpgradeReadiness` | Pre-upgrade readiness summary for SQL Server version upgrades — version info, compat level matrix, |
 
-### wrappers/monitoring  (47 wrappers)
+### wrappers/monitoring  (50 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-ActiveConnectionsByDatabase` | Checking active connections by database. |
 | `Get-LinkedServerConnectivity` | Inventories linked servers and tests each one for connectivity. |
 
-#### wrappers/monitoring/databases  (4 wrappers)
+#### wrappers/monitoring/databases  (5 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-DatabaseHealth` | Runs the database health review query for the current SQL Server instance. |
 | `Get-DatabaseIntegrityChecks` | Pre-CHECKDB readiness: database states, recovery models, and last backup times. |
+| `Get-IdentityColumnUsage` | Reports how close every identity column on the instance is to its data type maximum. |
 | `Get-LastDbccCheckdb` | Shows when each user database last had a successful DBCC CHECKDB. |
 | `Get-SuspectPages` | Shows any pages in msdb.dbo.suspect_pages -- evidence of corruption or I/O errors. |
 
-#### wrappers/monitoring/disk-space  (12 wrappers)
+#### wrappers/monitoring/disk-space  (11 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-AutogrowthHistory` | Reads autogrowth events from the SQL Server default trace. |
 | `Get-DatabaseFilesDetail` | Returns per-file details for all user databases: path, size, max size, and growth settings. |
-| `Get-DatabaseFreeSpaceSummary` | Runs the database free space summary query against all online databases. |
-| `Get-DatabaseGrowthEvents` | Shows recent autogrowth events from the default trace for capacity planning. |
+| `Get-DatabaseFreeSpaceSummary` | Runs the database free space summary query against every online database the caller can enter. |
 | `Get-DatabaseGrowthForecast` | Project when database files will hit their configured size limits based on historical growth data. |
 | `Get-DatabaseGrowthRisk` | Runs the database growth risk review query. |
 | `Get-DatabaseSizesAndFreeSpace` | Runs the database sizes and free space review query. |
@@ -551,10 +555,11 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-QueryStoreStatus` | Checks Query Store status across all user databases on the target SQL Server instance. |
 | `Get-ServiceBrokerHealth` | Service Broker health across all user databases — conversation endpoints, queue state, transmission errors. |
 
-#### wrappers/monitoring/instance  (9 wrappers)
+#### wrappers/monitoring/instance  (10 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
+| `Get-CpuUtilizationHistory` | CPU use per minute for about the last four hours: SQL Server, other processes, idle. |
 | `Get-InstanceConfigurationScore` | Scores the SQL Server instance across key configuration checks — returns PASS/WARN/FAIL per item. |
 | `Get-InstanceConfigurationSnapshot` | Runs the instance configuration snapshot review query. |
 | `Get-MaxdopConfiguration` | Shows MAXDOP and cost threshold for parallelism alongside current CPU topology. |
@@ -565,26 +570,28 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-SqlServerCpuTopologyAndSchedulerDetails` | CPU topology, NUMA, scheduler summary, and parallelism config in one row. |
 | `Get-TraceFlags` | Returns active global and session trace flags on the target SQL Server instance. |
 
-#### wrappers/monitoring/jobs  (5 wrappers)
+#### wrappers/monitoring/jobs  (7 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-AgentAlertsAndOperators` | Reviews SQL Agent alerts and operators with severity gap analysis on the target instance. |
 | `Get-JobDurationTrends` | Shows SQL Agent job duration trends over the last 30 days, flagging jobs running longer than their average. |
 | `Get-JobScheduleSummary` | Shows enabled SQL Agent jobs with their schedules and next scheduled run time. |
+| `Get-RunningAgentJobs` | Listing the SQL Agent jobs running right now. |
 | `Get-SqlAgentJobFailureSummary` | Runs the SQL Agent failure summary review query. |
 | `Get-SqlAgentJobOverview` | Runs the SQL Agent job overview review query. |
+| `Get-SqlAgentJobOwnerAccess` | Checks every SQL Agent job owner the way Agent does at job start (error 15404 and "does not have server access"). |
 
 #### wrappers/monitoring/tempdb  (4 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
-| `Get-TempDbConfiguration` | Reviews TempDB file configuration — file count, sizing parity, autogrowth |
+| `Get-TempDbConfiguration` | Reviews TempDB file configuration â€” file count, sizing parity, autogrowth |
 | `Get-TempDbFileBalance` | Reviews TempDB data file configuration for size imbalance, growth mismatches, and file count vs CPU count. |
 | `Get-TempdbHotspots` | Shows sessions consuming the most TempDB space right now. |
 | `Get-TempdbUsage` | Runs the TempDB usage review query. |
 
-### wrappers/performance  (33 wrappers)
+### wrappers/performance  (38 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
@@ -593,24 +600,27 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-TableSizes` | Reports largest tables across all user databases by total size (data + indexes). |
 | `Get-WaitStatistics` | Runs the top wait-statistics review script for the current SQL Server instance. |
 
-#### wrappers/performance/active-sessions  (3 wrappers)
+#### wrappers/performance/active-sessions  (6 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-ActiveSessions` | Shows all active user sessions with wait type, blocking chain, elapsed time, and current statement. |
 | `Get-LongRunningQueries` | Runs the long-running query review script for the current SQL Server instance. |
+| `Get-QueryMemoryGrants` | Queries holding or waiting for a memory grant right now, against their resource semaphore. |
+| `Get-RollbackProgress` | Checking sessions rolling back a transaction. |
+| `Get-SessionInputBuffer` | The last batch each user session sent, including idle sessions holding an open transaction. |
 | `Get-WorkerThreadsAndActiveSessions` | Active user sessions with CPU/elapsed time and current worker thread pool utilisation. |
 
 #### wrappers/performance/blocking-locking  (6 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
-| `Get-BlockingSessions` | Returns sessions involved in blocking chains with wait type, timing, and current statement. |
 | `Get-BlockingSummary` | Shows a summary of current blocking chains — head blockers and all waiting sessions. |
 | `Get-ContentionAnalysis` | Unified contention summary — lock waits, latch waits, TempDB allocation pressure, and spinlocks. |
 | `Get-DeadlockSummary` | Shows recent deadlock events from the system_health XEvent ring buffer. |
 | `Get-LockEscalationStats` | Shows tables with the highest lock escalation counts since the last SQL Server restart. |
 | `Get-OpenTransactions` | Checking open transactions. |
+| `Get-SessionLocks` | Checking locks held and requested per session. |
 
 #### wrappers/performance/indexes  (8 wrappers)
 
@@ -625,24 +635,26 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-MissingIndexes` | Lists missing index candidates from DMVs, ranked by impact score. |
 | `Get-UnusedIndexes` | Identifies non-clustered indexes with zero reads but non-zero write overhead since the last SQL Server restart. |
 
-#### wrappers/performance/queries  (9 wrappers)
+#### wrappers/performance/queries  (10 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
 | `Get-ImplicitConversions` | Scans the plan cache for implicit conversion warnings causing index scans and CPU waste. |
 | `Get-MemoryGrantSpills` | Top queries by memory grant spills to TempDB — identifies under-granted sorts and hash joins. |
-| `Get-PlanCacheHealth` | Summarises plan cache composition by object type — highlights single-use |
+| `Get-PlanCacheHealth` | Summarises plan cache composition by object type â€” highlights single-use |
 | `Get-QueryVariance` | Analysing query variance (parameter sniffing suspects). |
+| `Get-SingleUsePlanSources` | Groups single-use ad hoc plans by query shape (query_hash) and names the source |
 | `Get-SlowQueriesFromCache` | Top 20 queries by average elapsed time from the plan cache — habitually slow queries. |
 | `Get-StatisticsHealth` | Identifies stale, low-sample, and never-updated statistics in a user database. |
 | `Get-StoredProcedurePerformance` | Running stored procedure performance analysis. |
 | `Get-TopCpuQueries` | Lists the top 20 CPU-consuming queries since the last SQL Server restart. |
 | `Get-TopIoQueries` | Lists the top 20 queries by total logical reads since the last SQL Server restart. |
 
-#### wrappers/performance/query-store  (3 wrappers)
+#### wrappers/performance/query-store  (4 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
+| `Get-MemoryGrantFeedback` | Queries memory grant feedback has corrected, read from Query Store (persisted feedback, SQL Server 2022+). |
 | `Get-QueryStoreForcedPlans` | Query Store forced plans with failure counts, plan age, and whether a cheaper plan now exists. |
 | `Get-QueryStoreRegressions` | Queries that regressed in the last 24h vs their 7-day baseline CPU and duration in Query Store. |
 | `Get-QueryStoreTopQueries` | Top queries from Query Store by CPU, duration, execution count, or plan regressions. |
@@ -666,7 +678,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-FailedLoginSummary` | Aggregated failed login summary from security ring buffer — brute-force detection and locked accounts. |
 | `Get-LoginLastActivity` | Checking login activity. |
 | `Get-LoginPermissions` | Shows explicit server-level permissions granted or denied directly to logins. |
-| `Get-OrphanedUsers` | Finds database users with no matching server login across all user databases. |
+| `Get-OrphanedUsers` | Finds database users whose SID matches no server login, across every online database. |
 | `Get-ServerRoleMembers` | Lists all members of every fixed and user-defined server role. |
 | `Get-SysadminMembers` | Lists all members of the sysadmin fixed server role. |
 | `Get-UserPermissionsAudit` | Lists all SQL Server logins by type and disabled state for a permissions review. |

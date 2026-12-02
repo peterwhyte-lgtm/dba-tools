@@ -4,17 +4,12 @@ Category    : monitoring
 Purpose     : Show how close every identity column on the instance is to the maximum value its
               data type can hold, so an int key is found at 85% rather than when inserts start
               failing with Msg 8115 (arithmetic overflow converting IDENTITY to data type int).
-Author      : Peter Whyte (https://sqldba.blog)
+Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-identity-column-usage/)
 Requires    : VIEW ANY DATABASE, plus access to each online database it inspects (it opens every database)
-Notes       : percent_used is the share of the range between the column's seed and the limit of its
-              data type (the maximum for a positive increment, the minimum for a negative one) that
-              last_value has already consumed. values_remaining is how many more inserts fit at the
-              current increment (NULL for decimal/numeric identities wider than 30 digits).
-              last_value is NULL until the first row is ever inserted.
-              A reseed (DBCC CHECKIDENT ... RESEED) moves last_value but not seed_value. When a reseed
-              has put last_value behind the seed, such as an exhausted int reseeded into its negative
-              range, percent_used is measured from the far end of the data type instead.
-              Sequences (sys.sequences) are not identity columns and are not covered here.
+Notes       : percent_used is the share of the range between the seed and the data type's limit that
+              last_value has consumed. When a reseed has put last_value behind the seed, it is
+              measured from the far end of the data type instead.
+              Sequences (sys.sequences) are not covered.
               Set @MinPercentUsed to filter out columns below a threshold (0 returns every column).
 */
 -- SAFE:ReadOnly

@@ -1,10 +1,8 @@
 /*
 Script Name : Get-IndexDesignIssues
 Category    : performance
-Purpose     : Tables with index design problems: excessive index count (write amplification),
-              wide key columns (>900 bytes, approaching the 1700-byte nonclustered key limit),
-              and tables where Missing Index DMV has > 3 recommendations (optimizer giving up
-              on existing index coverage). Complements Get-DuplicateIndexes.
+Purpose     : Tables with index design problems: too many indexes, wide key columns (over 900 bytes),
+              and more than 3 Missing Index DMV recommendations.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-index-design-issues/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 */

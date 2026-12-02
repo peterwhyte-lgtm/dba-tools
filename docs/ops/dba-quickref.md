@@ -79,7 +79,7 @@ Fragmentation thresholds (`recommended_action` column): `REBUILD` >= 30%, `REORG
 
 ```powershell
 .\run.ps1 Get-BlockingSummary         # head blockers + affected session counts
-.\run.ps1 Get-BlockingSessions        # full chain — who is blocked by whom
+.\run.ps1 Get-BlockingChains          # full chain — who is blocked by whom
 .\run.ps1 Get-ActiveSessions -OutputFormat Csv
 .\run.ps1 Get-DeadlockSummary         # recent deadlocks from system_health ring buffer
 ```
@@ -114,7 +114,7 @@ Latency concern thresholds: > 20ms read or > 10ms write on data files.
 .\run.ps1 Get-BackupCoverage          # backup_status flag per database
 .\run.ps1 Get-LastDatabaseBackupTimes
 .\run.ps1 Get-SqlAgentJobFailureSummary
-.\run.ps1 Get-BackupRestoreCompletionTime   # live progress on active backup/restore
+.\run.ps1 Get-BackupRestoreProgress         # live progress on active backup/restore
 .\run.ps1 Get-DatabaseBackupHistory -OutputFormat Csv
 ```
 

@@ -3,17 +3,10 @@ Script Name : Generate-AgentJobScript
 Category    : migration
 Purpose     : Generate sp_add_job DDL to recreate all SQL Agent jobs on the target server.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-agent-job-script/)
-Requires    : db_datareader on msdb (or sysadmin); SQLAgentReaderRole and SQLAgentOperatorRole alone cannot SELECT the msdb job tables.
-              Without it the script stops with an error instead of returning an empty script.
-Notes       : Steps and schedules are built with STRING_AGG, not SELECT @var = @var + ... ORDER BY,
-              which MS Docs calls nondeterministic. Needs SQL Server 2017 or later.
-              Custom job categories are created on the target if missing. A missing operator or
-              owner login still stops sp_add_job, and the rest of that job's block is then
-              skipped rather than leaving an unattached schedule behind.
-              A schedule is reused only when its name AND definition match, so two schedules
-              that share a name on the source stay two schedules on the target.
-              NOT scripted: operators, proxies, alerts, job history. Create operators and
-              proxies on the target first; a step that ran under a proxy needs @proxy_name added.
+Requires    : db_datareader on msdb (or sysadmin); the SQLAgent roles alone cannot read the msdb job tables
+Notes       : Needs SQL Server 2017 or later (STRING_AGG). Custom job categories are created if missing.
+              A schedule is reused only when its name and definition both match.
+              NOT scripted: operators, proxies, alerts, job history. Create operators and proxies first.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

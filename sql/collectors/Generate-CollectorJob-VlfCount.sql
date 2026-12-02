@@ -4,7 +4,7 @@ Category    : collectors
 Purpose     : Generates DDL to create the DBA - Collect VLF Count SQL Agent job.
               Creates the target database and a system-versioned (temporal) collector table
               if absent, then outputs T-SQL to install a daily VLF count MERGE job.
-              Each run upserts current VLF counts per database — SQL Server automatically
+              Each run upserts current VLF counts per database, SQL Server automatically
               records every change in the paired history table, capturing exactly when
               VLF counts spiked (autogrowth) or dropped (log maintenance).
               Edit parameters, review output, then run on the target instance.

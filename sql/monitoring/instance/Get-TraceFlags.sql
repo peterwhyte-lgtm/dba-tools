@@ -2,24 +2,11 @@
 Script Name : Get-TraceFlags
 Category    : monitoring
 Purpose     : Active global and session trace flags, what each one does, and whether it still
-              does anything on a modern instance. Reveals undocumented tuning decisions and
-              flags inherited from previous DBAs.
+              does anything on a modern instance.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-trace-flags-and-resource-governor/)
 Requires    : VIEW SERVER STATE
-Notes       : current_status is the column that matters on an inherited server. Roughly half the
-              flags described here do NOTHING on SQL Server 2016 and later - the behaviour they
-              used to control became the default, or moved to a database scoped configuration or
-              a query hint. DBCC TRACESTATUS still reports them as ON, which is how they survive
-              upgrade after upgrade.
-
-              BLIND SPOT: this cannot tell you HOW a global flag was set. A flag set with
-              DBCC TRACEON (n, -1) disappears at the next restart; the same flag set as a -T
-              startup parameter comes back. TRACEOFF will appear to work in both cases. Check
-              the startup parameters in SQL Server Configuration Manager before concluding a
-              flag is gone for good.
-
-              Descriptions follow the Microsoft trace flag reference:
-              https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-traceon-trace-flags-transact-sql
+Notes       : Cannot tell a -T startup flag from a DBCC TRACEON one: check the startup parameters.
+              Descriptions follow the Microsoft trace flag reference.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

@@ -14,7 +14,7 @@ Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 Notes       : Index maintenance runtime varies widely with database count and size.
               Schedule outside peak hours. On a busy 3 000-database estate, consider
               splitting the job across multiple days or server groups.
-              Online rebuild requires Enterprise or Developer edition — detected at job runtime.
+              Online rebuild requires Enterprise or Developer edition, detected at job runtime.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

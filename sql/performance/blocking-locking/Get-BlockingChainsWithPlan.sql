@@ -1,26 +1,11 @@
 /*
 Script Name : Get-BlockingChainsWithPlan
 Category    : diagnostics
-Purpose     : Same as Get-BlockingChains.sql with the addition of query_plan for
-              every session that has a cached plan. Use the PowerShell wrapper to
-              extract plans to individual XML files. Plan will be NULL for idle
-              head blockers (no active request) and sessions still in parse/compile.
+Purpose     : Get-BlockingChains plus the query plan of every session in the chain.
+              query_plan is NULL on an idle head blocker (no active request).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/)
 Requires    : VIEW SERVER STATE
-
-Performance note: dm_exec_requests is materialised into #ar once to avoid
-repeated DMV scans. downstream_waiters is pre-aggregated rather than computed
-via a correlated subquery. dm_exec_connections is joined only for sessions
-that have no active request (idle head blockers).
-
-query_plan is returned as xml, so in SSMS it is a link that opens the graphical plan.
-
-Reading the output: the head blocker row is the one to act on. query_plan is NULL
-on an idle head blocker because a sleeping session has no active request and so no
-plan_handle; its sql_text comes from most_recent_sql_handle and is the whole last
-batch, not one statement. wait_resource names the locked object for each waiter:
-KEY: <db_id>:<hobt_id> (<hash>), PAGE: <db_id>:<file_id>:<page_id>,
-OBJECT: <db_id>:<object_id>. Returns no rows when the server is not blocked.
+Returns no rows when the server is not blocked.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

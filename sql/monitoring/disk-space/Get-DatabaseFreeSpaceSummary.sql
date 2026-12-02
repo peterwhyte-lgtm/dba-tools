@@ -1,19 +1,13 @@
 /*
 Script Name : Get-DatabaseFreeSpaceSummary
 Category    : monitoring
-Purpose     : Allocated, used, and free space for every online database, split into data and log,
-              ordered by lowest total free percentage first so the tightest database is the top row.
-              Capped Files counts the data and log files that cannot grow any further, which is
-              what decides whether a low free percentage is an outage waiting to happen.
+Purpose     : Allocated, used and free space for every online database, split into data and log,
+              lowest free percentage first. Capped Files counts files that cannot grow further.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-free-space-summary/)
 Requires    : VIEW SERVER STATE, plus CONNECT in each database to be reported
-Notes       : VIEW SERVER STATE is for DBCC SQLPERF(LOGSPACE) and the script fails outright
-              without it (Msg 297) rather than reporting every log as empty.
-              Databases the caller cannot enter, and databases that are not ONLINE, are skipped
-              with no row and no warning, so a smaller row count is the only symptom.
-              FILESTREAM and memory-optimized data containers (type_desc FILESTREAM) are counted
-              in no column, so a database using them allocates more on disk than this reports.
-              Free space here is space inside the existing files, not space on the volume.
+Notes       : Fails with Msg 297 without VIEW SERVER STATE. Databases you cannot enter, or that are not
+              ONLINE, are skipped silently. FILESTREAM and memory-optimized containers are not counted.
+              Free space is space inside the files, not on the volume.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

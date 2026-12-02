@@ -1,8 +1,7 @@
 /*
 Script Name : Get-LockEscalationStats
 Category    : performance
-Purpose     : Shows tables with the most lock escalations since last restart.
-              Lock escalation converts row/page locks to a table lock, increasing blocking.
+Purpose     : Tables with the most lock escalations since the last restart.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/)
 Requires    : VIEW SERVER STATE
 */
@@ -11,20 +10,7 @@ Requires    : VIEW SERVER STATE
 SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
 
-/*
-  DESIGN: sys.dm_db_index_operational_stats with NULL parameters covers all databases
-  and all indexes. Aggregated per table (summing across all indexes) since escalation
-  is a table-level event. Excludes system databases (database_id <= 4).
-
-  High escalation counts on a table indicate:
-    - Large batch operations scanning many rows (e.g. bulk updates, large deletes)
-    - Queries that acquire more than 5,000 row/page locks in a single statement
-  Remedies:
-    - ALTER TABLE t SET (LOCK_ESCALATION = DISABLE), prevents escalation (use carefully)
-    - Batch large DML into smaller chunks to stay below the lock threshold
-    - Add covering indexes to reduce rows scanned per operation
-    - Use READ_COMMITTED_SNAPSHOT isolation to eliminate shared locks on reads
-*/
+-- Summed per table across all indexes; system databases are excluded.
 
 SELECT TOP 30
     DB_NAME(ios.database_id) AS database_name,

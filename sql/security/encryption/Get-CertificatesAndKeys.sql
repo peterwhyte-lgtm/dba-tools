@@ -3,10 +3,7 @@ Script Name : Get-CertificatesAndKeys
 Category    : security
 Purpose     : Certificates and asymmetric keys in the current database (run it in master for
               TDE and backup certificates) with expiry, usage detection, and lifecycle risk flags.
-              Certificates created for TDE, AG encrypted endpoints, or linked server auth are
-              commonly created and never monitored. Expiry is not enforced for TDE: an expired
-              cert still encrypts and still restores. The restore risk is a certificate or
-              private key with no backup.
+              Expiry is not enforced for TDE; the restore risk is a private key with no backup.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-certificates-keys-and-tde-status/)
 Requires    : VIEW ANY DEFINITION, VIEW SERVER STATE (2022+: VIEW SERVER SECURITY STATE is enough); without VIEW ANY DEFINITION certificates are hidden, not errored
 */

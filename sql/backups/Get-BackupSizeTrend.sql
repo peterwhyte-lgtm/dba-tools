@@ -1,7 +1,8 @@
 /*
 Script Name : Get-BackupSizeTrend
 Category    : backups
-Purpose     : Monthly backup size trend per database over the last 12 months, an indirect proxy for data growth rate. Shrinking backups can indicate unexpected data loss; growing backups inform storage planning.
+Purpose     : Monthly backup size per database and backup type over the last 12 months.
+              A drop can mean data loss; steady growth feeds storage planning.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-backup-size-trend/)
 Requires    : any login that can connect (msdb grants SELECT on dbo.backupset to public)
 */

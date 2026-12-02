@@ -1,7 +1,7 @@
 /*
 Script Name : Get-JobDurationTrends
 Category    : monitoring
-Purpose     : SQL Agent job duration over the last 30 days — flags jobs that are running significantly longer than their average.
+Purpose     : SQL Agent job duration over the last 30 days, flagging jobs that run much longer than their average.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-job-schedules-and-duration-trends/)
 Requires    : db_datareader on msdb (or sysadmin); SQLAgentReaderRole alone cannot SELECT the job tables
 */

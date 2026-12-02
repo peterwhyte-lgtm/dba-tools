@@ -3,7 +3,7 @@ Script Name : Get-LinkedServerInventory
 Category    : migration
 Purpose     : Inventory linked servers for migration and connectivity dependency mapping.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-linked-servers/)
-Requires    : none beyond CONNECT SQL (the default login mapping to public makes every linked server visible); ALTER ANY LINKED SERVER once that mapping has been removed
+Requires    : CONNECT SQL while the default public login mapping exists; otherwise ALTER ANY LINKED SERVER
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

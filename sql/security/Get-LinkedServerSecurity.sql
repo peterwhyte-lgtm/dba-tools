@@ -1,9 +1,8 @@
 /*
 Script Name : Get-LinkedServerSecurity
 Category    : security
-Purpose     : Lists linked servers with their security context — how local logins are
-              mapped to remote logins. Catch-all mappings with stored credentials are
-              the highest-risk configuration.
+Purpose     : Lists linked servers with their security context: how local logins map to
+              remote logins. A catch-all mapping with stored credentials is the highest risk.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-linked-servers/)
 Requires    : VIEW ANY DEFINITION or sysadmin
 HealthCheck : Yes
@@ -14,21 +13,10 @@ SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
 
 /*
-  DESIGN: sys.linked_logins contains one row per mapping. local_principal_id = 0
-  means the mapping applies to any login without a specific mapping (catch-all).
-  There is no local_login_name column; the local login is resolved with SUSER_SNAME.
-  Risk assessment:
-    HIGH — catch-all or specific mapping with stored remote credentials
-    MEDIUM — self-credentials (impersonation) mapping
-    LOW — a mapping row with uses_self_credential = 0 and no remote_name, which is what
-          sp_addlinkedsrvlogin @useself = 'FALSE' with no @rmtuser stores ("Be made without
-          using a security context"). It connects with no credentials; it is not a missing mapping.
-          LOW, not NONE: nothing is stored to leak, and a SQL Server target refuses it
-          (Msg 7399 "Authentication failed"), but a source that accepts anonymous connections
-          (a file or ODBC provider) would be open to every local login, so it is worth seeing.
-    NONE — no sys.linked_logins row at all for the server ("Not be made"): the LEFT JOIN
-          leaves every ll column NULL and every connection is refused (Msg 7416).
-    UNKNOWN — any row that matches none of the above.
+  local_principal_id = 0 is the catch-all mapping (any login without its own mapping).
+  Risk: HIGH = stored remote credentials; MEDIUM = impersonation; LOW = mapping with no
+  credentials (connects with none); NONE = no mapping row, every connection refused (Msg 7416);
+  UNKNOWN = anything else.
 */
 
 SELECT

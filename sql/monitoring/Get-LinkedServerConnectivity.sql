@@ -10,7 +10,7 @@ Requires    : sysadmin or ALTER ANY LINKED SERVER
 SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
 
-/* Note: sys.linked_servers was removed in SQL Server 2025 — use sys.servers WHERE is_linked = 1 */
+/* sys.linked_servers is not a catalog view: linked servers are sys.servers WHERE is_linked = 1 */
 
 IF OBJECT_ID('tempdb..#LSResults') IS NOT NULL DROP TABLE #LSResults;
 CREATE TABLE #LSResults (

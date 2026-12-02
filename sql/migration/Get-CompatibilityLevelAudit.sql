@@ -1,7 +1,8 @@
 /*
 Script Name : Get-CompatibilityLevelAudit
 Category    : migration
-Purpose     : Lists all user databases with current compatibility level, equivalent SQL version name, and the instance's native compatibility level. Use to plan compat level upgrades before or after migration.
+Purpose     : User databases with their compatibility level, the SQL Server version it maps to,
+              and the instance's native level.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-version-upgrade-readiness/)
 Requires    : VIEW ANY DATABASE
 */

@@ -1,10 +1,8 @@
 /*
 Script Name : Get-AgFailoverReadiness
 Category    : high-availability
-Purpose     : Per-AG, per-database failover readiness with quantified RPO and RTO estimates.
-              Answers "would a failover succeed RIGHT NOW and what would it cost?"
-              RTO = estimated seconds to drain redo queue at current redo rate.
-              RPO = log send queue size (data that would be lost if primary fails now).
+Purpose     : Per-AG, per-database failover readiness. RTO = seconds to drain the redo queue at the
+              current rate; RPO = log send queue size (data lost if the primary fails now).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-ag-failover-readiness-and-readable-secondary-usage/)
 Requires    : VIEW SERVER STATE, VIEW ANY DATABASE
 HealthCheck : Yes

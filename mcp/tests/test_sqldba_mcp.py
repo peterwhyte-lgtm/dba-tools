@@ -147,15 +147,15 @@ class TestBuildTrains(unittest.TestCase):
         out = tools.check_build('16.0.4165.4')
         self.assertIn('Servicing train assumed:** CU -', out)
         self.assertIn('BEHIND', out)
-        self.assertIn('CU26', out)
+        self.assertIn('CU28', out)
 
     def test_gdr_train_detected_by_series(self):
-        out = tools.check_build('16.0.1190.2')
+        out = tools.check_build('16.0.1220.3')
         self.assertIn('GDR', out)
         self.assertIn('UP TO DATE', out)
 
     def test_exact_match_is_up_to_date(self):
-        self.assertIn('UP TO DATE', tools.check_build('16.0.4265.3'))
+        self.assertIn('UP TO DATE', tools.check_build('16.0.4325.4'))
 
     def test_out_of_support_is_stated_loudly(self):
         out = tools.check_build('13.0.5888.11')
@@ -222,8 +222,8 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
         return tools.check_build(build)
 
     def test_final_cu_is_not_called_up_to_date_when_gdr_moved_on(self):
-        for build, expect_higher in (('15.0.4430.1', '15.0.4480.2'),
-                                     ('14.0.3456.2', '14.0.3540.1'),
+        for build, expect_higher in (('15.0.4430.1', '15.0.4510.2'),
+                                     ('14.0.3456.2', '14.0.3570.2'),
                                      ('12.0.6329.1', '12.0.6449.1')):
             with self.subTest(build=build):
                 out = self._lines(build)
@@ -234,11 +234,11 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
         """The dangerous middle: above the last CU, below the newest security build."""
         out = self._lines('15.0.4470.0')
         self.assertIn('NOT the highest build on this series', out)
-        self.assertIn('15.0.4480.2', out)
+        self.assertIn('15.0.4510.2', out)
 
     def test_a_genuinely_current_build_still_gets_a_clean_verdict(self):
         """The fix must not cry wolf on servers that really are fully patched."""
-        for build in ('15.0.4480.2', '14.0.3540.1', '16.0.4265.3', '16.0.1190.2'):
+        for build in ('15.0.4510.2', '14.0.3570.2', '16.0.4325.4', '16.0.1220.3'):
             with self.subTest(build=build):
                 out = self._lines(build)
                 self.assertIn('UP TO DATE on this train', out)
@@ -249,20 +249,20 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
 
         This is the original reason series matter, and it must survive the fix.
         """
-        out = self._lines('16.0.1190.2')
+        out = self._lines('16.0.1220.3')
         self.assertIn('GDR', out)
-        self.assertNotIn('16.0.4265.3', out)
+        self.assertNotIn('16.0.4325.4', out)
 
     def test_the_reason_given_matches_the_direction_of_the_gap(self):
         """2022 is behind a newer CU, not a GDR - the explanation must not say GDR."""
-        out = self._lines('16.0.4262.2')
+        out = self._lines('16.0.4315.2')
         self.assertIn('newer cumulative update', out)
         self.assertNotIn('After the final CU', out)
 
     def test_still_behind_is_still_reported_as_behind(self):
         out = self._lines('16.0.4200.0')
         self.assertIn('BEHIND', out)
-        self.assertIn('16.0.4265.3', out)
+        self.assertIn('16.0.4325.4', out)
 
 
 class TestWaitTriage(unittest.TestCase):

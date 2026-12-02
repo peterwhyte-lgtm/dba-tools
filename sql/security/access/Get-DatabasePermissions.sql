@@ -1,26 +1,17 @@
 /*
 Script Name : Get-DatabasePermissions
 Category    : security
-Purpose     : Returns all explicit object- and schema-level GRANT/DENY permissions in the
-              current database. Shows grantee, permission, object, and grantor. Run in the
-              context of each user database — does not iterate across databases.
+Purpose     : Explicit GRANT/DENY permissions in the current database: database, schema,
+              object and column level. Run it in each database you want to check.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-permissions-and-role-membership/)
-Requires    : VIEW DEFINITION or membership in db_securityadmin. VIEW DATABASE STATE is not
-              enough: it returns only your own permissions, silently, with no error.
-              Run against each target database: -Database YourDatabase
+Requires    : VIEW DEFINITION or db_securityadmin in that database. VIEW DATABASE STATE alone
+              returns only your own permissions, with no error.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
 
-/*
-  DESIGN: sys.database_permissions covers three major classes here:
-    DATABASE — server-level db-scoped permissions (CONNECT, etc.)
-    OBJECT_OR_COLUMN — explicit table/view/proc/function grants
-    SCHEMA — schema-level grants that cascade to all objects in the schema
-  Column-level permissions (minor_id > 0) are included with the column name resolved.
-  Built-in principals (public, sys, INFORMATION_SCHEMA, guest) are excluded.
-*/
+-- Built-in principals (public, sys, INFORMATION_SCHEMA, guest) are excluded.
 
 SELECT
     grantee.name AS grantee_name,

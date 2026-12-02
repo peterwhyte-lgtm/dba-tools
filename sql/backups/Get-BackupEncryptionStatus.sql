@@ -11,13 +11,7 @@ Requires    : VIEW DATABASE STATE; VIEW SERVER STATE for sys.dm_database_encrypt
 -- IMPACT:Low
 SET NOCOUNT ON;
 
-/*
-  DESIGN: Joins sys.databases → sys.dm_database_encryption_keys (TDE state) →
-  msdb.dbo.backupset (last 30 days). The key_algorithm and encryptor_thumbprint columns
-  in backupset are populated when backup encryption was used (SQL 2014+).
-  A database can have TDE without encrypted backups, or encrypted backups without TDE.
-  Neither is automatically wrong — the report surfaces the combination so you can assess.
-*/
+-- TDE state per database, joined to its full backups in msdb for the last 30 days.
 
 SELECT
     d.name AS database_name,
@@ -32,9 +26,7 @@ SELECT
     MAX(CASE bs.type WHEN 'D'
          THEN SUBSTRING(CONVERT(varchar(max), bs.encryptor_thumbprint, 2), 1, 16)
          ELSE NULL END) AS backup_encryptor_thumbprint_prefix,
-    -- Assessment. A TDE database's backup files are encrypted by its TDE key, so TDE without backup encryption is
-    -- covered, not a gap; the risk is losing the TDE certificate. The missing-backup check comes first so a TDE
-    -- database with no recent backup is reported as that.
+    -- Assessment. The missing-backup check comes first; TDE alone still encrypts the backup file.
     CASE
         WHEN MAX(CASE bs.type WHEN 'D' THEN bs.backup_finish_date END) IS NULL
             THEN 'WARN - no full backup in last 30 days'

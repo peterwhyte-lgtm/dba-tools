@@ -4,11 +4,8 @@ Category    : performance-troubleshooting
 Purpose     : Show active backup/restore progress and estimated completion for long-running operations.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-backup-restore-progress/)
 Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL Server 2022 and later)
-Notes       : At 100 percent and 0 sec remaining a RESTORE can still be running recovery (redo
-              and undo) under the same command name; the ERRORLOG reports that phase.
-              Without the permission the DMV shows only your own session, so a restore started
-              by someone else returns no rows, not an error. DBCC CHECKDB reports as
-              DBCC ALLOC CHECK then DBCC TABLE CHECK and is not included.
+Notes       : At 100 percent a RESTORE can still be running recovery; the ERRORLOG reports that phase.
+              Without the permission you see only your own session (no rows, no error).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

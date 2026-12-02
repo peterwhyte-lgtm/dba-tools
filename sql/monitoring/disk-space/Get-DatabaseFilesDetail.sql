@@ -6,7 +6,6 @@ Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-sql-server-databa
 Requires    : VIEW ANY DEFINITION. Without it sys.master_files returns no rows, not an error.
 HealthCheck : Yes
 Notes       : Skips database snapshots (sys.master_files shows their maximum size, not disk use).
-              Tested on SQL Server 2025.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -23,8 +22,7 @@ SELECT
     LEFT(mf.physical_name, 1) AS drive_letter,
     mf.physical_name AS physical_path,
     CAST(mf.size * 8.0 / 1024 AS DECIMAL(12,2)) AS current_size_mb,
-    -- NULL = no maximum. An unlimited log file is stored as 268435456 pages (the 2 TB log
-    -- ceiling), not -1, so it is mapped to NULL as well; otherwise logs read 2097152.00.
+    -- NULL = no maximum. An unlimited log is stored as 268435456 pages (2 TB), not -1: mapped to NULL too.
     CASE
         WHEN mf.max_size = -1 THEN NULL
         WHEN mf.type = 1 AND mf.max_size = 268435456 THEN NULL

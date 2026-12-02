@@ -10,14 +10,17 @@
 #
 # Fixing one header improves the repo, the blog and the MCP server at once.
 
-sql/backups/Get-BackupRestoreCompletionTime.sql
 sql/high-availability/logshipping/Get-LogShippingStatus.sql
 sql/lab/Create-BlockingScenario.sql
 sql/lab/Kill-BlockingSession.sql
 sql/maintenance/Generate-IndexMaintenanceScript.sql
 sql/maintenance/Set-AgentJobState.sql
-sql/monitoring/databases/Get-IdentityColumnUsage.sql
-sql/monitoring/disk-space/Get-DatabaseGrowthEvents.sql
+sql/monitoring/instance/Get-CpuUtilizationHistory.sql
+sql/monitoring/jobs/Get-RunningAgentJobs.sql
 sql/monitoring/jobs/Get-SqlAgentJobOwnerAccess.sql
+sql/performance/active-sessions/Get-QueryMemoryGrants.sql
+sql/performance/active-sessions/Get-RollbackProgress.sql
+sql/performance/active-sessions/Get-SessionInputBuffer.sql
+sql/performance/blocking-locking/Get-SessionLocks.sql
 sql/performance/queries/Get-SingleUsePlanSources.sql
 sql/performance/query-store/Get-MemoryGrantFeedback.sql

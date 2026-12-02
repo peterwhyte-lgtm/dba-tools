@@ -1,29 +1,12 @@
 /*
 Script Name : Get-UnusedIndexes
 Category    : performance
-Purpose     : Identifies indexes with zero read activity but non-zero write overhead
-              since the last SQL Server restart. These indexes slow every INSERT,
-              UPDATE, and DELETE on the table without benefiting any query.
-              Run in the context of the database you want to audit.
-              SCOPE: the filter is type_desc <> 'HEAP' AND is_primary_key = 0, so a
-              CLUSTERED index that is not a primary key IS returned. A clustered PK
-              is excluded. Read type_desc before acting on drop_statement: DROP INDEX
-              against a clustered index is valid T-SQL and converts the table to a
-              heap. This is not hypothetical: run against this repo's own DBAMonitor
-              database on 2026-09-01 it returned 2 rows, both CLUSTERED, on the
-              collector history tables. Acting on those drop_statements would have
-              turned the monitoring history into heaps.
-              Results depend entirely on which database you are sitting in, so quote
-              the database name whenever you report what this script returned.
+Purpose     : Indexes with zero reads but write overhead since the last restart, in the current database.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-unused-indexes/)
 Requires    : VIEW SERVER STATE, VIEW DATABASE STATE
-Notes       : Usage stats reset on SQL Server restart, so run only after several days
-              of representative workload to avoid false positives.
-              Do NOT drop without checking all environments. A zero-read index on
-              PROD may be critical for a month-end report or a rarely-run job.
-              PKs and unique constraints are excluded (structural, cannot be dropped).
-              Review write_count vs total_reads ratio. Drop candidates: write_count
-              high, total_reads = 0, and size_mb large.
+Notes       : A CLUSTERED index that is not a primary key IS returned: DROP INDEX on it turns the table
+              into a heap, so read type_desc before using drop_statement.
+              Stats reset on restart; check every environment before dropping anything.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

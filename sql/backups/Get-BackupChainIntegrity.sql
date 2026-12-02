@@ -1,33 +1,14 @@
 /*
 Script Name : Get-BackupChainIntegrity
 Category    : backups
-Purpose     : LSN continuity analysis for each user database. Verifies the log backup chain
-              from the most recent full backup to now is unbroken, and surfaces damaged
-              backup sets. A gap in the log chain means point-in-time restore is impossible
-              for that window.
+Purpose     : LSN continuity check per user database: is the log backup chain from the last full
+              backup to now unbroken, and are any backup sets damaged?
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-backup-chain-integrity/)
 Requires    : SELECT on msdb, VIEW ANY DATABASE
-Related     : Get-BackupCoverage, Get-LastDatabaseBackupTimes, Get-BackupAge check backup
-              RECENCY. This checks CONTINUITY, which recency cannot see: a database backed
-              up an hour ago can still have an unrestorable gap behind it.
+Related     : Get-BackupCoverage and Get-LastDatabaseBackupTimes check recency; this checks continuity.
 */
--- The Purpose line above deliberately describes only what THIS script does. It used to end
--- "coverage scripts only check recency, not continuity", and because Purpose is the
--- second-highest weighted field in the MCP script index, that sentence made this script win
--- the word "check" on every backup-recency question - so "i need to check when my databases
--- were last backed up" returned the continuity script instead of Get-LastDatabaseBackupTimes.
--- A Purpose line that describes its neighbours competes with them. Comparisons go in Related.
--- Only databases that exist in sys.databases are reported. msdb keeps backup history for
--- dropped databases until it is purged (sp_delete_backuphistory), and those rows used to come
--- back with a NULL recovery model and fall through to "OK - chain is intact", which is a false
--- all-clear for a database that is not there. A dropped database has no chain to protect, and
--- msdb history clean-up is a separate job, so orphaned history is excluded here rather than
--- flagged (same model as Get-BackupCoverage and Get-LastDatabaseBackupTimes, which both start
--- from sys.databases).
--- Databases that are not ONLINE (RECOVERY_PENDING, SUSPECT, OFFLINE, RESTORING, EMERGENCY) are
--- reported too. The no-full-backup branch used to filter d.state = 0, so a database that could
--- not come online and had never been backed up returned no row at all: the worst case was the
--- invisible one. Its state is now in the chain_status text.
+-- Only databases in sys.databases are reported (history for dropped databases is ignored).
+-- Databases that are not ONLINE are reported too, with their state in chain_status.
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;

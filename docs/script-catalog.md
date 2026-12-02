@@ -26,7 +26,6 @@ What is on this instance: version, OS, databases, services, logins, jobs, linked
 | `Get-DatabaseInventory` | Inventory user databases for migration readiness — compatibility level, recovery model, state. | [post](https://sqldba.blog/dba-scripts-get-database-inventory/) |  |  |
 | `Get-DatabaseSnapshotInventory` | Lists all database snapshots with source database, age, and allocated size — snapshots silently consume filegroup space if forgotten. | [post](https://sqldba.blog/dba-scripts-get-database-snapshot-inventory/) |  |  |
 | `Get-DatabaseSummary` | One-row-per-database view of every database on the instance: state, recovery model, log reuse wait, file sizes, backup currency, and configuration flags. Notes column aggregates actionable issues. Reads from system metadata and msdb only — no per-database scan. For used vs free space detail run Get-DatabaseSizesAndFreeSpace. For file-level detail run Get-DatabaseFilesDetail. | [post](https://sqldba.blog/dba-scripts-get-database-summary/) |  |  |
-| `Get-Databases` | Lists all databases with key properties and allocated file sizes. Reads from system metadata only — fast, no per-database scan. Data and log sizes reflect allocated file space, not space used. Run Get-DatabaseSizesAndFreeSpace for used vs free breakdown. | [post](https://sqldba.blog/dba-scripts-get-database-sizes-and-free-space/) |  |  |
 | `Get-JobInventory` | Inventory SQL Agent jobs with owner for migration dependency checks. | [post](https://sqldba.blog/dba-scripts-get-login-and-job-inventory/) |  |  |
 | `Get-LinkedServerAndJobInventory` | Inventory logins, linked servers, and SQL Agent jobs for pre-migration reviews. | [post](https://sqldba.blog/dba-scripts-get-linked-servers/) |  |  |
 | `Get-LinkedServerInventory` | Inventory linked servers for migration and connectivity dependency mapping. | [post](https://sqldba.blog/dba-scripts-get-linked-servers/) |  |  |
@@ -60,6 +59,7 @@ Config score and snapshot, memory, MAXDOP, CPU topology, trace flags, Resource G
 | `Get-SilentFailureAudit` | Find the SQL Server problems that never raise an error. One row per finding across integrity, backup chain, constraint trust, statistics, security and Agent jobs, with why each one stays silent and what to do about it. Run when taking over an instance. | [post](https://sqldba.blog/sql-server-silent-failures/) |  |  |
 | `Get-SqlServerCpuTopologyAndSchedulerDetails` | CPU topology, NUMA layout, scheduler summary, and parallelism configuration in one row. | [post](https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/) |  |  |
 | `Get-TraceFlags` | Active global and session trace flags with descriptions. Reveals undocumented tuning decisions and flags inherited from previous DBAs. | [post](https://sqldba.blog/dba-scripts-get-trace-flags-and-resource-governor/) |  |  |
+| `Get-CpuUtilizationHistory` | CPU use minute by minute for roughly the last four hours, split into SQL Server, other processes and idle. |  |  |  |
 
 ### Monitoring: database health — `sql/monitoring/databases/`
 
@@ -68,7 +68,7 @@ Health posture, integrity-check readiness, DBCC CHECKDB history, suspect pages.
 | Script | What it returns | Post | Writes | HC |
 |--------|-----------------|------|--------|----|
 | `Get-DatabaseHealth` | Review the health and sizing posture of user databases. | [post](https://sqldba.blog/dba-scripts-get-database-health/) |  | yes |
-| `Get-IdentityColumnUsage` | How close every identity column on the instance is to the maximum value of its data type, so an int key is found at 85% rather than when inserts fail with Msg 8115. |  |  |  |
+| `Get-IdentityColumnUsage` | How close every identity column on the instance is to the maximum value of its data type, so an int key is found at 85% rather than when inserts fail with Msg 8115. | [post](https://sqldba.blog/dba-scripts-get-identity-column-usage/) |  |  |
 | `Get-DatabaseIntegrityChecks` | Pre-check database readiness and configuration for integrity validation runs. | [post](https://sqldba.blog/dba-scripts-get-suspect-pages-and-integrity-checks/) |  |  |
 | `Get-LastDbccCheckdb` | Show when each user database last had a successful DBCC CHECKDB run. | [post](https://sqldba.blog/dba-scripts-get-last-dbcc-checkdb/) |  | yes |
 | `Get-SuspectPages` | Show any pages recorded in msdb.dbo.suspect_pages — evidence of I/O or corruption errors. | [post](https://sqldba.blog/dba-scripts-get-suspect-pages-and-integrity-checks/) |  | yes |
@@ -82,7 +82,6 @@ Database and file sizing, free space, filegroups, volumes, transaction log, VLFs
 | `Get-AutogrowthHistory` | Reads autogrowth events from the SQL Server default trace. Autogrowth events during business hours indicate undersized files; frequent events indicate the growth increment is too small. Use this to right-size initial file sizes and growth increments. | [post](https://sqldba.blog/dba-scripts-get-autogrowth-history/) |  | yes |
 | `Get-DatabaseFilesDetail` | Show per-file details for all user databases: path, size, max size, growth settings. | [post](https://sqldba.blog/dba-scripts-get-sql-server-database-file-details/) |  | yes |
 | `Get-DatabaseFreeSpaceSummary` | Allocated, used, and free space for all online databases, ordered by total free space descending. | [post](https://sqldba.blog/dba-scripts-get-database-free-space-summary/) |  |  |
-| `Get-DatabaseGrowthEvents` | Show recent autogrowth events from the default trace for capacity planning. |  |  |  |
 | `Get-DatabaseGrowthForecast` | Project when database files will exhaust their configured size limits, using historical file size changes recorded by the DatabaseGrowth temporal collector. Calculates MB/day growth rate from the first and last observed size within the window, then projects forward to the configured file limit. | [post](https://sqldba.blog/dba-scripts-get-database-growth-risk-and-forecast/) |  |  |
 | `Get-DatabaseGrowthRisk` | Flag databases approaching their configured file size limits. | [post](https://sqldba.blog/dba-scripts-get-database-growth-risk-and-forecast/) |  | yes |
 | `Get-DatabaseSizesAndFreeSpace` | Data and log file sizes with used and free space for all online user databases. Uses dynamic SQL so FILEPROPERTY runs inside each database's own context, where it correctly reports allocated vs used pages. The original CTE approach querying sys.master_files from master caused FILEPROPERTY to return NULL for other databases' files. | [post](https://sqldba.blog/dba-scripts-get-database-sizes-and-free-space/) |  | yes |
@@ -115,6 +114,7 @@ Job overview, failures, schedules, duration trends, alerts and operators.
 | `Get-SqlAgentJobFailureSummary` | Show SQL Agent job failures from the last 7 days with readable timestamps and error messages. | [post](https://sqldba.blog/dba-scripts-get-sql-agent-job-failure-summary/) |  | yes |
 | `Get-SqlAgentJobOwnerAccess` | Checks every SQL Agent job owner the way Agent does before a job starts, and lists the jobs that will fail with error 15404 or "does not have server access". |  |  |  |
 | `Get-SqlAgentJobOverview` | Show all SQL Agent jobs with enabled state, owner, and last run outcome. | [post](https://sqldba.blog/dba-scripts-get-sql-agent-job-overview/) |  | yes |
+| `Get-RunningAgentJobs` | SQL Agent jobs running right now, how long, which step, and how that compares with the usual duration. |  |  |  |
 
 ### Monitoring: error log — `sql/monitoring/error-log/`
 
@@ -163,6 +163,9 @@ What is running right now, with or without execution plans.
 | `Get-ActiveSessions` | Show all active user sessions with current wait type, blocking, elapsed time, and statement. | [post](https://sqldba.blog/dba-scripts-get-active-sessions-and-requests/) |  | yes |
 | `Get-LongRunningQueries` | Active requests with elapsed and wait details — ordered by elapsed time descending. | [post](https://sqldba.blog/dba-scripts-get-long-running-queries/) |  |  |
 | `Get-WorkerThreadsAndActiveSessions` | Active user sessions with CPU, elapsed time, and current worker thread pool usage. | [post](https://sqldba.blog/dba-scripts-get-worker-threads-and-active-sessions/) |  |  |
+| `Get-RollbackProgress` | Sessions rolling back a transaction (KILLED/ROLLBACK or a normal rollback), with percent complete, time left and log still to undo. |  |  |  |
+| `Get-QueryMemoryGrants` | Every query holding or waiting for a memory grant right now, with how much it asked for, got and used, against the semaphore it is queued on. |  |  |  |
+| `Get-SessionInputBuffer` | The last batch every user session sent, including idle sessions holding an open transaction, with who it is blocking. |  |  |  |
 
 ### Performance: blocking and locking — `sql/performance/blocking-locking/`
 
@@ -172,12 +175,12 @@ Blocking chains and summaries, open transactions, lock escalation, deadlocks, co
 |--------|-----------------|------|--------|----|
 | `Get-BlockingChains` | Traces all active blocking chains using a recursive CTE. Returns every session involved in blocking — head blockers, mid-chain nodes, and leaf victims — ordered so each chain reads depth-first. Idle head blockers (sleeping but holding locks) are included; their last executed statement is recovered via sys.dm_exec_connections. Returns no rows when the server is not blocked. | [post](https://sqldba.blog/dba-scripts-get-blocking-chains/) |  |  |
 | `Get-BlockingChainsWithPlan` | Same as Get-BlockingChains.sql with the addition of query_plan for every session that has a cached plan. Use the PowerShell wrapper to extract plans to individual XML files. Plan will be NULL for idle head blockers (no active request) and sessions still in parse/compile. | [post](https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/) |  |  |
-| `Get-BlockingSessions` | Show sessions involved in blocking chains with wait type, timing, and current statement. | [post](https://sqldba.blog/dba-scripts-get-blocking-sessions/) |  |  |
 | `Get-BlockingSummary` | Head blockers with context — who is blocking, how many sessions, and what they are running. | [post](https://sqldba.blog/dba-scripts-get-blocking-sessions/) |  |  |
 | `Get-ContentionAnalysis` | Unified contention summary across lock waits, latch waits, TempDB allocation pressure, and spinlock contention. All figures are cumulative since the last SQL Server restart — high counts on a recently restarted instance are not necessarily concerning. | [post](https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/) |  |  |
 | `Get-DeadlockSummary` | Show recent deadlock events from the system_health XEvent ring buffer. | [post](https://sqldba.blog/dba-scripts-get-deadlock-summary/) |  |  |
 | `Get-LockEscalationStats` | Shows tables with the most lock escalations since last restart. Lock escalation converts row/page locks to a table lock, increasing blocking. | [post](https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/) |  |  |
 | `Get-OpenTransactions` | Active transactions with age, session details, and the SQL currently running or last executed — long-running open transactions cause log growth and block readers in READ_COMMITTED isolation. | [post](https://sqldba.blog/dba-scripts-get-open-transactions/) |  |  |
+| `Get-SessionLocks` | Locks held and requested per session, grouped by table, with plain-English lock modes. |  |  |  |
 
 ### Performance: indexes — `sql/performance/indexes/`
 
@@ -209,6 +212,7 @@ Top CPU and I/O queries, slow queries, plan cache health, implicit conversions, 
 | `Get-StoredProcedurePerformance` | Stored procedures from the plan cache ranked by total elapsed time — shows execution count, average and max duration, CPU, and logical reads. Resets on SQL Server restart or plan eviction. | [post](https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/) |  |  |
 | `Get-TopCpuQueries` | List top 20 CPU-consuming queries with execution counts and timing metrics. | [post](https://sqldba.blog/dba-scripts-get-top-cpu-queries/) |  | yes |
 | `Get-TopIoQueries` | Top 20 queries by total logical reads since last restart — primary I/O pressure source. | [post](https://sqldba.blog/dba-scripts-get-top-cpu-queries/) |  |  |
+| `Get-SingleUsePlanSources` | Groups the single-use ad hoc plans in the plan cache by query shape (query_hash), so the one application query filling CACHESTORE_SQLCP with near-identical plans is named, with its plan count, the memory it holds and a sample of its text. |  |  |  |
 
 ### Performance: Query Store — `sql/performance/query-store/`
 
@@ -234,7 +238,6 @@ Coverage, history, chain integrity, encryption, size trend, restore history, and
 | `Get-BackupChainIntegrity` | LSN continuity analysis for each user database. Verifies the log backup chain from the most recent full backup to now is unbroken. A gap in the log chain means point-in-time restore is impossible for that window — coverage scripts only check recency, not continuity. Also surfaces damaged backup sets. | [post](https://sqldba.blog/dba-scripts-get-backup-chain-integrity/) |  |  |
 | `Get-BackupCoverage` | Review backup coverage per database with a status flag for quick health assessment. | [post](https://sqldba.blog/dba-scripts-get-backup-coverage/) |  | yes |
 | `Get-BackupEncryptionStatus` | Shows TDE status and backup encryption coverage per database. Identifies databases where TDE is on but backups are not encrypted, or where neither TDE nor backup encryption is used. | [post](https://sqldba.blog/dba-scripts-get-backup-encryption-status/) |  |  |
-| `Get-BackupRestoreCompletionTime` | Monitor active backup and restore operations with estimated completion time. |  |  |  |
 | `Get-BackupRestoreDurationEstimate` | Analyze backup duration and throughput metrics from msdb for performance baseline. | [post](https://sqldba.blog/dba-scripts-get-backup-restore-duration-estimate/) |  |  |
 | `Get-BackupSizeTrend` | Monthly backup size trend per database over the last 12 months — an indirect proxy for data growth rate. Shrinking backups can indicate unexpected data loss; growing backups inform storage planning. | [post](https://sqldba.blog/dba-scripts-get-backup-size-trend/) |  |  |
 | `Get-DatabaseBackupHistory` | Review detailed backup history for all databases over the last 2 months. | [post](https://sqldba.blog/dba-scripts-get-database-backup-history/) |  |  |
@@ -405,7 +408,7 @@ Dev and test only. Never run these against production.
 | Script | What it returns | Post | Writes | HC |
 |--------|-----------------|------|--------|----|
 | `Create-BackupChainScenario` | Build a backup chain that shows every case the differential base behaves differently, so the chain inspector query returns something worth reading instead of one full backup and nothing else. | [post](https://sqldba.blog/sql-server-differential-vs-log-backup/) | CreatesObjects |  |
-| `Create-BlockingScenario` | Controlled blocking scenario for testing Get-BlockingChains, Get-BlockingSessions, and blocking analysis tools. |  | WritesData |  |
+| `Create-BlockingScenario` | Controlled blocking scenario for testing Get-BlockingChains, Get-BlockingSummary, and blocking analysis tools. |  | WritesData |  |
 | `Create-IndexProblemScenario` | Build a database that trips every detection in Get-DuplicateIndexes, Get-IndexDesignIssues and Get-UnusedIndexes, so all three can be demonstrated against visible findings instead of an empty result set. | [post](https://sqldba.blog/dba-scripts-get-duplicate-indexes/) | CreatesObjects |  |
 | `Create-OrphanedUserScenario` | Create three deliberate orphaned-user shapes on a LAB instance so Fix-OrphanedUsers can be demonstrated showing every branch it has, instead of the single "cannot auto-fix" line the lab happens to produce today. | [post](https://sqldba.blog/dba-scripts-fix-orphaned-users/) | CreatesObjects |  |
 | `Kill-BlockingSession` | Template for terminating a blocking session after confirming it is safe to do so. Always run Get-BlockingChains first to identify the head blocker and understand the impact before killing anything. |  | WritesData |  |
@@ -419,7 +422,7 @@ Dev and test only. Never run these against production.
 
 ## PowerShell scripts
 
-Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 160 thin wrappers
+Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 163 thin wrappers
 under `powershell/wrappers/` are not listed here: there is exactly one per SQL script, it carries the
 same name, and it does nothing but pass your parameters to the matching `.sql` file. Adding one is
 what makes a SQL script appear in the web UI.
@@ -559,9 +562,9 @@ Dev and test only.
 
 | Layer | Count |
 |-------|-------|
-| SQL scripts | 195 |
-| — of which have a companion post | 185 |
+| SQL scripts | 198 |
+| — of which have a companion post | 184 |
 | — of which are in the health check suite | 45 |
 | — of which create objects or write data | 13 |
 | PowerShell scripts with real logic | 52 |
-| Thin wrappers (one per SQL script) | 160 |
+| Thin wrappers (one per SQL script) | 163 |

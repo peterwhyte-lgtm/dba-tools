@@ -6,7 +6,6 @@ Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-temp-db-hotspots/
 Requires    : VIEW SERVER STATE
 Notes       : Sizes are TempDB space held now (allocated minus deallocated), running queries included.
               elapsed_sec is NULL when the session has no request running.
-              Tested on SQL Server 2025.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

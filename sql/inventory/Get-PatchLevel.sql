@@ -1,17 +1,11 @@
 /*
 Script Name : Get-PatchLevel
 Category    : monitoring
-Purpose     : Reports SQL Server version, Cumulative Update level, edition, and build
-              number for patch-level tracking across an estate.
-              Run on each server to build a patch compliance inventory.
+Purpose     : SQL Server version, Cumulative Update level, edition and build number, for patch tracking.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-patch-level/)
 Requires    : Public (no elevated permissions required)
-Notes       : product_update_level returns the CU number (e.g. CU12) on SQL 2012+.
-              For SQL 2012 RTM this column may be NULL.
-              Compare product_version against https://sqlserverupdates.com to determine
-              whether the instance is on the latest CU for its major version.
-              build_clr_version is included because CLR version changes affect assembly
-              compatibility during upgrades.
+Notes       : product_update_level is the CU number (may be NULL on SQL 2012 RTM).
+              build_clr_version matters for assembly compatibility during upgrades.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

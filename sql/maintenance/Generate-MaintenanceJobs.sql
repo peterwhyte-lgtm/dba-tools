@@ -1,18 +1,12 @@
 /*
 Script Name : Generate-MaintenanceJobs
 Category    : maintenance
-Purpose     : Generates SQL Agent DDL for routine housekeeping jobs:
-              DBA - Integrity Check   DBCC CHECKDB on all online user databases (weekly)
-              DBA - History Cleanup   purges msdb backup history, job history, and
-                                      Database Mail log based on retention periods (weekly)
-              DBA - Cycle Error Log   sp_cycle_errorlog to rotate the SQL Server error log
-                                      and prevent it growing unbounded (weekly)
-              Edit the parameters section, review the output, then run on the target instance.
+Purpose     : Generates SQL Agent DDL for three weekly housekeeping jobs: DBA - Integrity Check (CHECKDB),
+              DBA - History Cleanup (msdb history) and DBA - Cycle Error Log. Review the output, then run it.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-database-integrity-and-housekeeping-jobs/)
 Requires    : any login can generate (it reads no catalog view); run the output as sysadmin
-Notes       : DBCC CHECKDB is resource-intensive. Schedule on a quiet period.
-              On a large estate, consider reducing to monthly or running per-filegroup.
-              History Cleanup deletes msdb rows permanently; retention periods are minimums.
+Notes       : CHECKDB is resource-intensive: schedule it for a quiet period.
+              History Cleanup deletes msdb rows permanently.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -56,9 +50,7 @@ DEALLOCATE c;'
 , N'|', NCHAR(39));
 
 -- ── Step command: history cleanup ─────────────────────────────────────────────
--- EXEC statement parameters must be constants or variables, not function-call
--- expressions; DATEADD(...) inline as a named parameter value fails with
--- "Incorrect syntax near 'DAY'". Assign to a local variable first.
+-- EXEC parameters must be constants or variables, so DATEADD(...) goes into a local variable first.
 DECLARE @cleanCmd nvarchar(max) = REPLACE(
 N'SET NOCOUNT ON;
 DECLARE @BackupCutoff datetime = DATEADD(DAY, -<<BACKUP_DAYS>>, GETDATE());

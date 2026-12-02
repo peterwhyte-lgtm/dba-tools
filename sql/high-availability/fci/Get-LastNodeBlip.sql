@@ -1,17 +1,13 @@
 /*
 Script Name : Get-LastNodeBlip
 Category    : high-availability
-Purpose     : Returns SQL Server error log entries that mention failover, alongside the current
-              instance start time. On an FCI, every node blip causes SQL Server to restart on the
-              receiving node — sqlserver_start_time is when it last came online.
-              If no rows are returned there are no 'failover' entries in the current error log
-              archive; use the PowerShell Get-WinEvent approach to query the Windows Failover
-              Clustering Operational log directly (see blog post).
+Purpose     : Error log entries that mention failover, with the current instance start time. On an FCI
+              every node move restarts SQL Server, so sqlserver_start_time is when it last came online.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-last-node-blip/)
 Requires    : VIEW SERVER STATE, EXECUTE on xp_readerrorlog (sysadmin or securityadmin in practice)
 HealthCheck : Yes
-Notes       : days_up is whole days since the instance started.
-              Tested on SQL Server 2025 (standalone, status row only).
+Notes       : No rows means no failover entries in the current error log: check the Windows Failover
+              Clustering Operational log instead. days_up is whole days since the instance started.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

@@ -1,9 +1,8 @@
 /*
 Script Name : Get-BackupRestoreDurationEstimate
 Category    : backups-and-recovery
-Purpose     : Analyze backup duration and throughput metrics from msdb for performance baseline.
-              One row per database, per backup type, per compression setting: the largest set,
-              with every column on the row taken from that same set.
+Purpose     : Backup duration and throughput from msdb: the largest set per database,
+              per backup type, per compression setting.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-backup-restore-duration-estimate/)
 Requires    : db_datareader on msdb
 */

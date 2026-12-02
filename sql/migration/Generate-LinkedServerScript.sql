@@ -4,16 +4,10 @@ Category    : migration
 Purpose     : Generate sp_addlinkedserver + sp_serveroption + sp_addlinkedsrvlogin DDL for all linked servers.
               Run on SOURCE server. Execute the output on TARGET after migration.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-linked-server-script/)
-Requires    : CONTROL SERVER (sysadmin has it), or ALTER ANY LINKED SERVER plus VIEW ANY DEFINITION.
-              Without ALTER ANY LINKED SERVER provider_string reads NULL; without principal visibility
-              a per-login mapping cannot be named. Either would emit wrong DDL, so the script stops.
-Notes       : Every sp_serveroption value is scripted explicitly, because sp_addlinkedserver
-              defaults differ by product (the 'SQL Server' form starts with rpc and rpc out on).
-              A source with no default mapping ("Not be made") gets sp_droplinkedsrvlogin
-              @locallogin = NULL, otherwise the target would let every login through.
-              Stored remote passwords cannot be scripted: those lines carry ENTER_PASSWORD_HERE.
-              Run unedited, the mapping is created with that literal password and the first
-              query through the linked server fails with Msg 18456.
+Requires    : CONTROL SERVER, or ALTER ANY LINKED SERVER plus VIEW ANY DEFINITION. Without them the script
+              stops, because it would emit wrong DDL.
+Notes       : Every sp_serveroption value is scripted explicitly. Stored remote passwords cannot be
+              scripted: those lines carry ENTER_PASSWORD_HERE, and run unedited they fail with Msg 18456.
               A linked server that already exists on the target is skipped, not altered.
 */
 -- SAFE:ReadOnly

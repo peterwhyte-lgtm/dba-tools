@@ -1,10 +1,8 @@
 /*
 Script Name : Get-ReadableSecondaryUsage
 Category    : high-availability
-Purpose     : Shows Availability Group replica connection modes and read-only routing
-              configuration. Identifies which replicas allow readable secondary access
-              and whether routing is configured. Returns a status row on standalone
-              instances (no AG).
+Purpose     : AG replica connection modes and read-only routing: which replicas allow readable
+              secondary access. Returns a status row on a standalone instance.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-ag-failover-readiness-and-readable-secondary-usage/)
 Requires    : VIEW SERVER STATE
 */

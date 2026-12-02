@@ -1,20 +1,13 @@
 /*
 Script Name : Get-SchemaChangeHistory
 Category    : monitoring
-Purpose     : Recent DDL changes (CREATE, ALTER, DROP) captured by the SQL Server default trace - answers "what changed on this server recently?" after an incident or unexpected behaviour.
-              Requires the default trace to be enabled (on by default). Reads every rollover file the trace still keeps, not only the current one.
+Purpose     : Recent DDL changes (CREATE, ALTER, DROP) from the SQL Server default trace, reading every
+              rollover file it still keeps.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-schema-change-history/)
 Requires    : ALTER TRACE
-Notes       : The default trace keeps 5 rollover files of 20 MB, so the window is a volume, not a period:
-              days on a quiet instance, hours on a busy one. A service restart starts a new file but the
-              older files are still read here.
-              sp_rename writes no DDL event to the default trace, so a renamed object shows only its
-              original Object:Created row under the old name.
-              ALTER TABLE ADD or DROP COLUMN shows as Object:Altered on the table, with no column name.
-              The default trace does not capture the statement text for these events, so there is no
-              sql_text column: the who, where and when are all the trace holds.
-              Database create and drop rows have no object name; object_type reads Database.
-              Auto-created statistics (_WA_Sys_*) are excluded; a user CREATE STATISTICS is kept.
+Notes       : The trace keeps 5 files of 20 MB, so the window is a volume, not a period.
+              It holds who, where and when, not the statement text. sp_rename writes no DDL event.
+              Auto-created statistics (_WA_Sys_*) are excluded.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

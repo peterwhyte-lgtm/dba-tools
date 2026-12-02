@@ -1,25 +1,15 @@
 /*
 Script Name : Get-OrphanedUsers
 Category    : security-and-permissions
-Purpose     : Find database users whose SID matches no server login, the state that makes an
-              account fail to authenticate after a restore, an attach, or a dropped login.
-              Reports whether a login of the same name exists, which is what decides between
-              a straight remap and creating a login first.
+Purpose     : Database users whose SID matches no server login, and whether a login of the
+              same name exists (remap it) or not (create the login, or drop the user).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-orphaned-users/)
 Requires    : VIEW ANY DEFINITION, plus access to each online database it inspects.
               Without VIEW ANY DEFINITION it returns no rows, not an error.
 HealthCheck : Yes
-Notes       : Orphaned users cause login failures for that account. Fix with
-              ALTER USER [username] WITH LOGIN = [login_name]; or DROP USER [username].
-              Users created WITHOUT LOGIN (authentication_type NONE) and contained database
-              users (authentication_type DATABASE) also have no server login by design and are
-              deliberately excluded, they are not orphans.
-              The matching_login lookup compares names in the server collation, so a database on
-              another collation (e.g. case-sensitive) no longer stops the run with Msg 468.
-              status ORPHANED: no way in, remap or drop. status CHECK: a Windows user or group with
-              no login of its own on a server that has Windows group logins, so it may connect
-              through a group. Confirm with EXEC xp_logininfo 'DOMAIN\user', 'all'.
-              SQL Server 2012+ (sys.database_principals.authentication_type). Tested on 2025.
+Notes       : Users created WITHOUT LOGIN and contained database users are excluded by design.
+              status CHECK: a Windows user or group that may still connect through a group login.
+              SQL Server 2012+.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

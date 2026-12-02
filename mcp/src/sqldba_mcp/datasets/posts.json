@@ -21,7 +21,7 @@
  },
  {
   "title": "Backing Up a SQL Server Database with Encryption",
-  "lead": "Encrypted backups are no longer optional in most environments.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/backing-up-a-sql-server-database-with-encryption/"
  },
  {
@@ -58,6 +58,11 @@
   "title": "Creating SQL Logins on an Availability Group (AG) Environment",
   "lead": "In an Availability Group, the databases fail over.",
   "url": "https://sqldba.blog/creating-sql-logins-on-an-availability-group-ag-environment/"
+ },
+ {
+  "title": "CTEs: Recursive and Non-Recursive, With Real Query Differences",
+  "lead": "A non-recursive CTE is a named subquery with the same plan. A recursive CTE walks a hierarchy, and Msg 530 means it hit MAXRECURSION, usually a cycle in the data.",
+  "url": "https://sqldba.blog/ctes-recursive-and-non-recursive-with-real-query-differences/"
  },
  {
   "title": "Database Cannot Be Opened \u2013 It Is in the Middle of a Restore",
@@ -826,7 +831,7 @@
  },
  {
   "title": "Deleting Rows in Batches in SQL Server",
-  "lead": "A DELETE that removes hundreds of thousands of rows in one go is the one that fills the transaction log, locks the whole table and leaves everything else waiting.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/deleting-rows-in-batches-in-sql-server/"
  },
  {
@@ -876,12 +881,12 @@
  },
  {
   "title": "Get Current Date & Time in SQL Server",
-  "lead": "There is no NOW() in SQL Server.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/get-current-date-time-in-sql-server/"
  },
  {
   "title": "Get Database File Names and Paths in SQL Server",
-  "lead": "As a DBA, you regularly need to know where your database files live, how big they are, and how they\u2019re configured to grow.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/get-database-file-names-and-paths-in-sql-server/"
  },
  {
@@ -891,7 +896,7 @@
  },
  {
   "title": "Get Last Database Restore Date and Time in SQL Server",
-  "lead": "Knowing when a database was last restored is useful during incident response, audits, and general environment validation.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/get-last-database-restore-date-and-time-in-sql-server/"
  },
  {
@@ -946,17 +951,17 @@
  },
  {
   "title": "How to Check if Query Store Is Enabled in SQL Server",
-  "lead": "Query Store is one of the most useful features for troubleshooting query performance in SQL Server, but it is not always enabled or usable in the way people expect.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-check-if-query-store-is-enabled-in-sql-server/"
  },
  {
   "title": "How to Check Listening Ports on Windows",
-  "lead": "An application cannot connect, and before you look at firewalls, DNS or logins you need one fact: is SQL Server listening on this machine, and on which port?",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-check-listening-ports-on-windows/"
  },
  {
   "title": "How to Check SQL Server Version",
-  "lead": "Knowing exactly which SQL Server version and build is running is foundational DBA work.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-check-sql-server-version/"
  },
  {
@@ -966,7 +971,7 @@
  },
  {
   "title": "How to Enable Change Data Capture (CDC) in SQL Server",
-  "lead": "Change Data Capture (CDC) allows SQL Server to track inserts, updates, and deletes on selected tables by reading the transaction log and storing changes in system tables.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-enable-change-data-capture-cdc-in-sql-server/"
  },
  {
@@ -976,7 +981,7 @@
  },
  {
   "title": "How to Get the SQL Server IP Address",
-  "lead": "The IP address and port SQL Server answered on are local_net_address and local_tcp_port in sys.dm_exec_connections.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-get-the-sql-server-ip-address/"
  },
  {
@@ -1006,7 +1011,7 @@
  },
  {
   "title": "How to Restore a Database in SQL Server",
-  "lead": "Restoring a database in SQL Server is a core DBA task.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-restore-a-database-in-sql-server/"
  },
  {
@@ -1100,6 +1105,11 @@
   "url": "https://sqldba.blog/rand-vs-newid-in-sql-server/"
  },
  {
+  "title": "xp_readerrorlog: Read the SQL Server Error Log with T-SQL",
+  "lead": "Copy-paste xp_readerrorlog examples that work, a parameter cheat sheet, why generated versions fail, and how to read the log without sysadmin.",
+  "url": "https://sqldba.blog/read-sql-server-error-log-xp-readerrorlog/"
+ },
+ {
   "title": "Restrict What GitHub Copilot Can Run in SSMS (agentExecuteAsUser)",
   "lead": "GitHub Copilot in SSMS runs every query with your permissions. Since SSMS 22.7 you can give it its own low-privilege identity per database: create the user, set agentExecuteAsUser in CONSTITUTION.md, grant IMPERSONATE. Tested, with the errors and the trade-offs.",
   "url": "https://sqldba.blog/restrict-github-copilot-permissions-in-ssms/"
@@ -1123,6 +1133,11 @@
   "title": "Services",
   "lead": "",
   "url": "https://sqldba.blog/services/"
+ },
+ {
+  "title": "Set a Maximum Database File Size in SQL Server (MAXSIZE)",
+  "lead": "Find existing MAXSIZE caps, set one in T-SQL or SSMS, and what SQL Server 2025 does at the cap: 1105 for a data file, 9002 for a log, 5040 if you cap below the current size.",
+  "url": "https://sqldba.blog/set-maximum-database-file-size-in-sql-server/"
  },
  {
   "title": "Set the Default Database for a SQL Server Login",
@@ -1150,8 +1165,13 @@
   "url": "https://sqldba.blog/sql-agent-job-owner-server-access-15404/"
  },
  {
+  "title": "SQL Server Activity Monitor in SSMS (and the Performance Dashboard)",
+  "lead": "Activity Monitor gives you a live look at a SQL Server instance from SSMS with no RDP session. What it shows, what it needs, and when a script does the job better.",
+  "url": "https://sqldba.blog/sql-server-activity-monitor/"
+ },
+ {
   "title": "SQL Server: Ad hoc Update to System Catalogs is Not Supported (Fix)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Ad hoc update to system catalogs is not supported when RECONFIGURE runs: a leftover allow updates setting is the cause. The fix, and an instance-wide check.",
   "url": "https://sqldba.blog/sql-server-ad-hoc-update-system-catalogs-not-supported/"
  },
  {
@@ -1166,7 +1186,7 @@
  },
  {
   "title": "SQL Server: ALTER DATABASE SET ENABLE_BROKER Taking a Long Time (Fix)",
-  "lead": "After a recent Availability Group failover, Database Mail stopped sending emails.",
+  "lead": "ALTER DATABASE... SET ENABLE_BROKER runs for minutes with no error and never finishes.",
   "url": "https://sqldba.blog/sql-server-alter-database-set-enable-broker-hanging/"
  },
  {
@@ -1176,7 +1196,7 @@
  },
  {
   "title": "The Backup Set Holds a Backup of a Database Other Than the Existing Database (Error 3154)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "This is a safety check, not a corruption. There is a database called Sales on this instance, your backup file also contains a database called Sales, and SQL Server can tell they are not the same database.",
   "url": "https://sqldba.blog/sql-server-backup-set-different-database-3154/"
  },
  {
@@ -1195,6 +1215,11 @@
   "url": "https://sqldba.blog/sql-server-cannot-bulk-load-access-denied-4861/"
  },
  {
+  "title": "Cannot Drop Database Because It Is Currently in Use (Error 3702)",
+  "lead": "Cannot drop database because it is currently in use: who is connected, why your own window counts, and the drop that clears them safely.",
+  "url": "https://sqldba.blog/sql-server-cannot-drop-database-currently-in-use-3702/"
+ },
+ {
   "title": "Cannot Execute As the Database Principal (Error 15517)",
   "lead": "SQL Server error 15517, cannot execute as the database principal. Why dbo maps to an orphaned owner after a restore and the one-line fix.",
   "url": "https://sqldba.blog/sql-server-cannot-execute-as-database-principal-15517/"
@@ -1211,12 +1236,12 @@
  },
  {
   "title": "Cannot Open Backup Device: Operating System Error 5 (Access Is Denied)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Cannot open backup device, Msg 3201 with OS error 5: the SQL Server service account cannot write to the backup path. How to check and fix the permissions.",
   "url": "https://sqldba.blog/sql-server-cannot-open-backup-device/"
  },
  {
   "title": "Cannot Open Database Requested by the Login (Errors 4060 and 4064)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Errors 4060 and 4064 look like login failures, but the password is fine. Check the database is there and online, then the login to user mapping.",
   "url": "https://sqldba.blog/sql-server-cannot-open-database-4060/"
  },
  {
@@ -1241,7 +1266,7 @@
  },
  {
   "title": "Compatibility Levels: What Actually Changes When You Bump It",
-  "lead": "\"Bump the compatibility level after a migration\" is standard advice, and Version Upgrade Readiness already tells you which databases are behind.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sql-server-compatibility-level-what-actually-changes/"
  },
  {
@@ -1256,8 +1281,13 @@
  },
  {
   "title": "Conversion Failed When Converting the varchar Value to Data Type int (Error 245)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "The message names the exact value that broke, which is the useful part.",
   "url": "https://sqldba.blog/sql-server-conversion-failed-245/"
+ },
+ {
+  "title": "Could Not Drop Login Because the User Is Currently Logged In (Error 15434)",
+  "lead": "Msg 15434 means the login still has a session open. Disabling it does not end that session: find it, KILL it, and reassign the databases and jobs it owns before the drop.",
+  "url": "https://sqldba.blog/sql-server-could-not-drop-login-currently-logged-in-15434/"
  },
  {
   "title": "Could Not Find Stored Procedure (Error 2812)",
@@ -1281,7 +1311,7 @@
  },
  {
   "title": "The Database Could Not Be Exclusively Locked to Perform the Operation (Error 5030)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Msg 5030 means another connection has the database open.",
   "url": "https://sqldba.blog/sql-server-database-could-not-be-exclusively-locked-5030/"
  },
  {
@@ -1296,17 +1326,17 @@
  },
  {
   "title": "DBCC CHECKDB Found Corruption: What to Actually Do Next",
-  "lead": "DBCC CHECKDB reporting consistency errors is one of the few moments in this job that deserves to feel urgent.",
+  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
   "url": "https://sqldba.blog/sql-server-dbcc-checkdb-corruption-found/"
  },
  {
   "title": "Reading and Fixing a SQL Server Deadlock",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Msg 1205 is SQL Server refusing to let two sessions wait on each other forever. Pull the deadlock graph from system_health, read it, and stop it recurring.",
   "url": "https://sqldba.blog/sql-server-deadlock-troubleshooting/"
  },
  {
   "title": "SQL Server Default Ports",
-  "lead": "Something cannot connect, or the firewall team wants a port number before they will open anything.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sql-server-default-ports/"
  },
  {
@@ -1316,7 +1346,7 @@
  },
  {
   "title": "Violation of PRIMARY KEY Constraint and Cannot Insert Duplicate Key (Errors 2627 and 2601)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Same problem, two enforcement points. 2627 is a constraint saying no (primary key or unique constraint), 2601 is a unique index saying no.",
   "url": "https://sqldba.blog/sql-server-duplicate-key-errors-2627-2601/"
  },
  {
@@ -1356,7 +1386,7 @@
  },
  {
   "title": "Could Not Allocate Space Because the Filegroup Is Full (Error 1105)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 1105 filegroup is full: check free space on the volume, then autogrowth settings and max size caps on the data files.",
   "url": "https://sqldba.blog/sql-server-filegroup-is-full-1105/"
  },
  {
@@ -1366,7 +1396,7 @@
  },
  {
   "title": "The DELETE Statement Conflicted With a FOREIGN KEY Constraint (Error 547)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Read the message before you touch anything, because it names the table and column that is in the way.",
   "url": "https://sqldba.blog/sql-server-foreign-key-conflict-547/"
  },
  {
@@ -1375,13 +1405,18 @@
   "url": "https://sqldba.blog/sql-server-high-cpu/"
  },
  {
+  "title": "SQL Server Implicit Conversion: How CONVERT_IMPLICIT Turns a Seek Into a Scan",
+  "lead": "The same lookup typed as varchar seeks 1 row; typed as nvarchar it scans 100,000. How to spot CONVERT_IMPLICIT in a plan and how to avoid it.",
+  "url": "https://sqldba.blog/sql-server-implicit-conversion-execution-plan/"
+ },
+ {
   "title": "Incorrect Syntax Near in SQL Server (Error 102)",
   "lead": "Msg 102 usually is not a typo. If the same statement runs on one database and fails on another, the parser grammar is chosen by compatibility level, not by the version of the instance.",
   "url": "https://sqldba.blog/sql-server-incorrect-syntax-near-102/"
  },
  {
   "title": "Invalid Object Name in SQL Server (Error 208)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "The table almost always exists. What has gone wrong is the name was resolved in a context you did not expect, and there are only four contexts that matter: the database you are connected to, the",
   "url": "https://sqldba.blog/sql-server-invalid-object-name-208/"
  },
  {
@@ -1396,12 +1431,12 @@
  },
  {
   "title": "SQL Server Isolation Levels (and When to Reach for RCSI)",
-  "lead": "Reading and Fixing a SQL Server Deadlock and Troubleshoot SQL Server Blocking both point at isolation level as part of the fix without covering what the levels actually are.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sql-server-isolation-levels-and-read-committed-snapshot-isolation/"
  },
  {
   "title": "Kerberos vs NTLM in SQL Server: Best Practices",
-  "lead": "There are 2 ways in: a linked server failing as NT AUTHORITY\\ANONYMOUS LOGON, and the discovery that an estate everyone assumed was on Kerberos is running on NTLM.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sql-server-kerberos-vs-ntlm/"
  },
  {
@@ -1411,7 +1446,7 @@
  },
  {
   "title": "Lock Request Time Out Period Exceeded (Error 1222)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 1222 lock request time out period exceeded: find the blocking session, and why SSMS dialogs in Object Explorer hit it so often.",
   "url": "https://sqldba.blog/sql-server-lock-request-timeout-1222/"
  },
  {
@@ -1426,16 +1461,16 @@
  },
  {
   "title": "Login Failed: The Account Is Disabled (Error 18470)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 18470: the login exists but is disabled. How to confirm it, enable it again, and check why it was disabled in the first place.",
   "url": "https://sqldba.blog/sql-server-login-disabled-18470/"
  },
  {
   "title": "Troubleshoot \u201cLogin Failed for User\u201d (Error 18456) in SQL Server",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 18456 login failed: the state number in the error log tells you why. How to find it and what each common state means, with the fix for each.",
   "url": "https://sqldba.blog/sql-server-login-failed-error-18456/"
  },
  {
-  "title": "Login Failed: Server Is in Script Upgrade Mode (Error 18401), and How Long to Wait Before You Worry",
+  "title": "Login Failed: Server Is in Script Upgrade Mode (Error 18401)",
   "lead": "This is the error every patch window can raise and almost nobody plans for. The Cumulative Update installed, the service came back, and now every application login is refused with 18401. Nothing is broken yet. SQL Server is running the second half of the patch, and it will not let anyone in until that half is done.",
   "url": "https://sqldba.blog/sql-server-login-failed-script-upgrade-mode-18401/"
  },
@@ -1450,13 +1485,13 @@
   "url": "https://sqldba.blog/sql-server-login-password-expired-must-change-18487-18488/"
  },
  {
-  "title": "Login Failed: The Login Is From an Untrusted Domain (Error 18452)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "title": "Login Failed: The Login Is From an Untrusted Domain (SQL Server Error 18452)",
+  "lead": "Error 18452 untrusted domain usually means a locked-out account or a changed password still being presented by a service, task or saved connection.",
   "url": "https://sqldba.blog/sql-server-login-untrusted-domain-18452/"
  },
  {
   "title": "SQL Server Management Studio (SSMS): The Complete Guide",
-  "lead": "SQL Server Management Studio is still the tool most production DBAs live in day to day, and it has changed more in the last couple of years than the previous decade.",
+  "lead": "SQL Server Management Studio (SSMS) is Microsoft\u2019s free tool for managing SQL Server.",
   "url": "https://sqldba.blog/sql-server-management-studio-complete-guide/"
  },
  {
@@ -1481,27 +1516,27 @@
  },
  {
   "title": "Fix \u201cMsg 207: Invalid Column Name\u201d in SQL Server",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Msg 207 invalid column name: the column is missing, misspelt, in another schema or table, or the query runs against a different database than you think.",
   "url": "https://sqldba.blog/sql-server-msg-207-invalid-column-name/"
  },
  {
   "title": "Could Not Open a Connection to SQL Server: Error 53 and Named Pipes Error 40",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "The client could not find a SQL Server at the name you typed.",
   "url": "https://sqldba.blog/sql-server-network-path-not-found-error-53/"
  },
  {
   "title": "The Server Principal Is Not Able to Access the Database (Error 916)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "The login worked. That is the part that throws people.",
   "url": "https://sqldba.blog/sql-server-not-able-to-access-database-916/"
  },
  {
   "title": "User, Group or Role Already Exists in the Current Database (Error 15023)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 15023 after a restore: the database user already exists but is orphaned from its login. How to find orphaned users and map them back.",
   "url": "https://sqldba.blog/sql-server-orphaned-users-15023/"
  },
  {
   "title": "Parameter Sniffing in SQL Server: A Measured Example, Not Just the Theory",
-  "lead": "Parameter sniffing is SQL Server doing exactly what it's supposed to do: compiling a query plan based on the actual parameter value passed in the first time it runs, then reusing that plan for later calls.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sql-server-parameter-sniffing/"
  },
  {
@@ -1511,17 +1546,17 @@
  },
  {
   "title": "The Database Principal Owns a Schema in the Database and Cannot Be Dropped (Error 15138)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "DROP USER refuses because dropping the user would leave a schema with no owner.",
   "url": "https://sqldba.blog/sql-server-principal-owns-schema-15138/"
  },
  {
   "title": "A Read of the File Succeeded After Failing (Error 825, the Read-Retry Warning)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Error 825 means a read failed and then succeeded on retry. The query worked, which is why it gets missed. Treat it as an early storage warning.",
   "url": "https://sqldba.blog/sql-server-read-retry-825/"
  },
  {
   "title": "SQL Server Recovery Models Explained",
-  "lead": "\u26a1 If the log will not truncate, the database is almost certainly in Full recovery with no log backup running.",
+  "lead": "Understanding SQL Server recovery models is fundamental to backup strategy, restore capability and transaction log management.",
   "url": "https://sqldba.blog/sql-server-recovery-models-explained/"
  },
  {
@@ -1566,7 +1601,7 @@
  },
  {
   "title": "The SELECT Permission Was Denied on the Object (Error 229)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "This is the last door in the corridor. The login worked (that gate was 18456), the database let the principal in (that one was 916), and now a single object has said no.",
   "url": "https://sqldba.blog/sql-server-select-permission-denied-229/"
  },
  {
@@ -1601,7 +1636,7 @@
  },
  {
   "title": "Diagnose SQL Server\u2019s \u2018String or Binary Data Would Be Truncated\u2019 Error",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "String or binary data would be truncated: Msg 2628 names the table, column and value. How to diagnose it, and the setting that loses data silently.",
   "url": "https://sqldba.blog/sql-server-string-or-binary-data-truncated/"
  },
  {
@@ -1626,7 +1661,7 @@
  },
  {
   "title": "SQL Server Transaction Log Full",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Transaction log full (error 9002)? Check log_reuse_wait_desc first. It names what is holding the log, and the fix follows from that value.",
   "url": "https://sqldba.blog/sql-server-transaction-log-full/"
  },
  {
@@ -1646,7 +1681,7 @@
  },
  {
   "title": "ASYNC_DISKPOOL_LOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "ASYNC_DISKPOOL_LOCK waits are threads coordinating long file operations like creating, zeroing, or encrypting files. Watch it during TDE scans.",
   "url": "https://sqldba.blog/sql-server-wait-async-diskpool-lock/"
  },
  {
@@ -1656,12 +1691,12 @@
  },
  {
   "title": "BACKUP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BACKUP waits are backup threads synchronizing with each other during backup processing. Expected during backups; watch durations instead.",
   "url": "https://sqldba.blog/sql-server-wait-backup/"
  },
  {
   "title": "BACKUPTHREAD Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BACKUPTHREAD waits are backup workers waiting for other threads during backup or restore. Long waits are normal; check backup duration.",
   "url": "https://sqldba.blog/sql-server-wait-backupthread/"
  },
  {
@@ -1671,17 +1706,17 @@
  },
  {
   "title": "BMPALLOCATION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BMPALLOCATION waits relate to bitmap allocation in parallel query plans. Usually tiny; if visible, review parallelism and big hash joins.",
   "url": "https://sqldba.blog/sql-server-wait-bmpallocation/"
  },
  {
   "title": "BPSORT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BPSORT waits are threads coordinating batch-mode sorts. Watch for the 2016-era inefficiency where a batch sort behaves like a hung query.",
   "url": "https://sqldba.blog/sql-server-wait-bpsort/"
  },
  {
   "title": "BROKER_EVENTHANDLER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_EVENTHANDLER waits are the per-instance Service Broker event handler idling; its total roughly equals uptime. Benign, filter it.",
   "url": "https://sqldba.blog/sql-server-wait-broker-eventhandler/"
  },
  {
@@ -1691,52 +1726,52 @@
  },
  {
   "title": "BROKER_RECEIVE_WAITFOR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_RECEIVE_WAITFOR waits are sessions blocked on RECEIVE WAITFOR against an empty Service Broker queue. Expected; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-broker-receive-waitfor/"
  },
  {
   "title": "BROKER_TASK_STOP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_TASK_STOP waits are Service Broker task handlers waiting up to ten seconds to shut down when no Broker work exists. Benign timer.",
   "url": "https://sqldba.blog/sql-server-wait-broker-task-stop/"
  },
  {
   "title": "BROKER_TO_FLUSH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_TO_FLUSH waits are the Service Broker lazy flusher idling, ticking one second per second even when Broker is unused. Filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-broker-to-flush/"
  },
  {
   "title": "BROKER_TRANSMISSION_TABLE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_TRANSMISSION_TABLE waits cover writing inactive Service Broker transmission objects to a tempdb worktable. Benign housekeeping.",
   "url": "https://sqldba.blog/sql-server-wait-broker-transmission-table/"
  },
  {
   "title": "BROKER_TRANSMISSION_WORK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_TRANSMISSION_WORK waits relate to Service Broker transmission work availability, similar to BROKER_TRANSMITTER. Benign; filter it.",
   "url": "https://sqldba.blog/sql-server-wait-broker-transmission-work/"
  },
  {
   "title": "BROKER_TRANSMITTER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BROKER_TRANSMITTER waits are the two Service Broker transmitter threads idling on an empty transmission queue. Benign; grows 2s per second.",
   "url": "https://sqldba.blog/sql-server-wait-broker-transmitter/"
  },
  {
   "title": "CHECK_TABLES_INITIALIZATION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CHECK_TABLES_INITIALIZATION waits are parallel DBCC CHECKDB threads taking turns through an initialization mutex. Benign DBCC overhead.",
   "url": "https://sqldba.blog/sql-server-wait-check-tables-initialization/"
  },
  {
   "title": "CHECK_TABLES_THREAD_BARRIER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CHECK_TABLES_THREAD_BARRIER waits are parallel DBCC threads waiting at sync barriers. Normal for parallel checks; beware the hang case.",
   "url": "https://sqldba.blog/sql-server-wait-check-tables-thread-barrier/"
  },
  {
   "title": "CHECKPOINT_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CHECKPOINT_QUEUE waits are the background checkpoint process idling between requests. Completely benign, filter it out of wait analysis.",
   "url": "https://sqldba.blog/sql-server-wait-checkpoint-queue/"
  },
  {
   "title": "CHKPT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CHKPT waits occur once at instance startup while the background checkpoint process waits for its start signal. Benign; expect exactly one.",
   "url": "https://sqldba.blog/sql-server-wait-chkpt/"
  },
  {
@@ -1746,22 +1781,22 @@
  },
  {
   "title": "CLR_AUTO_EVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CLR_AUTO_EVENT waits are CLR worker threads waiting on auto-reset events, normally just idle threads. Long waits are typical and expected.",
   "url": "https://sqldba.blog/sql-server-wait-clr-auto-event/"
  },
  {
   "title": "CLR_MANUAL_EVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CLR_MANUAL_EVENT waits are CLR worker threads waiting on manual-reset events, normally idle threads. Only unsafe assemblies change the story.",
   "url": "https://sqldba.blog/sql-server-wait-clr-manual-event/"
  },
  {
   "title": "CLR_SEMAPHORE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CLR_SEMAPHORE waits are CLR tasks waiting on a semaphore. Usually benign; if it grows, review your CLR assemblies\u2019 resource handling.",
   "url": "https://sqldba.blog/sql-server-wait-clr-semaphore/"
  },
  {
   "title": "CMEMPARTITIONED Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CMEMPARTITIONED waits are contention on a partitioned memory object, the structure designed to relieve CMEMTHREAD pressure. Usually minor.",
   "url": "https://sqldba.blog/sql-server-wait-cmempartitioned/"
  },
  {
@@ -1771,22 +1806,22 @@
  },
  {
   "title": "COLUMNSTORE_BUILD_THROTTLE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "COLUMNSTORE_BUILD_THROTTLE waits are parallel columnstore build threads waiting while the first segment builds single-threaded to size grants.",
   "url": "https://sqldba.blog/sql-server-wait-columnstore-build-throttle/"
  },
  {
   "title": "COMMIT_TABLE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "COMMIT_TABLE waits are contention on the hidden commit table behind Change Tracking. Many tracked tables plus small transactions drive it.",
   "url": "https://sqldba.blog/sql-server-wait-commit-table/"
  },
  {
   "title": "CXROWSET_SYNC Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CXROWSET_SYNC waits happen when parallel scan threads coordinate access to the shared parent rowset. Benign; tune parallelism if unwanted.",
   "url": "https://sqldba.blog/sql-server-wait-cxrowset-sync/"
  },
  {
   "title": "CXSYNC_CONSUMER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CXSYNC_CONSUMER waits are consumer threads at parallel exchange sync points, split out of CXPACKET in SQL Server 2022 and Azure SQL.",
   "url": "https://sqldba.blog/sql-server-wait-cxsync-consumer/"
  },
  {
@@ -1796,92 +1831,92 @@
  },
  {
   "title": "DAC_INIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DAC_INIT waits occur while the Dedicated Admin Connection listener initializes at startup. One-time and benign; make sure DAC works though.",
   "url": "https://sqldba.blog/sql-server-wait-dac-init/"
  },
  {
   "title": "DBMIRROR_DBM_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DBMIRROR_DBM_MUTEX waits occur on a database mirror while parallel threads replay log records. Normally benign, seen only on the mirror.",
   "url": "https://sqldba.blog/sql-server-wait-dbmirror-dbm-mutex/"
  },
  {
   "title": "DBMIRROR_EVENTS_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DBMIRROR_EVENTS_QUEUE waits are the main database mirroring thread waiting for events. Benign whenever mirroring is configured; filter it.",
   "url": "https://sqldba.blog/sql-server-wait-dbmirror-events-queue/"
  },
  {
   "title": "DBMIRROR_SEND Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DBMIRROR_SEND waits mean database mirroring cannot push log over the network fast enough, slowing the principal on synchronous sessions.",
   "url": "https://sqldba.blog/sql-server-wait-dbmirror-send/"
  },
  {
   "title": "DBMIRROR_WORKER_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DBMIRROR_WORKER_QUEUE waits are database mirroring worker tasks waiting for more work. Long waits on quiet databases are expected; benign.",
   "url": "https://sqldba.blog/sql-server-wait-dbmirror-worker-queue/"
  },
  {
   "title": "DBMIRRORING_CMD Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DBMIRRORING_CMD waits cover mirroring configuration, state changes, and log flush waits. Usually benign; mirror log disk if it dominates.",
   "url": "https://sqldba.blog/sql-server-wait-dbmirroring-cmd/"
  },
  {
   "title": "DEADLOCK_ENUM_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DEADLOCK_ENUM_MUTEX waits synchronize the deadlock monitor with sys.dm_os_waiting_tasks so only one deadlock search runs at a time. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-deadlock-enum-mutex/"
  },
  {
   "title": "DIRTY_PAGE_POLL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DIRTY_PAGE_POLL waits are the indirect checkpoint background task sleeping between polls for dirty pages. Purely benign, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-dirty-page-poll/"
  },
  {
   "title": "DIRTY_PAGE_TABLE_LOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DIRTY_PAGE_TABLE_LOCK waits are redo and read threads contending on the dirty page list of an AG readable secondary under heavy load.",
   "url": "https://sqldba.blog/sql-server-wait-dirty-page-table-lock/"
  },
  {
   "title": "DISKIO_SUSPEND Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DISKIO_SUSPEND waits mean database I/O is frozen for an external snapshot backup and sessions are stalled until the tool thaws it.",
   "url": "https://sqldba.blog/sql-server-wait-diskio-suspend/"
  },
  {
   "title": "DISPATCHER_QUEUE_SEMAPHORE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DISPATCHER_QUEUE_SEMAPHORE waits are dispatcher pool threads waiting for work, used by backups and In-Memory OLTP. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-dispatcher-queue-semaphore/"
  },
  {
   "title": "DPT_ENTRY_LOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DPT_ENTRY_LOCK waits are AG secondary redo and read threads contending on the same dirty page entries, reads and writes on the same tables.",
   "url": "https://sqldba.blog/sql-server-wait-dpt-entry-lock/"
  },
  {
   "title": "DROPTEMP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DROPTEMP waits are exponential back-off retries after a failed temp table drop, usually following a deadlock. Check the error log for details.",
   "url": "https://sqldba.blog/sql-server-wait-droptemp/"
  },
  {
   "title": "DUMP_LOG_COORDINATOR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "DUMP_LOG_COORDINATOR and its queue variant occur while fn_dump_dblog reads log records from backups. Normal during log forensics.",
   "url": "https://sqldba.blog/sql-server-wait-dump-log-coordinator/"
  },
  {
   "title": "EC Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "EC waits mean pages are being read from a Buffer Pool Extension file. High values show BPE working hard; single-threaded scans feel it most.",
   "url": "https://sqldba.blog/sql-server-wait-ec/"
  },
  {
   "title": "EE_PMOLOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "EE_PMOLOCK waits are threads synchronizing on a memory object used during statement execution. Rarely a contention point; check churn.",
   "url": "https://sqldba.blog/sql-server-wait-ee-pmolock/"
  },
  {
   "title": "EXCHANGE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "EXCHANGE waits occur inside the parallelism exchange iterator during parallel queries. Read it like CXPACKET, check MAXDOP and plans.",
   "url": "https://sqldba.blog/sql-server-wait-exchange/"
  },
  {
   "title": "EXECSYNC Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "EXECSYNC waits occur when parallel threads wait for a single thread to build a shared construct like a bitmap or spool. Usually benign.",
   "url": "https://sqldba.blog/sql-server-wait-execsync/"
  },
  {
@@ -1901,7 +1936,7 @@
  },
  {
   "title": "FT_IFTS_SCHEDULER_IDLE_WAIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "FT_IFTS_SCHEDULER_IDLE_WAIT waits are the full-text search scheduler idling with no work queued. Safely ignored; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-ft-ifts-scheduler-idle-wait/"
  },
  {
@@ -1911,17 +1946,17 @@
  },
  {
   "title": "FT_MASTER_MERGE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "FT_MASTER_MERGE waits are threads in a full-text master merge waiting on each other. Stagger indexing and reorganize jobs to avoid issues.",
   "url": "https://sqldba.blog/sql-server-wait-ft-master-merge/"
  },
  {
   "title": "HADR_AG_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_AG_MUTEX waits are threads queuing for exclusive access to an Availability Group\u2019s configuration during DDL and cluster commands.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-ag-mutex/"
  },
  {
   "title": "HADR_CLUSAPI_CALL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_CLUSAPI_CALL waits are threads calling Windows Failover Cluster APIs for Availability Group operations. Normally benign background noise.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-clusapi-call/"
  },
  {
@@ -1931,12 +1966,12 @@
  },
  {
   "title": "HADR_FILESTREAM_IOMGR_IOCOMPLETION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_FILESTREAM_IOMGR_IOCOMPLETION waits are a FILESTREAM AG timer ticking every half second, even with no AGs configured. Filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-filestream-iomgr-iocompletion/"
  },
  {
   "title": "HADR_GROUP_COMMIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_GROUP_COMMIT waits are Availability Group commits batching into shared log blocks. Expected optimization; tunable if throughput drops.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-group-commit/"
  },
  {
@@ -1946,7 +1981,7 @@
  },
  {
   "title": "HADR_LOGCAPTURE_WAIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_LOGCAPTURE_WAIT means an Availability Group log capture thread is waiting for new log to ship. Expected and benign, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-logcapture-wait/"
  },
  {
@@ -1956,17 +1991,17 @@
  },
  {
   "title": "HADR_NOTIFICATION_DEQUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_NOTIFICATION_DEQUEUE waits are a background task waiting for the next Windows cluster notification. Expected and benign on AG servers.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-notification-dequeue/"
  },
  {
   "title": "HADR_SEEDING_LIMIT_BACKUPS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_SEEDING_LIMIT_BACKUPS waits appear during Availability Group automatic seeding, often with very long durations. Benign; watch the DMVs.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-seeding-limit-backups/"
  },
  {
   "title": "HADR_TIMER_TASK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_TIMER_TASK waits cover Availability Group timer scheduling, including the waits between periodic AG tasks. Benign, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-timer-task/"
  },
  {
@@ -1976,47 +2011,47 @@
  },
  {
   "title": "HADR_WORK_POOL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_WORK_POOL waits are threads synchronizing on the Availability Group background work task object. Benign AG plumbing; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-work-pool/"
  },
  {
   "title": "HADR_WORK_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_WORK_QUEUE waits are Availability Group background workers waiting for work to be assigned. Completely benign, filter them out.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-work-queue/"
  },
  {
   "title": "HP_SPOOL_BARRIER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HP_SPOOL_BARRIER waits came from a flawed parallel spool bug fix, added and removed across versions. If you see it, patch to current CUs.",
   "url": "https://sqldba.blog/sql-server-wait-hp-spool-barrier/"
  },
  {
   "title": "HTBUILD Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HTBUILD waits are threads synchronizing while building a shared batch-mode hash table. High values usually mean data skew across threads.",
   "url": "https://sqldba.blog/sql-server-wait-htbuild/"
  },
  {
   "title": "HTDELETE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HTDELETE waits are threads synchronizing at the end of a batch-mode hash join. Common with columnstore; high values usually mean thread skew.",
   "url": "https://sqldba.blog/sql-server-wait-htdelete/"
  },
  {
   "title": "HTMEMO Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HTMEMO waits are batch-mode threads synchronizing before scanning the shared hash table to output matches. Driven by thread skew.",
   "url": "https://sqldba.blog/sql-server-wait-htmemo/"
  },
  {
   "title": "HTREINIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HTREINIT waits are batch-mode threads synchronizing before resetting a hash join for the next partial join. Part of the HT* skew family.",
   "url": "https://sqldba.blog/sql-server-wait-htreinit/"
  },
  {
   "title": "HTREPARTITION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HTREPARTITION waits are batch-mode threads synchronizing while repartitioning a shared hash table, usually after it outgrew its memory.",
   "url": "https://sqldba.blog/sql-server-wait-htrepartition/"
  },
  {
   "title": "IMPPROV_IOWAIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "IMPPROV_IOWAIT waits are bulk load operations waiting on reads from the source file. Slow source storage or network shares are the usual cause.",
   "url": "https://sqldba.blog/sql-server-wait-impprov-iowait/"
  },
  {
@@ -2026,12 +2061,12 @@
  },
  {
   "title": "KSOURCE_WAKEUP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "KSOURCE_WAKEUP waits are the service control task waiting for Service Control Manager requests like shutdown. One eternal wait; benign.",
   "url": "https://sqldba.blog/sql-server-wait-ksource-wakeup/"
  },
  {
   "title": "LATCH_DT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LATCH_DT waits are for a destroy-mode latch on a non-page structure. Extremely rare; find the latch class in sys.dm_os_latch_stats.",
   "url": "https://sqldba.blog/sql-server-wait-latch-dt/"
  },
  {
@@ -2041,12 +2076,12 @@
  },
  {
   "title": "LATCH_KP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LATCH_KP waits are keep-mode latches on non-page structures, pinning them without blocking readers. Near zero always; check latch classes.",
   "url": "https://sqldba.blog/sql-server-wait-latch-kp/"
  },
  {
   "title": "LATCH_NL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LATCH_NL waits are the null latch mode, present for completeness and essentially never used. Always zero; nothing to investigate.",
   "url": "https://sqldba.blog/sql-server-wait-latch-nl/"
  },
  {
@@ -2056,12 +2091,12 @@
  },
  {
   "title": "LATCH_UP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LATCH_UP waits are update-mode latches on internal non-page structures. Diagnose by latch class in sys.dm_os_latch_stats, not by mode.",
   "url": "https://sqldba.blog/sql-server-wait-latch-up/"
  },
  {
   "title": "LAZYWRITER_SLEEP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LAZYWRITER_SLEEP waits are the lazy writer sleeping between buffer pool checks, one second at a time. Benign; filter it out of analysis.",
   "url": "https://sqldba.blog/sql-server-wait-lazywriter-sleep/"
  },
  {
@@ -2081,7 +2116,7 @@
  },
  {
   "title": "LCK_M_RIn_NL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_RIn_NL waits are blocked insert-range key locks under SERIALIZABLE isolation, typically from concurrent inserts probing the same range.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-rin-nl/"
  },
  {
@@ -2091,7 +2126,7 @@
  },
  {
   "title": "LCK_M_RS_U Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_RS_U waits are blocked update-range key locks under SERIALIZABLE isolation, typical of update-where-key patterns colliding on a range.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-rs-u/"
  },
  {
@@ -2121,12 +2156,12 @@
  },
  {
   "title": "LOGMGR_FLUSH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LOGMGR_FLUSH waits mean a thread generating log records is waiting for the current log flush to finish. Treat it like WRITELOG pressure.",
   "url": "https://sqldba.blog/sql-server-wait-logmgr-flush/"
  },
  {
   "title": "LOGMGR_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LOGMGR_QUEUE waits are the log writer threads waiting for work. One of the most common benign waits on every instance; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-logmgr-queue/"
  },
  {
@@ -2136,7 +2171,7 @@
  },
  {
   "title": "LOGMGR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LOGMGR waits occur while a database waits for outstanding log I/O to finish before closing. Rare, and usually tied to slow log storage.",
   "url": "https://sqldba.blog/sql-server-wait-logmgr/"
  },
  {
@@ -2146,17 +2181,17 @@
  },
  {
   "title": "MEMORY_ALLOCATION_EXT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "MEMORY_ALLOCATION_EXT waits are threads switching to preemptive mode to allocate memory. Usually benign noise on every busy instance.",
   "url": "https://sqldba.blog/sql-server-wait-memory-allocation-ext/"
  },
  {
   "title": "METADATA_LAZYCACHE_RWLOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "METADATA_LAZYCACHE_RWLOCK waits guard lazily-populated metadata caches; replaced by MD_LAZYCACHE_RWLOCK from SQL Server 2012 onward.",
   "url": "https://sqldba.blog/sql-server-wait-metadata-lazycache-rwlock/"
  },
  {
   "title": "MSQL_DQ Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "MSQL_DQ waits mean a task is waiting for a distributed query against a linked server to finish. Tune the remote side and data movement.",
   "url": "https://sqldba.blog/sql-server-wait-msql-dq/"
  },
  {
@@ -2171,22 +2206,22 @@
  },
  {
   "title": "ONDEMAND_TASK_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "ONDEMAND_TASK_QUEUE waits are a background task waiting for high-priority system requests like DTC commits. Long waits are good news.",
   "url": "https://sqldba.blog/sql-server-wait-ondemand-task-queue/"
  },
  {
   "title": "PAGEIOLATCH_DT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGEIOLATCH_DT waits are destroy-mode buffer latches during I/O. Essentially never significant; long waits indicate disk subsystem issues.",
   "url": "https://sqldba.blog/sql-server-wait-pageiolatch-dt/"
  },
  {
   "title": "PAGEIOLATCH_KP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGEIOLATCH_KP waits are keep-mode latches on pages in I/O requests. Mode completeness only; SH and EX carry the real I/O latch signal.",
   "url": "https://sqldba.blog/sql-server-wait-pageiolatch-kp/"
  },
  {
   "title": "PAGEIOLATCH_NL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGEIOLATCH_NL is the null mode of the I/O page latch family, unused in practice. Always zero; check SH and EX for real I/O latch issues.",
   "url": "https://sqldba.blog/sql-server-wait-pageiolatch-nl/"
  },
  {
@@ -2196,17 +2231,17 @@
  },
  {
   "title": "PAGELATCH_DT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGELATCH_DT waits are destroy-mode latches on in-memory pages, present for mode completeness and essentially never a real signal.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-dt/"
  },
  {
   "title": "PAGELATCH_KP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGELATCH_KP waits are keep-mode latches pinning in-memory pages against destruction. Compatible with everything but destroy; near zero.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-kp/"
  },
  {
   "title": "PAGELATCH_NL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGELATCH_NL is the null page latch mode, present for completeness and not used in practice. Always zero; the real modes carry the signal.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-nl/"
  },
  {
@@ -2221,12 +2256,12 @@
  },
  {
   "title": "PARALLEL_BACKUP_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_BACKUP_QUEUE waits occur while parallel restore threads serialize output for RESTORE HEADERONLY, FILELISTONLY, or LABELONLY.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-backup-queue/"
  },
  {
   "title": "PARALLEL_REDO_DRAIN_WORKER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_REDO_DRAIN_WORKER waits are the main redo thread draining outstanding work at sync points like checkpoints. Benign redo behavior.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-drain-worker/"
  },
  {
@@ -2236,12 +2271,12 @@
  },
  {
   "title": "PARALLEL_REDO_LOG_CACHE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_REDO_LOG_CACHE waits occur occasionally after redo flow-control bottlenecks on AG replicas. Part of normal parallel redo; benign.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-log-cache/"
  },
  {
   "title": "PARALLEL_REDO_TRAN_LIST Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_REDO_TRAN_LIST waits are the main redo thread accessing the list of transactions being redone on an AG replica. Benign bookkeeping.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-tran-list/"
  },
  {
@@ -2251,17 +2286,17 @@
  },
  {
   "title": "PARALLEL_REDO_WORKER_SYNC Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_REDO_WORKER_SYNC waits are the main AG redo thread waiting for its worker threads to complete. Normal redo behavior; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-worker-sync/"
  },
  {
   "title": "PARALLEL_REDO_WORKER_WAIT_WORK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PARALLEL_REDO_WORKER_WAIT_WORK waits are AG parallel redo workers idling with nothing to replay. Expected on secondaries, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-worker-wait-work/"
  },
  {
   "title": "PERFORMANCE_COUNTERS_RWLOCK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PERFORMANCE_COUNTERS_RWLOCK waits synchronize adding and removing performance counter instances, like per-database counters. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-performance-counters-rwlock/"
  },
  {
@@ -2281,7 +2316,7 @@
  },
  {
   "title": "PREEMPTIVE_OLEDBOPS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OLEDBOPS waits are threads in preemptive mode talking to OLE DB providers, the linked server plumbing beside OLEDB and MSQL_DQ.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-oledbops/"
  },
  {
@@ -2301,7 +2336,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_CREATEFILE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_CREATEFILE waits are Windows CreateFile calls, opening as well as creating files. FILESTREAM and slow file systems drive it.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-createfile/"
  },
  {
@@ -2311,7 +2346,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_DSGETDCNAME Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_DSGETDCNAME waits are Windows DsGetDcName calls locating a domain controller. Slow DC discovery means slow authentication.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-dsgetdcname/"
  },
  {
@@ -2321,22 +2356,22 @@
  },
  {
   "title": "PREEMPTIVE_OS_FILEOPS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_FILEOPS waits are generic Windows file system calls made outside SQL Server scheduling. Usually backup or file-level activity.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-fileops/"
  },
  {
   "title": "PREEMPTIVE_OS_FLUSHFILEBUFFERS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_FLUSHFILEBUFFERS waits are FlushFileBuffers calls forcing writes to durable media. The top wait on SQL Server on Linux by design.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-flushfilebuffers/"
  },
  {
   "title": "PREEMPTIVE_OS_GETDISKFREESPACE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_GETDISKFREESPACE waits are Windows GetDiskFreeSpace calls checking volume space, from engine checks and monitoring queries.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-getdiskfreespace/"
  },
  {
   "title": "PREEMPTIVE_OS_GETPROCADDRESS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_GETPROCADDRESS waits track resolving extended stored procedure addresses in DLLs, and can absorb whole XP runtimes via an old bug.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-getprocaddress/"
  },
  {
@@ -2346,7 +2381,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_LOGONUSER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_LOGONUSER waits are Windows LogonUser calls, common with proxies and linked servers using mapped credentials. Check AD health.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-logonuser/"
  },
  {
@@ -2366,7 +2401,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_PIPEOPS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_PIPEOPS waits track Windows pipe operations, almost always xp_cmdshell. The wait lasts as long as the external command.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-pipeops/"
  },
  {
@@ -2376,7 +2411,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_REPORTEVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_REPORTEVENT waits are Windows ReportEvent calls writing to the event log. Growth means something is logging heavily.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-reportevent/"
  },
  {
@@ -2386,7 +2421,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_WAITFORSINGLEOBJECT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_OS_WAITFORSINGLEOBJECT waits are threads synchronizing with external client processes. Troubleshoot alongside ASYNC_NETWORK_IO.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-waitforsingleobject/"
  },
  {
@@ -2396,12 +2431,12 @@
  },
  {
   "title": "PREEMPTIVE_SB_STOPENDPOINT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_SB_STOPENDPOINT waits are threads calling Windows while shutting down a Service Broker endpoint. Rare lifecycle marker.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-sb-stopendpoint/"
  },
  {
   "title": "PREEMPTIVE_SP_SERVER_DIAGNOSTICS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PREEMPTIVE_SP_SERVER_DIAGNOSTICS waits are the background thread running sp_server_diagnostics health checks. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-sp-server-diagnostics/"
  },
  {
@@ -2411,47 +2446,47 @@
  },
  {
   "title": "PRINT_ROLLBACK_PROGRESS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PRINT_ROLLBACK_PROGRESS waits are an ALTER DATABASE with ROLLBACK IMMEDIATE waiting for killed transactions to finish rolling back.",
   "url": "https://sqldba.blog/sql-server-wait-print-rollback-progress/"
  },
  {
   "title": "PVS_PREALLOCATE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PVS_PREALLOCATE waits are the Accelerated Database Recovery background task pacing Persistent Version Store space preallocation. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-pvs-preallocate/"
  },
  {
   "title": "PWAIT_ALL_COMPONENTS_INITIALIZED Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PWAIT_ALL_COMPONENTS_INITIALIZED waits are background tasks waiting at startup for engine components to finish initializing. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-pwait-all-components-initialized/"
  },
  {
   "title": "PWAIT_DIRECTLOGCONSUMER_GETNEXT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PWAIT_DIRECTLOGCONSUMER_GETNEXT waits are log-reading threads waiting for the next log block to be supplied. Benign log reader idling.",
   "url": "https://sqldba.blog/sql-server-wait-pwait-directlogconsumer-getnext/"
  },
  {
   "title": "PWAIT_EXTENSIBILITY_CLEANUP_TASK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PWAIT_EXTENSIBILITY_CLEANUP_TASK waits come from a Machine Learning Services background task sleeping 300 seconds at a time. Filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-pwait-extensibility-cleanup-task/"
  },
  {
   "title": "PWAIT_HADR_WORKITEM_COMPLETED Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PWAIT_HADR_WORKITEM_COMPLETED waits track async Availability Group operations like adding or removing databases. Long waits mean a stall.",
   "url": "https://sqldba.blog/sql-server-wait-pwait-hadr-workitem-completed/"
  },
  {
   "title": "QDS_ASYNC_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_ASYNC_QUEUE waits are threads waiting on the queue of Query Store data being asynchronously persisted. Benign background machinery.",
   "url": "https://sqldba.blog/sql-server-wait-qds-async-queue/"
  },
  {
   "title": "QDS_CLEANUP_STALE_QUERIES_TASK_MAIN_LOOP_SLEEP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_CLEANUP_STALE_QUERIES_TASK_MAIN_LOOP_SLEEP waits are the Query Store cleanup task sleeping between runs. Benign timer; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-qds-cleanup-stale-queries-task-main-loop-sleep/"
  },
  {
   "title": "QDS_DYN_VECTOR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_DYN_VECTOR waits are threads accessing a thread-safe Query Store data structure. Internal bookkeeping; not a contention point.",
   "url": "https://sqldba.blog/sql-server-wait-qds-dyn-vector/"
  },
  {
@@ -2461,57 +2496,57 @@
  },
  {
   "title": "QDS_PERSIST_TASK_MAIN_LOOP_SLEEP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_PERSIST_TASK_MAIN_LOOP_SLEEP waits are the Query Store background writer sleeping between flushes. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-qds-persist-task-main-loop-sleep/"
  },
  {
   "title": "QDS_SHUTDOWN_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_SHUTDOWN_QUEUE waits are a Query Store background task idling on its shutdown signal queue. Benign; common on Azure SQL, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-qds-shutdown-queue/"
  },
  {
   "title": "QDS_STMT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QDS_STMT waits are threads latching the Query Store hash map to register new queries. Ad hoc workloads should use AUTO capture mode.",
   "url": "https://sqldba.blog/sql-server-wait-qds-stmt/"
  },
  {
   "title": "QRY_PROFILE_LIST_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QRY_PROFILE_LIST_MUTEX waits guard the query profiling statistics list. A known 2016/2017 hang with trace flag 7412 involved it (KB 4089239).",
   "url": "https://sqldba.blog/sql-server-wait-qry-profile-list-mutex/"
  },
  {
   "title": "QUERY_EXECUTION_INDEX_SORT_EVENT_OPEN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QUERY_EXECUTION_INDEX_SORT_EVENT_OPEN waits are parallel offline index build threads synchronizing on shared sort files during the sort.",
   "url": "https://sqldba.blog/sql-server-wait-query-execution-index-sort-event-open/"
  },
  {
   "title": "QUERY_TASK_ENQUEUE_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "QUERY_TASK_ENQUEUE_MUTEX waits appear when batch-mode query threads wait for sibling threads to finish initializing. Benign coordination.",
   "url": "https://sqldba.blog/sql-server-wait-query-task-enqueue-mutex/"
  },
  {
   "title": "REDO_THREAD_PENDING_WORK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "REDO_THREAD_PENDING_WORK waits are an AG secondary\u2019s redo thread waiting for more log to apply. Expected on quiet AGs, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-redo-thread-pending-work/"
  },
  {
   "title": "REPLICA_WRITES Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "REPLICA_WRITES waits are tasks waiting for page writes to database snapshots or DBCC internal replicas, tied to snapshot copy-on-write cost.",
   "url": "https://sqldba.blog/sql-server-wait-replica-writes/"
  },
  {
   "title": "REQUEST_DISPENSER_PAUSE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "REQUEST_DISPENSER_PAUSE waits occur while outstanding I/O drains so a snapshot backup can freeze the database. Partner wait to DISKIO_SUSPEND.",
   "url": "https://sqldba.blog/sql-server-wait-request-dispenser-pause/"
  },
  {
   "title": "REQUEST_FOR_DEADLOCK_SEARCH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "REQUEST_FOR_DEADLOCK_SEARCH waits are the deadlock monitor idling between searches, normally every 5 seconds. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-request-for-deadlock-search/"
  },
  {
   "title": "RESERVED_MEMORY_ALLOCATION_EXT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "RESERVED_MEMORY_ALLOCATION_EXT waits happen while allocating memory from a query\u2019s reserved grant. Watch it on columnstore ETL workloads.",
   "url": "https://sqldba.blog/sql-server-wait-reserved-memory-allocation-ext/"
  },
  {
@@ -2521,7 +2556,7 @@
  },
  {
   "title": "RESOURCE_SEMAPHORE_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "RESOURCE_SEMAPHORE_MUTEX waits guard the code that hands out query memory and threads. The real problem is the wait that follows it.",
   "url": "https://sqldba.blog/sql-server-wait-resource-semaphore-mutex/"
  },
  {
@@ -2536,27 +2571,27 @@
  },
  {
   "title": "RESTORE_MSDA_THREAD_BARRIER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "RESTORE_MSDA_THREAD_BARRIER waits sync threads restoring from multiple backup devices. Pre-2019 errors could hang restores at this barrier.",
   "url": "https://sqldba.blog/sql-server-wait-restore-msda-thread-barrier/"
  },
  {
   "title": "RTDATA_LIST Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "RTDATA_LIST waits guard runtime metrics for natively-compiled procedures. A known 2014 bug (KB 3007050) made it excessive; patch fixes it.",
   "url": "https://sqldba.blog/sql-server-wait-rtdata-list/"
  },
  {
   "title": "SESSION_WAIT_STATS_CHILDREN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SESSION_WAIT_STATS_CHILDREN waits synchronize updates to sys.dm_exec_session_wait_stats data for a session. Meta-bookkeeping; benign.",
   "url": "https://sqldba.blog/sql-server-wait-session-wait-stats-children/"
  },
  {
   "title": "SHUTDOWN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SHUTDOWN waits mean a SHUTDOWN statement is waiting for active connections to finish. Find and kill the blocking sessions to proceed.",
   "url": "https://sqldba.blog/sql-server-wait-shutdown/"
  },
  {
   "title": "SLEEP_BPOOL_FLUSH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SLEEP_BPOOL_FLUSH waits mean checkpoint is pacing its writes to avoid flooding the disk. Benign unless a checkpoint is actually blocked.",
   "url": "https://sqldba.blog/sql-server-wait-sleep-bpool-flush/"
  },
  {
@@ -2571,62 +2606,62 @@
  },
  {
   "title": "SLEEP_TASK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SLEEP_TASK waits are generic task sleeps, usually benign background noise, but on a live waiting task they can flag hash spills to tempdb.",
   "url": "https://sqldba.blog/sql-server-wait-sleep-task/"
  },
  {
   "title": "SNI_CRITICAL_SECTION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SNI_CRITICAL_SECTION waits are threads synchronizing inside the SQL Server Network Interface while processing client packets. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-sni-critical-section/"
  },
  {
   "title": "SNI_TASK_COMPLETION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SNI_TASK_COMPLETION waits occur while tasks finish during a NUMA node state change, as new network listeners are created. Rare and benign.",
   "url": "https://sqldba.blog/sql-server-wait-sni-task-completion/"
  },
  {
   "title": "SOS_DISPATCHER_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_DISPATCHER_MUTEX waits guard the dispatcher pool management code, including pool size adjustments. Internal machinery; benign.",
   "url": "https://sqldba.blog/sql-server-wait-sos-dispatcher-mutex/"
  },
  {
   "title": "SOS_MEMORY_TOPLEVELBLOCKALLOCATOR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_MEMORY_TOPLEVELBLOCKALLOCATOR waits guard the allocator that steals memory from the buffer pool. VAS exhaustion is the known trigger.",
   "url": "https://sqldba.blog/sql-server-wait-sos-memory-toplevelblockallocator/"
  },
  {
   "title": "SOS_PHYS_PAGE_CACHE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_PHYS_PAGE_CACHE waits guard physical page allocation with locked pages in memory. Usually quiet; a NUMA bug spiked it on 2012/2014.",
   "url": "https://sqldba.blog/sql-server-wait-sos-phys-page-cache/"
  },
  {
   "title": "SOS_SYNC_TASK_ENQUEUE_EVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_SYNC_TASK_ENQUEUE_EVENT waits occur when a task starts synchronously, with the starter waiting for it to begin. Rare and benign.",
   "url": "https://sqldba.blog/sql-server-wait-sos-sync-task-enqueue-event/"
  },
  {
   "title": "SOS_WORK_DISPATCHER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_WORK_DISPATCHER waits are idle SQLOS threads waiting for work. Top wait on SQL Server 2019+ and Azure SQL, and safely ignored.",
   "url": "https://sqldba.blog/sql-server-wait-sos-work-dispatcher/"
  },
  {
   "title": "SOS_WORKER_MIGRATION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SOS_WORKER_MIGRATION waits track workers migrating between schedulers within a NUMA node, added with SQL Server 2019 balancing. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-sos-worker-migration/"
  },
  {
   "title": "SP_SERVER_DIAGNOSTICS_SLEEP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SP_SERVER_DIAGNOSTICS_SLEEP waits are the system health monitor sleeping between sp_server_diagnostics runs. Benign; safely ignored.",
   "url": "https://sqldba.blog/sql-server-wait-sp-server-diagnostics-sleep/"
  },
  {
   "title": "SQLCLR_APPDOMAIN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SQLCLR_APPDOMAIN waits occur while CLR waits for an application domain to finish starting. Watch for repeated appdomain unload/reload cycles.",
   "url": "https://sqldba.blog/sql-server-wait-sqlclr-appdomain/"
  },
  {
   "title": "SQLCLR_ASSEMBLY Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SQLCLR_ASSEMBLY waits are threads waiting for access to the loaded assembly list in an appdomain. Rarely significant; check load churn.",
   "url": "https://sqldba.blog/sql-server-wait-sqlclr-assembly/"
  },
  {
@@ -2636,7 +2671,7 @@
  },
  {
   "title": "SQLTRACE_INCREMENTAL_FLUSH_SLEEP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SQLTRACE_INCREMENTAL_FLUSH_SLEEP waits are the trace writer sleeping between flushes to the default trace file. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-sqltrace-incremental-flush-sleep/"
  },
  {
@@ -2716,12 +2751,12 @@
  },
  {
   "title": "TERMINATE_LISTENER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "TERMINATE_LISTENER waits occur while a network (SNI) listener is destroyed, during shutdowns and network reconfigurations. Benign marker.",
   "url": "https://sqldba.blog/sql-server-wait-terminate-listener/"
  },
  {
   "title": "TRACE_EVTNOTIF Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "TRACE_EVTNOTIF waits occur once per fired event notification. High-frequency audit events like schema access checks drive the volume.",
   "url": "https://sqldba.blog/sql-server-wait-trace-evtnotif/"
  },
  {
@@ -2731,12 +2766,12 @@
  },
  {
   "title": "UCS_SESSION_REGISTRATION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "UCS_SESSION_REGISTRATION waits guard the list of Service Broker sessions during add and remove operations. Trivial and benign.",
   "url": "https://sqldba.blog/sql-server-wait-ucs-session-registration/"
  },
  {
   "title": "VDI_CLIENT_OTHER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "VDI_CLIENT_OTHER waits come from automatic seeding threads waiting for work, and the threads persist until restart after seeding completes.",
   "url": "https://sqldba.blog/sql-server-wait-vdi-client-other/"
  },
  {
@@ -2746,42 +2781,42 @@
  },
  {
   "title": "WAIT_XTP_CKPT_CLOSE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_CKPT_CLOSE waits are threads waiting for an In-Memory OLTP checkpoint to complete. Benign XTP machinery; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-ckpt-close/"
  },
  {
   "title": "WAIT_XTP_HOST_WAIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_HOST_WAIT waits are In-Memory OLTP operations started by the database engine and implemented by the host. Benign; filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-host-wait/"
  },
  {
   "title": "WAIT_XTP_OFFLINE_CKPT_LOG_IO Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_OFFLINE_CKPT_LOG_IO waits are In-Memory OLTP checkpoint threads waiting on log read I/O. Slow log storage stretches them.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-offline-ckpt-log-io/"
  },
  {
   "title": "WAIT_XTP_OFFLINE_CKPT_NEW_LOG Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_OFFLINE_CKPT_NEW_LOG waits are In-Memory OLTP checkpoint threads waiting for new log to scan. Expected wherever XTP is enabled.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-offline-ckpt-new-log/"
  },
  {
   "title": "WAIT_XTP_RECOVERY Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_RECOVERY waits mean database recovery is waiting for memory-optimized objects to load. The database stays offline until it finishes.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-recovery/"
  },
  {
   "title": "WAIT_XTP_TASK_SHUTDOWN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAIT_XTP_TASK_SHUTDOWN waits occur while waiting for an In-Memory OLTP thread to complete and shut down. Benign lifecycle machinery.",
   "url": "https://sqldba.blog/sql-server-wait-wait-xtp-task-shutdown/"
  },
  {
   "title": "WAITFOR_PER_QUEUE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAITFOR_PER_QUEUE waits are Service Broker workers waiting on WAITFOR RECEIVE against a specific queue in activation. Normal Broker idling.",
   "url": "https://sqldba.blog/sql-server-wait-waitfor-per-queue/"
  },
  {
   "title": "WAITFOR Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "WAITFOR waits are sessions running WAITFOR DELAY or TIME statements. User-initiated by definition; big totals mean code is sleeping on purpose.",
   "url": "https://sqldba.blog/sql-server-wait-waitfor/"
  },
  {
@@ -2791,37 +2826,37 @@
  },
  {
   "title": "XE_BUFFERMGR_ALLPROCESSED_EVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_BUFFERMGR_ALLPROCESSED_EVENT waits occur while Extended Events session buffers flush to their targets on a background thread. Benign.",
   "url": "https://sqldba.blog/sql-server-wait-xe-buffermgr-allprocessed-event/"
  },
  {
   "title": "XE_DISPATCHER_WAIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_DISPATCHER_WAIT waits are Extended Events dispatcher threads waiting for event buffers to process. Benign; filter out of analysis.",
   "url": "https://sqldba.blog/sql-server-wait-xe-dispatcher-wait/"
  },
  {
   "title": "XE_FILE_TARGET_TVF Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_FILE_TARGET_TVF waits occur while queries read Extended Events file targets via sys.fn_xe_file_target_read_file. Tracks your own reads.",
   "url": "https://sqldba.blog/sql-server-wait-xe-file-target-tvf/"
  },
  {
   "title": "XE_LIVE_TARGET_TVF Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_LIVE_TARGET_TVF waits appear while someone watches an Extended Events live data stream, usually in SSMS. Benign; close idle viewers.",
   "url": "https://sqldba.blog/sql-server-wait-xe-live-target-tvf/"
  },
  {
   "title": "XE_TIMER_EVENT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_TIMER_EVENT waits are Extended Events dispatch timers implementing MAX_DISPATCH_LATENCY. Benign background noise, filter it out.",
   "url": "https://sqldba.blog/sql-server-wait-xe-timer-event/"
  },
  {
   "title": "XE_TIMER_MUTEX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XE_TIMER_MUTEX waits guard the Extended Events engine\u2019s timer structures, like dispatch latency timers. Internal machinery; benign.",
   "url": "https://sqldba.blog/sql-server-wait-xe-timer-mutex/"
  },
  {
   "title": "XTP_PREEMPTIVE_TASK Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "XTP_PREEMPTIVE_TASK waits are generic In-Memory OLTP background workers running preemptively. Watch the Telemetry XE session edge case.",
   "url": "https://sqldba.blog/sql-server-wait-xtp-preemptive-task/"
  },
  {
@@ -2896,7 +2931,7 @@
  },
  {
   "title": "Testing Remote Server Port Connectivity with PowerShell",
-  "lead": "An application cannot connect to SQL Server, and before anyone goes near a configuration file there is one question to settle: is the port reachable from this server, or is something in the path blocking it?",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/testing-remote-server-port-connectivity-with-powershell/"
  },
  {
@@ -2910,13 +2945,18 @@
   "url": "https://sqldba.blog/troubleshooting-database-mirroring-issues-in-sql-server/"
  },
  {
+  "title": "Tune a Slow Query With Copilot in SSMS",
+  "lead": "A slow query scanning 200,000 rows to return 18. Copilot in SSMS read the plan itself, found the implicit conversion and the non-sargable YEAR(), and gave a rewrite and an index. What worked, and what to check yourself.",
+  "url": "https://sqldba.blog/tune-a-slow-query-with-copilot-in-ssms/"
+ },
+ {
   "title": "Understanding SQL Server AG Latency (AAG Latency Explained)",
   "lead": "As a production SQL Server DBA, one of the fastest health checks I run on an Always On Availability Group is a latency check.",
   "url": "https://sqldba.blog/understanding-sql-server-ag-latency-aag-latency-explained/"
  },
  {
   "title": "Understanding WHERE 1=1 and WHERE 1=2 in SQL Queries",
-  "lead": "In SQL, you will often see queries written using WHERE 1=1 or WHERE 1=2.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/understanding-where-1-1-and-where-1-2-in-sql/"
  },
  {
@@ -2941,7 +2981,7 @@
  },
  {
   "title": "What WITH (NOLOCK) Actually Does in SQL Server",
-  "lead": "Almost every SQL Server developer has copied WITH (NOLOCK) onto the end of a query at some point, usually because someone said it \"makes queries faster\" or \"avoids blocking.\" Both of those things are technically true.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/what-with-nolock-actually-does-in-sql-server/"
  },
  {
@@ -2966,7 +3006,7 @@
  },
  {
   "title": "Working with SQL Server Database Master Keys",
-  "lead": "SQL Server uses an encryption hierarchy to protect secrets such as credentials, asymmetric keys and certificates.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/working-with-sql-server-database-master-keys/"
  }
 ]

@@ -1,7 +1,7 @@
 /*
 Script Name : Get-TopIoQueries
 Category    : performance-troubleshooting
-Purpose     : Top 20 queries by total logical reads since last restart — primary I/O pressure source.
+Purpose     : Top 20 cached queries by total logical reads, the main source of I/O pressure.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-top-cpu-queries/)
 Requires    : VIEW SERVER STATE
 */

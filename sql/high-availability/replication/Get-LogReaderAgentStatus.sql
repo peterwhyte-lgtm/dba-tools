@@ -1,10 +1,8 @@
 /*
 Script Name : Get-LogReaderAgentStatus
 Category    : high-availability
-Purpose     : Monitors Log Reader Agent activity — status, delivery latency, transaction and command
-              counts, and any replication errors. Returns the last 24 hours of history.
-              Finds the distribution database automatically and returns a status row when
-              replication is not configured, so it is safe to run from master on any instance.
+Purpose     : Log Reader Agent history for the last 24 hours: status, latency, counts and errors.
+              Returns a status row when replication is not configured, so it is safe to run anywhere.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-replication-agent-status/)
 Requires    : db_owner or replmonitor role on the distribution database
 */

@@ -1,19 +1,14 @@
 /*
 Script Name : Get-MemoryGrantSpills
 Category    : performance
-Purpose     : Top queries by memory grant spills to TempDB. Spills occur when SQL grants
-              less memory than a sort or hash join operator needs, forcing intermediate
-              results to disk. Invisible in wait stats — shows as TempDB I/O pressure
-              or RESOURCE_SEMAPHORE waits. Needs the total_spills column, which arrived in
-              SQL Server 2016 SP2 and 2017 CU3, so the script detects the column rather than
-              testing a version number.
+Purpose     : Top queries by memory grant spills to TempDB, where a sort or hash join got less
+              memory than it needed. Needs the total_spills column (SQL Server 2016 SP2 and
+              2017 CU3 onwards), which the script detects.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/)
 Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL Server 2022 and later)
-Notes       : total_spills counts 8 KB pages. Ad-hoc and sp_executesql statements carry no dbid in
-              sys.dm_exec_sql_text, so the database comes from the plan's compile database instead;
-              filtering on the text's dbid alone dropped every ad-hoc and prepared spill.
-              The diagnosis reads averages, so a query that spills on some executions only can
-              still average over the CRITICAL line; max_spills_single_exec shows the worst run.
+Notes       : total_spills counts 8 KB pages. For ad-hoc and sp_executesql statements the database
+              comes from the plan's compile database.
+              The diagnosis reads averages; max_spills_single_exec shows the worst run.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

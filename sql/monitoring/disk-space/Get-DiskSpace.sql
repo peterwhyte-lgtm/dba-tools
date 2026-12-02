@@ -4,16 +4,14 @@ Category    : storage-capacity-management
 Purpose     : Show free and used space per volume that hosts SQL Server database files.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-disk-space/)
 Requires    : VIEW SERVER STATE
-Notes       : Uses sys.dm_os_volume_stats — shows only volumes with at least one database
-              file. For OS-level disk summary across all drives use Get-DiskSpaceSummary.ps1.
+Notes       : Only volumes holding a database file appear; for every drive use Get-DiskSpaceSummary.ps1.
 HealthCheck : Yes
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
 
--- Group on the volume identity only: total/available bytes can change between file
--- samples mid-query, which duplicated volume rows when they were in the GROUP BY.
+-- Group on the volume identity only: byte counts can change mid-query and would duplicate rows.
 SELECT
     vs.volume_mount_point,
     vs.logical_volume_name,

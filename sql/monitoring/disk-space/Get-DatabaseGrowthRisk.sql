@@ -5,16 +5,8 @@ Purpose     : Flag databases approaching their configured file size limits.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-growth-risk-and-forecast/)
 Requires    : VIEW ANY DATABASE
 HealthCheck : Yes
-Notes       : max_size of -1 and of 268435456 both mean "no configured ceiling": MS Docs
-              documents 268435456 as the 2 TB default cap SQL Server gives a log file, so a
-              default install would otherwise report a fake 2097152 MB limit and a false OK.
-              Same convention as Generate-CollectorJob-DatabaseGrowth.sql. A file deliberately
-              capped at exactly 2 TB is indistinguishable from the default and reads as unlimited.
-              growth_limit_mb sums only the files that have a real ceiling, so read
-              unlimited_files first: any value above 0 means the limit is partial.
-              Driven from sys.databases, so a database that has been dropped cannot appear
-              here at all. Get-DatabaseGrowthForecast reads collector history, which
-              outlives the database, and filters dropped databases out to match.
+Notes       : max_size -1 and 268435456 (the 2 TB log default) both mean no configured ceiling.
+              growth_limit_mb sums only capped files, so read unlimited_files first.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

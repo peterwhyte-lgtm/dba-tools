@@ -1,11 +1,8 @@
 /*
 Script Name : Get-DuplicateIndexes
 Category    : performance
-Purpose     : Exact duplicate and overlapping (prefix) indexes across all user databases.
-              Duplicates waste storage and double/triple write overhead for every DML
-              operation. Overlapping indexes (A's key columns are a left-prefix of B's)
-              usually mean B makes A redundant. Combines with usage stats to flag duplicates
-              that are also unused — the highest priority to remove.
+Purpose     : Exact duplicate and overlapping (left-prefix) indexes across all user databases,
+              with usage stats to flag the ones that are also unused.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-duplicate-indexes/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 */

@@ -5,15 +5,8 @@ Purpose     : Review backup coverage per database with a status flag for quick h
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-backup-coverage/)
 Requires    : VIEW ANY DATABASE, db_datareader on msdb
 HealthCheck : Yes
-Notes       : This is the DAILY OPERATIONS check: it assumes a nightly full and frequent log
-              backups, so its thresholds are deliberately tighter than Get-RecoveryModelAudit,
-              which asks the slower question of whether a database is CONFIGURED sanely.
-              The same instance can therefore be "stale" here and not there. That is intended;
-              adjust the two variables below to your own backup SLA rather than assuming the
-              defaults describe your shop.
-
-              Only ONLINE databases are reported. An offline database cannot be backed up, and
-              including it produced a NO_FULL_BACKUP row that sorted to the top of the report.
+Notes       : Daily operations check: thresholds are tighter than Get-RecoveryModelAudit on purpose.
+              Set the two variables below to your backup SLA. ONLINE databases only.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -34,10 +27,7 @@ WITH latest_backups AS (
             ORDER BY bs.backup_finish_date DESC
         ) AS rn
     FROM msdb.dbo.backupset AS bs
-    /* Copy-only LOG backups are excluded: they preserve the log archive point and do not
-       truncate the log, so counting one would suppress FULL_RECOVERY_NO_LOG and STALE_LOG
-       and report OK against a log that is still growing without bound. Copy-only FULL
-       backups are deliberately kept, because a copy-only full is a valid restore base. */
+    /* Copy-only LOG backups excluded (they truncate nothing); copy-only FULLs kept (valid restore base) */
     WHERE bs.type <> 'L' OR bs.is_copy_only = 0
 ),
 coverage AS (
@@ -62,16 +52,8 @@ coverage AS (
       AND d.state_desc = 'ONLINE'
     GROUP BY d.name, d.recovery_model_desc
 ),
-/*
-  SEVERITY ORDER. Ranked, then the rank drives both the status text and the sort, so the
-  report cannot claim to be worst-first while sorting on something else.
-
-  FULL_RECOVERY_NO_LOG sits ABOVE STALE_FULL deliberately. Ranking stale-full higher meant a
-  database in FULL recovery that had never had a log backup, but whose nightly full had merely
-  run late, reported STALE_FULL — which reads as "the job was slow" when the real finding is a
-  log growing without bound. That is the accidental-FULL incident, mislabelled. This ordering
-  matches Get-RecoveryModelAudit so the two scripts cannot disagree about the same database.
-*/
+/* Severity rank drives both status and sort. FULL_RECOVERY_NO_LOG ranks above STALE_FULL,
+   matching Get-RecoveryModelAudit, so the two scripts agree about the same database. */
 ranked AS (
     SELECT c.*,
         CASE

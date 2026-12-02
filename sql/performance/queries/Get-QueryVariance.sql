@@ -1,7 +1,8 @@
 /*
 Script Name : Get-QueryVariance
 Category    : performance
-Purpose     : Queries from the plan cache where max execution time is at least 5x the minimum — the primary signal for parameter sniffing and plan instability. High execution count with high variance means the same query performs very differently depending on the parameter values in the cached plan.
+Purpose     : Queries from the plan cache where max execution time is at least 5x the minimum,
+              the primary signal for parameter sniffing and plan instability.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/)
 Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL Server 2022 and later)
 Notes       : Ad-hoc and sp_executesql statements carry no dbid in sys.dm_exec_sql_text, so

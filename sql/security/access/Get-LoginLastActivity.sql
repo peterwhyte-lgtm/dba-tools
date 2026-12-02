@@ -3,21 +3,14 @@ Script Name : Get-LoginLastActivity
 Category    : monitoring
 Purpose     : All SQL and Windows logins with current session status, connection details, and
               disabled state, plus sysadmin and securityadmin membership.
-              Note: SQL Server does not record "last login time" natively without a SQL Server
-              Audit configured. This script shows what is available: current active sessions
-              and login metadata.
-              For historical last-login tracking, enable a Server Audit with LOGIN action group.
+              SQL Server records no last login time without a Server Audit: this shows the
+              sessions connected now.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-login-security-audit/)
 Requires    : VIEW SERVER STATE, VIEW ANY DEFINITION
-Notes       : Role membership is read from sys.server_role_members AND IS_SRVROLEMEMBER, not
-              from IS_SRVROLEMEMBER alone. IS_SRVROLEMEMBER returned 0 for a virtual service
-              account that sys.server_role_members shows as a direct sysadmin (SQL Server 2025
-              CU8), so the catalog is the primary source and the function adds Windows group
-              membership the catalog cannot see.
-              is_securityadmin additionally excludes sysadmins: IS_SRVROLEMEMBER returns 1 for
-              every role when the principal is a sysadmin, which reported 14 logins as
-              securityadmin on a lab instance whose catalog holds only 4. Without that
-              exclusion the column means "sysadmin or securityadmin", not securityadmin.
+Notes       : Role membership is read from sys.server_role_members first, then IS_SRVROLEMEMBER,
+              which adds Windows group membership the catalog cannot see.
+              is_securityadmin excludes sysadmins, because IS_SRVROLEMEMBER returns 1 for every
+              role when the principal is a sysadmin.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

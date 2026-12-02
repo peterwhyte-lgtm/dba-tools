@@ -1,11 +1,8 @@
 /*
 Script Name : Get-QueryStoreForcedPlans
 Category    : performance
-Purpose     : Forced plans in Query Store with failure counts, plan age, forcing reason,
-              and whether the forced plan is still the cheapest available option.
-              A force_failure_count > 0 means QS is silently reverting to natural plans,
-              queries you think are protected are not.
-              Run in the context of the target database (-Database <dbname>).
+Purpose     : Forced plans in Query Store with failure counts, plan age and forcing reason, and whether
+              the forced plan is still the cheapest. Run in the target database (-Database <dbname>).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-store-regressions-and-forced-plans/)
 Requires    : VIEW DATABASE PERFORMANCE STATE (SQL Server 2022+) or VIEW DATABASE STATE
 */

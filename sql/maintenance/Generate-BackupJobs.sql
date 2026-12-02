@@ -8,13 +8,13 @@ Purpose     : Generates SQL Agent DDL to create three scheduled maintenance jobs
               Edit the parameters section, review the output, then run on the target instance.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-backup-jobs/)
 Requires    : VIEW ANY DATABASE
-Notes       : Output requires sysadmin or SQLAgentOperatorRole on the target instance.
+Notes       : Output requires sysadmin on the target instance (it creates a job category and sets job owners).
               The backup root path must exist on the SQL Server host before jobs first run.
               Log backup job skips SIMPLE recovery model databases automatically.
-              Cleanup step uses the PowerShell subsystem — SQL Agent service account needs
+              Cleanup step uses the PowerShell subsystem: the SQL Agent service account needs
               delete rights on the backup folder.
-              On AGs: use @FullBackupPreference to avoid full backups on the wrong replica;
-              this script backs up whatever instance it runs on.
+              On AGs: this script backs up whatever instance it runs on; it does not check
+              the AG backup preference, so deploy it to the replica you want backing up.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

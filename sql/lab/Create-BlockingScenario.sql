@@ -1,7 +1,7 @@
 /*
 Script Name : Create-BlockingScenario
 Category    : lab
-Purpose     : Controlled blocking scenario for testing Get-BlockingChains, Get-BlockingSessions,
+Purpose     : Controlled blocking scenario for testing Get-BlockingChains, Get-BlockingSummary,
               and blocking analysis tools.
 Author      : Peter Whyte (https://sqldba.blog)
 Requires    : CREATE TABLE, INSERT, UPDATE, DROP TABLE
@@ -122,7 +122,7 @@ ORDER BY r.wait_time DESC;
 
 -- PowerShell alternatives (run in a separate terminal):
 --   .\run.ps1 Get-BlockingChains     -- recursive chain with depth and downstream waiters
---   .\run.ps1 Get-BlockingSessions   -- flat view of all blocked sessions
+--   .\run.ps1 Get-BlockingChains     -- full chain with every blocked session's statement
 --   .\run.ps1 Get-ActiveSessions     -- all active sessions including open transactions
 
 

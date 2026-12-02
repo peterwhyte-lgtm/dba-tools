@@ -1,7 +1,8 @@
 /*
 Script Name : Get-DatabaseMailQueue
 Category    : monitoring
-Purpose     : Database Mail items that are failed, retrying, or unsent — plus last 24 hours of sent mail for context. Shows error detail for failed items.
+Purpose     : Database Mail items that are failed, retrying or unsent, with the error detail, plus the
+              last 24 hours of sent mail for context.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-service-broker-health-and-database-mail-queue/)
 Requires    : msdb access (DatabaseMailUserRole or sysadmin)
 */

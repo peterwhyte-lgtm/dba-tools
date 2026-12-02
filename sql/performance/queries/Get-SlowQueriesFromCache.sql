@@ -1,11 +1,10 @@
 /*
 Script Name : Get-SlowQueriesFromCache
 Category    : performance-troubleshooting
-Purpose     : Top 20 queries by average elapsed time from the plan cache — identifies habitually slow queries.
+Purpose     : Top 20 queries by average elapsed time from the plan cache: the habitually slow ones.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-top-cpu-queries/)
 Requires    : VIEW SERVER STATE
-Notes       : Covers cached plans since last restart or plan eviction. Complements
-              Get-LongRunningQueries (live requests) and Get-TopCpuQueries (total CPU).
+Notes       : Covers plans still in cache, not history.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

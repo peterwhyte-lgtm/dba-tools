@@ -4,9 +4,8 @@ Category    : storage-capacity-management
 Purpose     : Show transaction log size, used space, free space, and percent used per database.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-transaction-log-size-and-usage/)
 Requires    : VIEW SERVER STATE (DBCC SQLPERF), read on msdb.dbo.backupset
-Notes       : Usage figures come from DBCC SQLPERF(LOGSPACE), which reports every database.
-              FILEPROPERTY is current-database-scoped and silently returned 0 for all other
-              databases (fixed 2026-07-19). Offline databases show NULL usage.
+Notes       : Usage comes from DBCC SQLPERF(LOGSPACE), which reports every database.
+              Offline databases show NULL usage.
 HealthCheck : Yes
 */
 -- SAFE:ReadOnly

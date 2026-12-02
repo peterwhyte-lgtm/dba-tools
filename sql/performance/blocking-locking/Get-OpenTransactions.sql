@@ -1,11 +1,10 @@
 /*
 Script Name : Get-OpenTransactions
 Category    : performance
-Purpose     : Active transactions with age, session details, and the SQL currently running or last executed — long-running open transactions cause log growth and block readers in READ_COMMITTED isolation.
+Purpose     : Active transactions with age, session details and the SQL running or last executed.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-open-transactions/)
 Requires    : VIEW SERVER STATE
 Notes       : sql_text is the running statement, or for a sleeping session the last batch it sent.
-              Tested on SQL Server 2025.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

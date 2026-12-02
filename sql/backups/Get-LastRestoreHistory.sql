@@ -1,12 +1,11 @@
 /*
 Script Name : Get-LastRestoreHistory
 Category    : backups
-Purpose     : Full restore history from msdb — when each database was last restored, from which backup, and by whom. Use to verify DR restore tests have actually been run.
+Purpose     : Last restore per database from msdb: when, from which backup, and by whom.
+              Use it to check that DR restore tests have actually been run.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-last-restore-history/)
 Requires    : msdb access (db_datareader on msdb or sysadmin)
-Notes       : A database only appears here if it has ever been restored. An instance with no
-              restore history returns an explicit NO RESTORE HISTORY row rather than an empty
-              result set — zero restores is the finding, not a blank screen.
+Notes       : No restore history returns a NO RESTORE HISTORY row, not an empty grid.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
@@ -37,9 +36,7 @@ END
         rh.destination_database_name,
         rh.restore_date,
         DATEDIFF(DAY, rh.restore_date, GETDATE()) AS days_since_restore,
-        -- msdb restorehistory.restore_type (Microsoft Learn): D = Database, F = File,
-        -- G = Filegroup, I = Differential, L = Log, V = Verifyonly. P and R are not on
-        -- the Learn page, so their labels keep the raw code; anything else shows as-is.
+        -- restore_type codes per Microsoft Learn; P, R and anything unlisted keep the raw code
         CASE rh.restore_type
             WHEN 'D' THEN 'Database'
             WHEN 'I' THEN 'Differential'

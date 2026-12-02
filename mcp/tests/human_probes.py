@@ -177,7 +177,7 @@ LAYER_A = [
 
     # --- find_script --------------------------------------------------------------------
     dict(id='A41', half='TUNE', tool='find_script', mode='lead_script',
-         q='find blocking chains', expect=['Get-BlockingChains', 'Get-BlockingSessions',
+         q='find blocking chains', expect=['Get-BlockingChains',
                                            'Get-BlockingChainsWithPlan']),
     dict(id='A42', half='TUNE', tool='find_script', mode='lead_script',
          q='show me who has sysadmin', expect=['Get-SysadminMembers', 'Get-ServerRoleMembers'],

@@ -1,9 +1,8 @@
 /*
 Script Name : Get-TempDbConfiguration
 Category    : monitoring
-Purpose     : Reviews TempDB file configuration — file count, sizing parity, autogrowth
-              settings, and max server memory context. Surfaces common misconfigurations
-              that cause allocation contention on busy OLTP servers.
+Purpose     : TempDB file configuration: file count against CPU count, equal sizing and
+              autogrowth settings.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-temp-db-configuration/)
 Requires    : VIEW SERVER STATE
 HealthCheck : Yes

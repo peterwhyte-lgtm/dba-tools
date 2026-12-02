@@ -1,12 +1,12 @@
 /*
 Script Name : Get-ErrorLogPatterns
 Category    : monitoring
-Purpose     : Reads the current SQL Server error log and groups entries by category — surfaces memory pressure, login failures, IO issues, corruption warnings, and auto-growth events without scrolling through raw entries.
+Purpose     : Reads the current SQL Server error log and groups entries by category, with a count
+              and the latest message for each.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-error-log-patterns/)
 Requires    : EXECUTE on xp_readerrorlog, which is granted to sysadmin and securityadmin.
               VIEW SERVER STATE does not grant it.
-Notes       : occurrences counts each error once (the 'Error: N, Severity' line is merged into
-              its message). Tested on SQL Server 2025.
+Notes       : occurrences counts each error once (the Error/Severity line is merged into its message).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

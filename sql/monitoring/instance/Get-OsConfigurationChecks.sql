@@ -1,10 +1,8 @@
 /*
 Script Name : Get-OsConfigurationChecks
 Category    : monitoring
-Purpose     : DMV-accessible OS and hardware configuration checks: Lock Pages in Memory,
-              NUMA topology, scheduler affinity, and Instant File Initialization (SQL 2019+).
-              Surfaces common misconfigurations invisible from inside SQL Server.
-              Pair with Test-OsConfiguration.ps1 for power plan and page file checks.
+Purpose     : OS and hardware checks visible from DMVs: Lock Pages in Memory, NUMA topology,
+              scheduler affinity and Instant File Initialization (SQL 2019+).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/)
 Requires    : VIEW SERVER STATE
 Notes       : Physical cores = socket_count x cores_per_socket (SQL Server 2016 SP2+).

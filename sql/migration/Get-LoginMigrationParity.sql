@@ -1,18 +1,13 @@
 /*
 Script Name : Get-LoginMigrationParity
 Category    : migration
-Purpose     : Compare logins between two servers to verify a migration. Returns one comparable
-              fingerprint row per login (SID, disabled state, deny connect, default database
-              and language, password policy, password hash, server roles). Run on SOURCE and
-              TARGET, export both as CSV, then diff. Catches what a login migration silently
-              drops and a login count check cannot see.
+Purpose     : One comparable fingerprint row per login (SID, disabled state, deny connect, default
+              database and language, password policy, password hash, server roles). Run on SOURCE
+              and TARGET, export both as CSV, then diff.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-login-migration-parity/)
 Requires    : VIEW ANY DEFINITION (VIEW SERVER STATE for full detail); CONTROL SERVER to
               compare password hashes, which are otherwise reported as 'no-permission'
-Notes       : Get-PostMigrationValidation.sql compares COUNTS. A count matches while every
-              login on the target is enabled, mapped to the wrong default database and
-              carrying a fresh SID, so a count check passes a migration that is wrong.
-              This script compares the attributes themselves.
+Notes       : Get-PostMigrationValidation.sql compares counts; this compares the attributes.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

@@ -1,11 +1,8 @@
 /*
 Script Name : Get-AuditSpecifications
 Category    : security
-Purpose     : SQL Server Audit objects and specifications with compliance gap analysis.
-              SQL Audit (the formal mechanism for SOX, GDPR, PCI-DSS) is completely
-              separate from login monitoring. Most inherited servers have none configured.
-              Surfaces missing critical action groups (FAILED_LOGIN_GROUP, privilege changes)
-              and database-level audit specifications across all user databases.
+Purpose     : SQL Server Audit objects and specifications, server and database level, with the
+              critical action groups that are missing.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-audit-triggers-and-proxy-credentials/)
 Requires    : VIEW ANY DEFINITION, plus CONNECT ANY DATABASE (or a user in each database) for database-level rows
 */

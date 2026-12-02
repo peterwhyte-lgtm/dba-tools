@@ -1,10 +1,8 @@
 /*
 Script Name : Get-MaintenanceJobStatus
 Category    : maintenance
-Purpose     : Reports last run outcome, duration, and next scheduled run for all
-              DBA maintenance jobs (any job whose name starts with 'DBA').
-              Use after deploying the maintenance framework to confirm jobs are
-              running on schedule and not failing silently.
+Purpose     : Last run outcome, duration and next scheduled run for every DBA maintenance
+              job (any job whose name starts with 'DBA').
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-maintenance-job-status/)
 Requires    : db_datareader on msdb (or sysadmin); SQLAgentReaderRole alone cannot SELECT the job tables
 HealthCheck : Yes

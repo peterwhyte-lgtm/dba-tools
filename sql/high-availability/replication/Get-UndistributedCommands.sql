@@ -1,11 +1,8 @@
 /*
 Script Name : Get-UndistributedCommands
 Category    : high-availability
-Purpose     : Shows how many commands have been written to the distribution database but not yet
-              delivered to each subscriber. A high and growing backlog means the Distribution
-              Agent is lagging or has failed. Finds the distribution database automatically and
-              returns a status row when replication is not configured, so it is safe to run from
-              master on any instance.
+Purpose     : Commands in the distribution database not yet delivered to each subscriber.
+              Returns a status row when replication is not configured, so it is safe to run anywhere.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-replication-agent-status/)
 Requires    : db_owner or replmonitor role on the distribution database
 */

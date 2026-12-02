@@ -19,7 +19,7 @@ Notes       : Disabling is not stopping. A job already running keeps running aft
               Disable refuses to run when no snapshot exists. That is the whole safety property:
               never turn everything off without a recorded way back.
 */
--- WARNING: Disable turns off EVERY Agent job that is not excluded — run Save first
+-- WARNING: Disable turns off EVERY Agent job that is not excluded, run Save first
 -- SAFE:CreatesObjects
 -- IMPACT:High
 SET NOCOUNT ON;

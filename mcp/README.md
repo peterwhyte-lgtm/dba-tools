@@ -26,8 +26,8 @@ Six is a ceiling, not a target. Past roughly half a dozen, an agent starts picki
 and a wrong pick is worse than no server at all — so anything else this could expose is a Resource
 or a Prompt instead. A test enforces the cap.
 
-Covering **92 errors**, **260 wait types**, **7 SQL Server versions** with all **472 published
-builds** behind them, **244 scripts** (195 SQL, 49 PowerShell) and **1011 answered questions**.
+Covering **92 errors**, **268 wait types**, **7 SQL Server versions** with all **498 published
+builds** behind them, **247 scripts** (198 SQL, 49 PowerShell) and **1453 answered questions**.
 
 ### Also included
 
@@ -138,7 +138,7 @@ That half matters more than it sounds, because an unidentified build is precisel
 model stops looking things up and starts filling in from memory — and a confidently wrong
 CU number is worse than no answer.
 
-So each version now carries its **full servicing ladder**: all 472 published builds across
+So each version now carries its **full servicing ladder**: all 498 published builds across
 2012–2025, every CU, GDR, Service Pack and RTM, with the KB and the release date, parsed
 from Microsoft's own build tables. The same question now answers itself:
 
@@ -178,12 +178,12 @@ The boundary is deliberately asymmetric:
 
 Tests assert both directions, so a later refactor cannot quietly flip either one.
 
-## The 10 scripts with no link
+## The 14 scripts with no link
 
-`find_script` returns a write-up URL for 185 of the 195 SQL scripts. The other 10 come back
-with no link — and that is a **header** problem, not missing content. Checked against the live
-site: most of those left already have a published write-up. Their `Author :` line just reads
-`https://sqldba.blog` instead of naming the post, so nothing can map the script to it.
+`find_script` returns a write-up URL for 184 of the 198 SQL scripts. The other 14 come back
+with no link. Most are new scripts whose write-ups are not published yet, plus two lab helpers;
+the rest have a write-up but an `Author :` line that reads `https://sqldba.blog` instead of
+naming the post, so nothing can map the script to it. Each header gets its URL when its post goes live.
 
 That is why script headers are treated as a product surface here rather than housekeeping.
 `Author`, `Purpose`, `Requires`, `SAFE:` and `IMPACT:` are what your assistant shows you

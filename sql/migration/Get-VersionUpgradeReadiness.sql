@@ -1,12 +1,9 @@
 /*
 Script Name : Get-VersionUpgradeReadiness
 Category    : migration
-Purpose     : Pre-upgrade readiness summary for SQL Server version upgrades.
-              One result set with a section column: instance summary, per-database
-              compatibility levels, configuration items to review, and sizing for
-              migration window planning. Run on SOURCE.
-              Complements Get-DeprecatedFeaturesInUse.sql (feature detail) and
-              Get-MigrationRiskAssessment.sql (per-database risk).
+Purpose     : Pre-upgrade readiness summary. One result set with a section column: instance
+              summary, per-database compatibility levels, configuration items to review,
+              and sizing for the migration window. Run on SOURCE.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-version-upgrade-readiness/)
 Requires    : VIEW ANY DATABASE, VIEW SERVER STATE
 */

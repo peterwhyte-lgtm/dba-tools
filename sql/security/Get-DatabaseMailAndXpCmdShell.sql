@@ -3,9 +3,8 @@ Script Name : Get-DatabaseMailAndXpCmdShell
 Category    : security
 Purpose     : Security surface area audit: xp_cmdshell, CLR, Database Mail, force encryption, and active NTLM connections.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-mail-and-xp-cmd-shell/)
-Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE on SQL Server 2022 and later);
-              without it the script fails with a permission error and returns
-              no rows. sysadmin is not needed.
+Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE on SQL Server 2022 and later).
+              sysadmin is not needed.
 HealthCheck : Yes
 */
 -- SAFE:ReadOnly

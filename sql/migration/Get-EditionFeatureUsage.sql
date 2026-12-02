@@ -2,8 +2,7 @@
 Script Name : Get-EditionFeatureUsage
 Category    : migration
 Purpose     : Audits Enterprise-only features in active use on this instance.
-              Run before any edition downgrade (Enterprise → Standard, Standard → Web).
-              Each row describes a feature, whether it is in use, and what breaks on the target edition.
+              Run before any edition downgrade (Enterprise to Standard, Standard to Web).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-edition-feature-usage/)
 Requires    : VIEW ANY DATABASE, VIEW SERVER STATE, VIEW ANY DEFINITION
 */

@@ -9,7 +9,7 @@ Purpose     : Generates DDL to create the DBA - Collect Blocking SQL Agent job.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-collect-blocking-and-deadlock-events/)
 Requires    : sysadmin (to run generated DDL); VIEW SERVER STATE at job runtime
 Notes       : Default interval: every 2 minutes. On quiet servers the job runs but
-              inserts nothing — blocking_session_id > 0 filter suppresses empty writes.
+              inserts nothing, blocking_session_id > 0 filter suppresses empty writes.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

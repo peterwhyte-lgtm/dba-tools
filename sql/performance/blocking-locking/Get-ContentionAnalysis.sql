@@ -1,13 +1,9 @@
 /*
 Script Name : Get-ContentionAnalysis
 Category    : performance
-Purpose     : Unified contention summary across lock waits, latch waits, page latch
-              (allocation) waits, and spinlock contention. All figures are cumulative
-              since the last SQL Server restart, so high counts on a recently restarted
-              instance are not necessarily concerning.
-              sys.dm_os_wait_stats carries no database column, so the PAGE_LATCH rows
-              are not attributed to a database. Confirm which database and page with
-              sys.dm_os_waiting_tasks.resource_description while the wait is happening.
+Purpose     : Lock, latch, page latch and spinlock contention in one summary,
+              cumulative since the last restart.
+              PAGE_LATCH rows are instance-wide, not attributed to a database.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/)
 Requires    : VIEW SERVER STATE
 */
@@ -30,8 +26,7 @@ SELECT
 FROM (
 
     -- ── Lock waits ──────────────────────────────────────────────────────────────
-    -- LCK_M_* waits represent time spent waiting for row/page/object locks.
-    -- High values combined with active blocking indicate a locking hotspot.
+    -- LCK_M_* waits: time spent waiting for row, page or object locks.
     SELECT
         'LOCK' AS contention_type,
         ws.wait_type AS resource_name,
@@ -52,8 +47,7 @@ FROM (
     UNION ALL
 
     -- ── Latch waits ─────────────────────────────────────────────────────────────
-    -- Latches protect internal memory structures. PAGEIOLATCH = I/O waits on data pages.
-    -- ACCESS_METHODS / BUFFER / FGCB = internal structure contention.
+    -- Latches protect internal memory structures.
     SELECT
         'LATCH',
         ls.latch_class,
@@ -85,15 +79,8 @@ FROM (
     UNION ALL
 
     -- ── TempDB allocation page contention ────────────────────────────────────────
-    -- PAGELATCH_UP/EX on TempDB is classic allocation bitmap contention (PFS, GAM, SGAM).
-    -- Symptom: many concurrent object creates/drops in TempDB (temp tables, table variables).
-    -- Fix (TempDB only): add TempDB data files up to the number of logical CPUs (max 8).
-    -- IMPORTANT: sys.dm_os_wait_stats returns 5 columns and none of them is a database,
-    -- so these rows are instance-wide. PAGELATCH_* on a user database is ordinary page
-    -- contention, not allocation-bitmap contention, and adding TempDB files will not
-    -- help it. Confirm the database before acting: while the wait is live, read
-    -- sys.dm_os_waiting_tasks.resource_description, which reads <db_id>:<file_id>:<page_id>
-    -- (TempDB is database_id 2), and treat page ids 1, 2 and 3 as PFS, GAM and SGAM.
+    -- Instance-wide: confirm database_id 2 in sys.dm_os_waiting_tasks.resource_description
+    -- before adding TempDB data files.
     SELECT
         'PAGE_LATCH',
         ws.wait_type,
@@ -118,10 +105,7 @@ FROM (
     UNION ALL
 
     -- ── Spinlock contention ──────────────────────────────────────────────────────
-    -- Spinlocks are lightweight CPU-spinning locks protecting very short-lived structures.
-    -- High spins-per-collision ratio (>1000) on a specific spinlock indicates a hot path.
-    -- Note: total_wait_ms = spins / 1000 (proxy, spinlocks do not track wall-clock time).
-    -- avg_wait_ms = spins per collision (spin ratio, not milliseconds).
+    -- total_wait_ms = spins / 1000 and avg_wait_ms = spins per collision, not milliseconds.
     SELECT
         'SPINLOCK',
         ss.name,

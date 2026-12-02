@@ -1,9 +1,8 @@
 /*
 Script Name : Get-StatisticsHealth
 Category    : performance
-Purpose     : Identifies stale, low-sample, and never-updated statistics in the current database.
-              Returns the UPDATE STATISTICS command per row for direct copy-paste remediation.
-              Run in the context of the target user database.
+Purpose     : Stale, low-sample and never-updated statistics in the current database, with the
+              UPDATE STATISTICS command per row. Run it in the target user database.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-statistics-health/)
 Requires    : SELECT on the tables, or db_owner / db_ddladmin. sys.dm_db_stats_properties returns
               nothing for a table you cannot read, and VIEW DATABASE STATE alone does not unlock it.

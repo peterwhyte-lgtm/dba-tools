@@ -1,8 +1,8 @@
 /*
 Script Name : Get-CrossDatabaseDependencies
 Category    : monitoring
-Purpose     : Objects in the current database that reference other databases via 3-part names or linked servers — critical to find before a migration, rename, or decommission.
-              Note: only captures statically-resolvable references. Dynamic SQL built at runtime will not appear here.
+Purpose     : Objects in the current database that reference other databases or linked servers.
+              Static references only: dynamic SQL built at runtime does not appear.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-collation-conflicts-and-cross-database-dependencies/)
 Requires    : VIEW DEFINITION, SELECT on sys.sql_expression_dependencies (db_owner covers both)
 */
@@ -43,8 +43,7 @@ SELECT
     syn.name AS source_object,
     'SYNONYM' AS source_object_type,
     syn.base_object_name AS referenced_target,
-    /* base_object_name is stored bracketed ([srv].[db].[schema].[obj]), so PARSENAME reads each part;
-       it returns NULL for the parts a 3-part name does not have */
+    /* base_object_name is bracketed, so PARSENAME reads each part (NULL where a 3-part name has none) */
     PARSENAME(syn.base_object_name, 4) AS referenced_server_name,
     PARSENAME(syn.base_object_name, 3) AS referenced_database_name,
     PARSENAME(syn.base_object_name, 2) AS referenced_schema_name,

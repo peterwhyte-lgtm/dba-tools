@@ -3,7 +3,7 @@ Script Name : Get-SqlAgentJobOverview
 Category    : configuration-and-environment
 Purpose     : Show all SQL Agent jobs with enabled state, owner, and last run outcome.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-sql-agent-job-overview/)
-Requires    : db_datareader on msdb, plus VIEW ANY DEFINITION to resolve job owner names (the job rows return either way; an owner only resolves if that login is visible to you)
+Requires    : db_datareader on msdb; VIEW ANY DEFINITION to resolve job owner names
 HealthCheck : Yes
 */
 -- SAFE:ReadOnly
@@ -25,11 +25,9 @@ SELECT
         ELSE 'Unknown'
     END AS last_run_outcome,
 
-    -- Last run timestamp (last_run_date is yyyymmdd int, last_run_time is HHmmss int;
-    -- both are 0 for a job that has never run)
+    -- Last run timestamp from two ints (yyyymmdd, HHmmss); both are 0 for a job that has never run
     CASE WHEN js.last_run_date = 0 OR js.last_run_date IS NULL THEN NULL
-         /* Inline conversion - agent_datetime() is a scalar UDF that db_datareader
-            cannot EXECUTE, so using it would break the stated Requires */
+         /* Inline conversion: db_datareader cannot EXECUTE the agent_datetime() UDF */
          ELSE CONVERT(DATETIME,
                   STUFF(STUFF(CAST(js.last_run_date AS CHAR(8)), 7, 0, '-'), 5, 0, '-') + ' ' +
                   STUFF(STUFF(RIGHT('000000' + CAST(js.last_run_time AS VARCHAR(6)), 6), 5, 0, ':'), 3, 0, ':'))

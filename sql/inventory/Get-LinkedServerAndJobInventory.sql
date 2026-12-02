@@ -4,11 +4,8 @@ Category    : configuration-and-environment
 Purpose     : Inventory logins, linked servers, and SQL Agent jobs for pre-migration reviews.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-linked-servers/)
 Requires    : VIEW ANY DEFINITION, db_datareader on msdb
-Notes       : Returns three result sets (logins, linked servers, jobs) with the same four
-              columns: object_type, name, detail, state. state reads Enabled/Disabled for
-              logins and jobs and Data access on/off for linked servers (it was a column
-              named status holding 0/1 for logins and the data source for linked servers).
-              Run in SSMS or use the individual focused scripts for CSV export.
+Notes       : Three result sets (logins, linked servers, jobs) with the same columns:
+              object_type, name, detail, state. Run in SSMS; use the focused scripts for CSV.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

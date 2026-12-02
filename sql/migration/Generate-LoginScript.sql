@@ -6,16 +6,11 @@ Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-login-script
 Requires    : CONTROL SERVER (sysadmin has it), or on SQL Server 2022 and later VIEW ANY DEFINITION
               plus VIEW ANY CRYPTOGRAPHICALLY SECURED DEFINITION. With less, other logins are
               invisible or their password hashes read as NULL, so the script stops with an error.
-Notes       : Disabled logins are re-created and then DISABLED again. CREATE LOGIN always
-              produces an enabled login, so the state has to be re-applied explicitly.
-              Without it a decommissioned account comes back live on the target.
-              Each section is built with STRING_AGG, not SELECT @var = @var + ... ORDER BY.
-              That older pattern is documented as unreliable and silently dropped most server
-              role memberships when tested on SQL Server 2025. Needs SQL Server 2017 or later.
-              A DEFAULT_DATABASE missing on the target makes CREATE LOGIN fail (Msg 15010),
-              so restore databases first or edit that login's block to [master].
+Notes       : Disabled logins are re-created and then disabled again, because CREATE LOGIN
+              always produces an enabled login.
+              A DEFAULT_DATABASE missing on the target makes CREATE LOGIN fail (Msg 15010).
               NOT scripted, by design: server-level permissions and explicit DENY CONNECT SQL.
-              Run Get-MigrationLoginAudit.sql on the source and compare after migrating.
+              Needs SQL Server 2017 or later (STRING_AGG).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

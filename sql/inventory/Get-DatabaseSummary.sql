@@ -1,16 +1,9 @@
 /*
 Script Name : Get-DatabaseSummary
 Category    : monitoring
-Purpose     : One-row-per-database view of every database on the instance: state,
-              recovery model, log reuse wait, file sizes, backup currency, and
-              configuration flags. Notes column aggregates actionable issues.
-              Reads from system metadata and msdb only — no per-database scan.
-              For used vs free space detail run Get-DatabaseSizesAndFreeSpace.
-              For file-level detail run Get-DatabaseFilesDetail.
-              Backup flags follow Microsoft's system database guidance: master, model and
-              msdb need full backups (model's age is not checked), tempdb and database
-              snapshots cannot be backed up. A distribution database is checked like a user
-              database. Tested on SQL Server 2025.
+Purpose     : One row per database: state, recovery model, log reuse wait, file sizes, backup currency
+              and configuration flags, with a Notes column listing the issues. No per-database scan.
+              tempdb and snapshots are not backup-checked; model's backup age is not checked.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-summary/)
 Requires    : VIEW ANY DATABASE, SELECT on msdb.dbo.backupset
 */

@@ -1,26 +1,17 @@
 /*
 Script Name : Get-BlockingChains
 Category    : diagnostics
-Purpose     : Traces all active blocking chains using a recursive CTE. Returns
-              every session involved in blocking — head blockers, mid-chain
-              nodes, and leaf victims — ordered so each chain reads depth-first.
-              Idle head blockers (sleeping but holding locks) are included; their
-              last executed statement is recovered via sys.dm_exec_connections.
+Purpose     : Every active blocking chain, head blocker down to the last waiting
+              session. Idle head blockers are included with their last statement.
               Returns no rows when the server is not blocked.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-blocking-chains/)
 Requires    : VIEW SERVER STATE
-
-Performance note: dm_exec_requests is materialised into #ar once to avoid
-repeated DMV scans. downstream_waiters is pre-aggregated rather than computed
-via a correlated subquery. dm_exec_connections is joined only for sessions
-that have no active request (idle head blockers).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
 
--- Materialise once — the recursive CTE and downstream count would otherwise
--- each trigger a separate scan of sys.dm_exec_requests.
+-- Materialise once so sys.dm_exec_requests is scanned a single time.
 DROP TABLE IF EXISTS #ar;
 
 SELECT
@@ -41,7 +32,7 @@ DownstreamCounts AS (
     GROUP BY blocking_session_id
 ),
 Chain AS (
-    -- Anchor: head blockers — block others but are not themselves blocked
+    -- Anchor: head blockers, they block others but are not themselves blocked
     SELECT
         s.session_id AS chain_id,
         0 AS chain_level,

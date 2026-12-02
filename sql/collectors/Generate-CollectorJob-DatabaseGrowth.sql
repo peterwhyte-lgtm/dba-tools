@@ -4,7 +4,7 @@ Category    : collectors
 Purpose     : Generates DDL to create the DBA - Collect Database Growth SQL Agent job.
               Creates the target database and a system-versioned (temporal) collector table
               if absent, then outputs T-SQL to install a recurring database file size MERGE job.
-              Each run upserts current file sizes into DatabaseGrowthCurrent — SQL Server
+              Each run upserts current file sizes into DatabaseGrowthCurrent, SQL Server
               automatically records every change in the paired history table.
               Query DatabaseGrowthCurrent FOR SYSTEM_TIME BETWEEN to retrieve historical
               file sizes for trend analysis and growth forecasting.

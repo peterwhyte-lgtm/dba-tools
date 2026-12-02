@@ -1,11 +1,8 @@
 /*
 Script Name : Get-ServiceBrokerHealth
 Category    : monitoring
-Purpose     : Service Broker health across all user databases. Orphaned/disconnected
-              conversation endpoints accumulate silently over months, eventually degrading
-              SB infrastructure. SB is implicitly active on many instances (Database Mail,
-              AG health checks use it). Surfaces conversation endpoint counts by state,
-              transmission queue depth, and queue activation status.
+Purpose     : Service Broker health across all user databases: conversation endpoints by state,
+              transmission queue depth and queue activation status.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-service-broker-health-and-database-mail-queue/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 HealthCheck : Yes

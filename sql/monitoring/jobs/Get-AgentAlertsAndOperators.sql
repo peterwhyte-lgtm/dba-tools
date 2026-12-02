@@ -1,15 +1,12 @@
 /*
 Script Name : Get-AgentAlertsAndOperators
 Category    : monitoring
-Purpose     : SQL Agent alerts and operators with severity gap analysis, plus the notification
-              path itself: Database Mail on, a profile present, operators with email addresses,
-              recent send failures. Surfaces instances where no alerts exist for severity 19-25
-              (critical errors go unnoticed) and where alerts exist but mail cannot be sent.
+Purpose     : SQL Agent alerts and operators, with the gaps in severity 17-25 coverage and the
+              state of the notification path (Database Mail, profile, operator addresses).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-agent-alerts-and-operators/)
 Requires    : VIEW SERVER STATE, SELECT on msdb
-Notes       : SQL Server Agent's own "Enable mail profile" setting (Agent Properties > Alert
-              System) is registry-backed and not readable from T-SQL; if everything below is
-              OK and mail still does not arrive, check that box in SSMS and restart Agent.
+Notes       : Agent's own "Enable mail profile" setting (Agent Properties > Alert System) is not
+              readable from T-SQL. If all reads OK and no mail arrives, check it and restart Agent.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

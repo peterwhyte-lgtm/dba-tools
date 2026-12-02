@@ -7,19 +7,11 @@ Requires    : sysadmin, or VIEW ANY DEFINITION plus CONNECT ANY DATABASE. Withou
               DEFINITION, users and role memberships are left out or every mapped user is
               marked MANUAL, so the script stops with an error. Without access to every user
               database it stops with Msg 916.
-Notes       : Where a user cannot be scripted faithfully the script emits a commented
-              MANUAL block instead of a working-looking statement. Two cases:
-              contained users with their own password (the password is not readable, so
-              a real CREATE USER would silently drop authentication), and users whose
-              login cannot be resolved by SID on the source. Search the output for
-              "MANUAL" before running it.
-              A user's DEFAULT_SCHEMA is carried when it is not dbo.
-              Database names go through QUOTENAME, so a name containing ] is read and
-              scripted correctly instead of failing with Msg 102.
-              Each section is built with STRING_AGG, not SELECT @var = @var + ... ORDER BY,
-              which MS Docs calls nondeterministic. Needs SQL Server 2017 or later.
-              NOT scripted, by design: explicit GRANT / DENY permissions. Script those from
-              the source with Get-DatabasePermissions.sql and compare after migrating.
+Notes       : A user that cannot be scripted faithfully (a contained user with a password, or a
+              user whose login cannot be resolved by SID) comes out as a commented MANUAL
+              block. Search the output for "MANUAL" before running it.
+              NOT scripted, by design: explicit GRANT / DENY permissions.
+              Needs SQL Server 2017 or later (STRING_AGG).
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

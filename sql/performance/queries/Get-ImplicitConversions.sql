@@ -2,11 +2,9 @@
 Script Name : Get-ImplicitConversions
 Category    : performance
 Purpose     : Scans the plan cache for implicit conversion warnings (PlanAffectingConvert), one row
-              per cached statement. ConvertIssue "Seek Plan" means the conversion stopped an index
-              seek; "Cardinality Estimate" means it may have skewed the row estimate. Most common
-              cause: VARCHAR column compared to an NVARCHAR parameter under a SQL collation.
-              Covers stored procedures and the parameterised statements applications send through
-              sp_executesql. Reads every cached statement, so cost grows with the plan cache.
+              per cached statement. "Seek Plan" means the conversion stopped an index seek;
+              "Cardinality Estimate" means it may have skewed the row estimate.
+              Reads every cached statement, so cost grows with the plan cache.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-implicit-conversions/)
 Requires    : VIEW SERVER STATE
 */

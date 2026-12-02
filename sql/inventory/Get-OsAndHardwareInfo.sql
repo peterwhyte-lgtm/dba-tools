@@ -7,7 +7,6 @@ Requires    : VIEW SERVER STATE
 HealthCheck : Yes
 Notes       : Physical cores = socket_count x cores_per_socket (SQL Server 2016 SP2+).
               Uptime is SQL Server service uptime, in whole days and hours.
-              Tested on SQL Server 2025.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

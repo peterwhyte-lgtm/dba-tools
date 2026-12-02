@@ -1,11 +1,8 @@
 /*
 Script Name : Get-MirroringStatus
 Category    : high-availability
-Purpose     : Shows health, state, and point-in-time latency for all mirrored databases on this
-              instance. Run on the principal server. Reports operating mode, mirroring state,
-              database size, log send queue, and redo queue.
-              Note: Database Mirroring has been deprecated since SQL Server 2012. Always On
-              Availability Groups are the supported replacement for new deployments.
+Purpose     : Health, state and latency for every mirrored database: operating mode, mirroring state,
+              log send queue and redo queue. Run on the principal. Mirroring is deprecated since 2012.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-mirroring-endpoint-health-and-status/)
 Requires    : VIEW SERVER STATE, VIEW DATABASE STATE
 */

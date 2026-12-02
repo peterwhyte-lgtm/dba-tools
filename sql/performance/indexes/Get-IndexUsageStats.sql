@@ -1,11 +1,10 @@
 /*
 Script Name : Get-IndexUsageStats
 Category    : performance-troubleshooting
-Purpose     : Show how indexes across all user databases are being used — seeks, scans, lookups, updates.
+Purpose     : How indexes across all user databases are used: seeks, scans, lookups, updates.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-index-usage-stats/)
 Requires    : VIEW SERVER STATE, VIEW ANY DATABASE
-Notes       : Usage counters reset on SQL Server restart. High user_updates with low reads =
-              candidate for removal. high user_scans = possible missing index on that table.
+Notes       : Usage counters reset on SQL Server restart.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

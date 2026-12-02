@@ -1,7 +1,8 @@
 /*
 Script Name : Get-TempDbFileBalance
 Category    : monitoring
-Purpose     : TempDB data file configuration — checks for size imbalance, growth mismatches, percent-based growth, and file count vs CPU count.
+Purpose     : TempDB data file configuration: size imbalance, growth mismatches, percent growth,
+              and file count against CPU count.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-temp-db-usage-and-file-balance/)
 Requires    : VIEW SERVER STATE
 */

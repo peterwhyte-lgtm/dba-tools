@@ -1,9 +1,8 @@
 /*
 Script Name : Get-ServicesInformation
 Category    : monitoring
-Purpose     : SQL Server services — startup type, running status, and service account with
-              risk flags. Surfaces manual/disabled startup on critical services and
-              high-privilege service accounts (LocalSystem, SYSTEM, NetworkService).
+Purpose     : SQL Server services with startup type, running status and service account,
+              plus risk flags for startup type and high-privilege accounts.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-services-information/)
 Requires    : VIEW SERVER STATE
 */

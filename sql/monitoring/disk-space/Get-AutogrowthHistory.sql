@@ -1,31 +1,16 @@
 /*
 Script Name : Get-AutogrowthHistory
 Category    : monitoring
-Purpose     : Reads autogrowth events from the SQL Server default trace.
-              Autogrowth events during business hours indicate undersized files;
-              frequent events indicate the growth increment is too small.
-              Use this to right-size initial file sizes and growth increments.
+Purpose     : Reads autogrowth events from the SQL Server default trace: which file grew,
+              when, by how much and how long it took.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-autogrowth-history/)
 Requires    : VIEW SERVER STATE, ALTER TRACE (to read trace files)
 HealthCheck : Yes
-Notes       : Default trace rolls over: 5 files, 20 MB each, oldest discarded.
-              History depth is therefore a function of how chatty the instance is,
-              not of elapsed time. Measured on a quiet lab instance 2026-10-02:
-              20 days and 83,931 events across the 5 files.
-              sys.traces.path returns the CURRENT rollover file only, so the script
-              strips the _nn suffix and reads the whole set (2 days vs 20 days here).
+Notes       : The default trace keeps 5 rollover files of 20 MB, so history depth depends on
+              how busy the instance is, not on elapsed time.
               EventClass 92 = Data File Autogrow, 93 = Log File Autogrow.
-              DatabaseName comes from the trace, not DB_NAME(DatabaseID): database ids
-              are reused, so DB_NAME was NULL on 96 and plainly wrong on 37 of 176
-              user-database events on the lab instance (2026-10-02).
-              DatabaseID NOT IN (1, 3, 4) keeps tempdb and every user database and
-              excludes master, model and msdb. tempdb is included on purpose: a tempdb
-              file growing mid-workload is the event people are usually chasing, and on
-              the lab instance it was 16 of the 209 events the trace still held
-              (2026-10-03). tempdb is recreated at every restart, so its growth history
-              only reaches back to the last one.
-              Fix: pre-size files to expected peak size and set a fixed MB growth
-              increment (not percent) via ALTER DATABASE ... MODIFY FILE.
+              DatabaseName comes from the trace, because database ids are reused.
+              tempdb is included on purpose; master, model and msdb are excluded.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

@@ -1,9 +1,7 @@
 /*
 Script Name : Get-ProxyAndCredentials
 Category    : security
-Purpose     : Lists SQL Agent proxies and server-level credentials with their identity
-              and associated subsystems. Proxies that use stored credentials to run Agent
-              steps under a different account are a common privilege escalation path.
+Purpose     : SQL Agent proxies and server-level credentials, with their identity and subsystems.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-audit-triggers-and-proxy-credentials/)
 Requires    : VIEW ANY DEFINITION, plus db_datareader on msdb (or sysadmin); the Agent roles alone cannot SELECT sysproxylogin
 */

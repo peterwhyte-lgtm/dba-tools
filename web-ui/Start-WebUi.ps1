@@ -786,7 +786,6 @@ function Build-TriagePage {
         [ordered]@{ Title='Blocking & Locks'; When='Users timing out, SSMS hanging, head blocker suspected, long-running transactions'; Scripts=@(
             [ordered]@{P='sql\performance\blocking-locking\Get-BlockingChains.sql';        T='SQL'}
             [ordered]@{P='sql\performance\blocking-locking\Get-BlockingChainsWithPlan.sql';T='SQL'}
-            [ordered]@{P='sql\performance\blocking-locking\Get-BlockingSessions.sql';      T='SQL'}
             [ordered]@{P='sql\performance\blocking-locking\Get-BlockingSummary.sql';       T='SQL'}
             [ordered]@{P='sql\performance\blocking-locking\Get-DeadlockSummary.sql';       T='SQL'}
             [ordered]@{P='sql\performance\blocking-locking\Get-ContentionAnalysis.sql';    T='SQL'}
@@ -850,7 +849,7 @@ function Build-TriagePage {
             [ordered]@{P='sql\security\encryption\Get-CertificateExpiryWarnings.sql';  T='SQL'}
         )}
         [ordered]@{ Title='Instance Configuration'; When='New server review, performance baseline, best practice settings check, integrity, TempDB configuration, linked servers'; Scripts=@(
-            [ordered]@{P='sql\inventory\Get-Databases.sql';                   T='SQL'}
+            [ordered]@{P='sql\inventory\Get-DatabaseSummary.sql';             T='SQL'}
             [ordered]@{P='sql\monitoring\instance\Get-InstanceConfigurationScore.sql';  T='SQL'}
             [ordered]@{P='sql\monitoring\tempdb\Get-TempDbFileBalance.sql';           T='SQL'}
             [ordered]@{P='sql\monitoring\features\Get-CollationConflicts.sql';          T='SQL'}

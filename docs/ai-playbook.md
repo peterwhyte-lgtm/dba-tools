@@ -76,7 +76,7 @@ Latency thresholds: >20ms read or >10ms write on data files is concerning.
 1. `Get-BackupCoverage` — backup status per database (CURRENT / STALE / MISSING)
 2. `Get-LastDatabaseBackupTimes` — last full/diff/log per database
 3. `Get-DatabaseBackupHistory` — history with durations for trend analysis
-4. `Get-BackupRestoreCompletionTime` — live progress if a backup is running now
+4. `Get-BackupRestoreProgress` — live progress if a backup is running now
 
 ### Security review
 
@@ -129,7 +129,7 @@ The 45 scripts in the healthcheck suite are tagged `HealthCheck : Yes` in their 
 
 ## What is safe to run immediately
 
-**182 of the 195 scripts in `sql/` are read-only** — `SET NOCOUNT ON`, no `USE database`, safe to run in production at any time. That is all of `inventory/`, `monitoring/`, `performance/`, `backups/`, `security/`, `high-availability/`, `migration/`, and `collectors/`, plus everything in `maintenance/` except `Set-AgentJobState`.
+**185 of the 198 scripts in `sql/` are read-only** — `SET NOCOUNT ON`, no `USE database`, safe to run in production at any time. That is all of `inventory/`, `monitoring/`, `performance/`, `backups/`, `security/`, `high-availability/`, `migration/`, and `collectors/`, plus everything in `maintenance/` except `Set-AgentJobState`.
 
 Only 13 are not, and each says so in its own `-- SAFE:` annotation:
 

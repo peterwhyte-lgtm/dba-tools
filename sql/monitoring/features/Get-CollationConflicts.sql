@@ -1,7 +1,8 @@
 /*
 Script Name : Get-CollationConflicts
 Category    : monitoring
-Purpose     : Databases whose collation differs from the server collation — a common source of implicit conversion errors and failed JOIN operations.
+Purpose     : Databases whose collation differs from the server collation, a common cause of
+              collation conflict errors in joins and comparisons.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-collation-conflicts-and-cross-database-dependencies/)
 Requires    : VIEW ANY DATABASE
 */

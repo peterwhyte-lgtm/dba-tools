@@ -1,10 +1,10 @@
 /*
 Script Name : Get-ServerRoleMembers
 Category    : security-and-permissions
-Purpose     : List members of every fixed and user-defined server role — the comprehensive server-privilege audit.
+Purpose     : List members of every fixed and user-defined server role.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-permissions-and-role-membership/)
 Requires    : VIEW ANY DEFINITION (sysadmin and securityadmin have it implicitly)
-Related     : Get-SysadminMembers — the sysadmin-only focused check (health-check member)
+Related     : Get-SysadminMembers, the sysadmin-only check
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

@@ -3,9 +3,8 @@ Script Name : Get-IndexFragmentationAcrossDatabases
 Category    : performance-troubleshooting
 Purpose     : Check index fragmentation across all user databases in one result set, worst first, for maintenance planning.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-index-fragmentation-across-databases/)
-Requires    : VIEW DATABASE STATE and VIEW DEFINITION in each user database (server-wide: CONNECT ANY DATABASE
-              + VIEW SERVER STATE + VIEW ANY DEFINITION). Databases you cannot open are skipped and listed
-              in the Messages tab, not errored. Without VIEW DEFINITION a database returns no rows and no error.
+Requires    : VIEW DATABASE STATE and VIEW DEFINITION in each user database. Databases you cannot open
+              are skipped and listed in Messages; without VIEW DEFINITION a database returns no rows.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Medium

@@ -1,56 +1,16 @@
 /*
 Script Name : Get-DatabaseGrowthForecast
 Category    : storage-capacity-management
-Purpose     : Project when database files will exhaust their configured size limits,
-              using historical file size changes recorded by the DatabaseGrowth temporal collector.
-              Calculates MB/day growth rate from the first and last observed size within the
-              window, then projects forward to the configured file limit.
+Purpose     : Projects when database files will reach their configured size limits, from the
+              file size history recorded by the DatabaseGrowth temporal collector.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-growth-risk-and-forecast/)
 Requires    : SELECT on DBAMonitor.collector.DatabaseGrowthCurrent (and its history table)
-Depends On  : sql\collectors\Generate-CollectorJob-DatabaseGrowth.sql
-              (temporal collector must be installed and have recorded at least 2 size changes
-              for a file, 1 hour or more apart, before that file gets a growth rate)
-Notes       : Projects file-limit exhaustion only, not physical disk exhaustion.
-              snapshot_count counts temporal row VERSIONS, not collection runs: the collector
-              writes a version only when a file's size, limit or state changes, so a file that
-              has not moved reads snapshot_count = 1, days_observed = 0.0 and STABLE however
-              long the job has been running.
-              growth_limit_mb is NULL for any file the collector saw as uncapped, which includes
-              a log file on its 2 TB default (max_size 268435456), so those read UNLIMITED with
-              no projected date.
-              mb_per_day spans the first to the LAST recorded change, not to now, so it does not
-              decay: a file that grew hard then stopped keeps its old rate. Read last_change
-              (SysStartTime, UTC) with it.
-              days_observed and mb_per_day both use DATEDIFF(hour, ...), which counts HOUR
-              BOUNDARIES CROSSED, not elapsed time. Two versions 59 minutes apart inside one
-              clock hour give 0 and read STABLE; two versions 2 minutes apart either side of
-              the hour give 1, and the day rate is then that 2 minutes multiplied by 24.
-              So a short-lived series can produce a confident CRITICAL beside
-              days_observed = 0.0. Read snapshot_count and days_observed before the projection.
-              days_observed can also exceed @WindowDays, because FOR SYSTEM_TIME BETWEEN
-              returns the version already open at @WindowStart.
-              The collector keeps history for databases that no longer exist, which is the
-              point of history: its MERGE has no WHEN NOT MATCHED BY SOURCE branch, so a
-              dropped database keeps its last row for good. This script filters those rows
-              out against sys.databases, because a dropped database is not a capacity risk.
-              60 of the 101 file rows on the lab instance belonged to dropped databases
-              (2026-10-03), and one of them was reporting STABLE at 2176 MB. Query the
-              collector table
-              directly when you want the history of something that is gone.
-              The filter only applies to rows whose server_name is this instance. Rows
-              collected by another instance into the same DBAMonitor are kept, because
-              sys.databases here cannot say whether they still exist there.
-              Both comparisons are COLLATE DATABASE_DEFAULT, the same convention as
-              Generate-CollectorJob-DatabaseGrowth.sql: sys.databases carries the server
-              collation and the collector columns carry DBAMonitor's, so an instance where
-              those differ would otherwise fail with a collation conflict rather than a row.
-              The collector records master, model, msdb and tempdb; Get-DatabaseGrowthRisk
-              excludes them with database_id > 4, so the two do not cover the same set.
-              Every time on the result set is UTC: the window, last_change and
-              projected_limit_date, which is a date so it carries no time at all.
-              One-off bulk loads within @WindowDays inflate the growth rate.
-              Reduce @WindowDays to 7 to focus on recent steady-state growth only.
-              Requires SQL Server 2016 or later.
+Depends On  : sql\collectors\Generate-CollectorJob-DatabaseGrowth.sql (needs 2 recorded size changes
+              per file, an hour or more apart)
+Notes       : File-limit exhaustion only, not disk. Uncapped files read UNLIMITED with no date.
+              snapshot_count counts size changes, not collector runs; mb_per_day runs to the last
+              change, so read last_change, snapshot_count and days_observed before the projection.
+              Dropped databases are filtered out. All times are UTC. SQL Server 2016 or later.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

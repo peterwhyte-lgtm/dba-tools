@@ -2,8 +2,7 @@
 Script Name : Generate-DiffBackupScript
 Category    : backups-and-recovery
 Purpose     : Generate a DIFFERENTIAL backup script for all online user databases.
-              @ts in the generated script resolves at execution time so filenames
-              include the backup timestamp, not the script generation timestamp.
+              @ts resolves when the generated script runs, not when it is generated.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-backup-and-restore-scripts/)
 Requires    : VIEW ANY DATABASE
 */

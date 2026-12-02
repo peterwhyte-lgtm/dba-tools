@@ -9,8 +9,7 @@ Requires    : VIEW SERVER STATE
 -- IMPACT:Low
 SET NOCOUNT ON;
 
--- Worker thread pool usage vs the configured maximum, alongside session/request counts.
--- A pool near max_worker_threads means THREADPOOL starvation is close.
+-- Thread pool use against max_worker_threads; near the max, THREADPOOL starvation is close.
 SELECT
     (SELECT max_workers_count FROM sys.dm_os_sys_info) AS max_worker_threads,
     SUM(s.current_workers_count) AS current_worker_threads,

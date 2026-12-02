@@ -1,11 +1,8 @@
 /*
 Script Name : Get-ActiveRequests
 Category    : diagnostics
-Purpose     : Point-in-time snapshot of all active requests — sessions with a
-              request currently in flight. Returns wait type, blocking chain,
-              CPU, reads, writes, elapsed time, TempDB consumption, and the
-              current executing statement. Excludes idle sessions and the
-              diagnostic session itself.
+Purpose     : Snapshot of every active request: wait type, blocking, CPU, reads, writes, elapsed
+              time, TempDB use and the current statement. Idle sessions are excluded.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-active-sessions-and-requests/)
 Requires    : VIEW SERVER STATE
 */

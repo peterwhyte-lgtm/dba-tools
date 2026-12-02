@@ -261,7 +261,11 @@ class TestTheExporterIsLoudAboutWhatItCannotRead(unittest.TestCase):
         self.assertEqual([w['wait_types'] for w in waits if w.get('matters') is None], [],
                          'a wait with no matters flag cannot be triaged')
         self.assertLessEqual(len(self._missing(waits, 'verdict')), len(waits) * 0.05)
-        self.assertLessEqual(len(self._missing(waits, 'what_to_do')), len(waits) * 0.15)
+        # Most wait pages use the short template (no "What To Do" section), so what_to_do is optional
+        # (Peter, 2026-12-01: relax the test). Guard only against the parser losing it everywhere:
+        # about 55 long-template pages carry the section.
+        have = len(waits) - len(self._missing(waits, 'what_to_do'))
+        self.assertGreaterEqual(have, 40, 'only %d waits have what_to_do - did the section parser break?' % have)
 
     def test_the_wait_verdict_split_stays_plausible(self):
         """A parser regression tends to slam everything to one side of the split."""

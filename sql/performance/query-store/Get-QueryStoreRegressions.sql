@@ -1,10 +1,8 @@
 /*
 Script Name : Get-QueryStoreRegressions
 Category    : performance
-Purpose     : Queries that regressed in the last 24 hours vs their 7-day average CPU/duration.
-              Uses Query Store time-bucketed runtime stats to detect "what changed today":
-              queries running >2x slower or using >2x more CPU than their recent baseline.
-              Run in the context of the target database (-Database <dbname>).
+Purpose     : Queries that regressed in the last 24 hours against their 7-day average: more than twice
+              as slow, or twice the CPU. Run in the target database (-Database <dbname>).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-store-regressions-and-forced-plans/)
 Requires    : VIEW DATABASE PERFORMANCE STATE (SQL Server 2022+) or VIEW DATABASE STATE
 */

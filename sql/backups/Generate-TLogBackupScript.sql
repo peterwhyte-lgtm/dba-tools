@@ -2,10 +2,8 @@
 Script Name : Generate-TLogBackupScript
 Category    : backups-and-recovery
 Purpose     : Generate a transaction log backup script for all online user databases
-              in FULL or BULK_LOGGED recovery model. SIMPLE recovery databases are
-              excluded — log backups are not supported for them.
-              @ts in the generated script resolves at execution time so filenames
-              include the backup timestamp, not the script generation timestamp.
+              in FULL or BULK_LOGGED recovery (log backups are not supported in SIMPLE).
+              @ts resolves when the generated script runs, not when it is generated.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-generate-backup-and-restore-scripts/)
 Requires    : VIEW ANY DATABASE
 */

@@ -1,7 +1,7 @@
 /*
 Script Name : Get-FilegroupSpace
 Category    : monitoring
-Purpose     : Allocated, used, and free space per filegroup across all online databases — ordered by lowest free percentage first.
+Purpose     : Allocated, used and free space per filegroup across all online databases, lowest free % first.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-filegroup-space/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 */
@@ -28,7 +28,7 @@ DECLARE @sql NVARCHAR(MAX);
 DECLARE fg_cur CURSOR FAST_FORWARD FOR
     SELECT name FROM sys.databases
     WHERE state_desc = 'ONLINE'
-      AND database_id <> 2 /* exclude tempdb — no meaningful filegroup data */
+      AND database_id <> 2 /* exclude tempdb: no meaningful filegroup data */
       AND HAS_DBACCESS(name) = 1
     ORDER BY name;
 

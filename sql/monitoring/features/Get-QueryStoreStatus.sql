@@ -3,12 +3,8 @@ Script Name : Get-QueryStoreStatus
 Category    : monitoring
 Purpose     : Query Store enablement, fill ratio, capture mode, and health across all user databases.
               Surfaces databases where QS is off, full, or auto-switched to READ_ONLY.
-Notes       : readonly_reason is a bitmap. 1/2/4/8 mean the DATABASE is read-only, single-user,
-              in emergency mode or a readable secondary: Query Store follows it, so INFO, not a
-              fault. 65536 = max_storage_size_mb reached, 131072/262144 = internal memory limit,
-              524288 = database out of disk space: those are the WARNs. Size-based cleanup (AUTO)
-              starts at 90% of max_storage_size_mb. Query Store works at any compatibility level
-              (tested on a compat 100 database on SQL Server 2025); it needs SQL Server 2016+.
+Notes       : readonly_reason is a bitmap: 1/2/4/8 follow the database state (INFO); 65536 = storage limit,
+              131072/262144 = memory limit, 524288 = out of disk space (WARN). Needs SQL Server 2016+.
               ERROR state: run sp_query_store_consistency_check (2017+), or SET QUERY_STORE CLEAR ALL.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-store-status/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE

@@ -1,10 +1,8 @@
 /*
 Script Name : Get-WeakLoginSettings
 Category    : security-and-permissions
-Purpose     : Identify SQL logins with weak security settings: a blank password, a password equal
-              to the login name, sa enabled, password policy off, or expiration off.
-              risk_flag is the highest-severity finding for the login; all_risks lists every
-              finding it has, because a login is usually weak in more than one way at once.
+Purpose     : SQL logins with weak security settings: a blank password, a password equal to
+              the login name, sa enabled, password policy off, or expiration off.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-login-security-audit/)
 Requires    : VIEW ANY DEFINITION; CONTROL SERVER or sysadmin (password_hash and LOGINPROPERTY)
 HealthCheck : Yes

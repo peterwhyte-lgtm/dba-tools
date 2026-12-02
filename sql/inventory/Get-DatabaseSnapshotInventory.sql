@@ -1,18 +1,15 @@
 /*
 Script Name : Get-DatabaseSnapshotInventory
 Category    : monitoring
-Purpose     : Lists all database snapshots with source database, age, and the real size of each sparse file on disk, so forgotten snapshots are visible before they fill a volume.
+Purpose     : Every database snapshot with its source, age and the real size of its sparse file on disk.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-snapshot-inventory/)
 Requires    : VIEW ANY DEFINITION, VIEW SERVER PERFORMANCE STATE (VIEW SERVER STATE before SQL Server 2022)
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
 --
--- DESIGN: allocated_mb comes from sys.master_files and is the snapshot's maximum size, fixed at the
--- size of the source data files when the snapshot was created. It never grows. size_on_disk_mb is
--- the sparse file's real footprint from sys.dm_io_virtual_file_stats, and it grows as pages change
--- in the source. Without VIEW ANY DEFINITION, sys.master_files returns no rows for snapshots you do
--- not own and the script returns 0 rows without an error.
+-- allocated_mb is the fixed maximum (source size at creation); size_on_disk_mb is the real footprint.
+-- Without VIEW ANY DEFINITION the script returns 0 rows and no error.
 SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
 

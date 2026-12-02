@@ -1,20 +1,12 @@
 /*
 Script Name : Get-VlfCount
 Category    : monitoring
-Purpose     : Reports virtual log file (VLF) count per database transaction log,
-              ranked by severity. High VLF counts degrade recovery time, log backup
-              performance, and redo during AG synchronisation. Often caused by many
-              small autogrowth events accumulating over time.
+Purpose     : Virtual log file (VLF) count per database transaction log, ranked by severity.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-vlf-counts/)
 Requires    : VIEW SERVER STATE
 HealthCheck : Yes
-Notes       : Bands match the VLF collector: under 100 OK, 100-1000 ELEVATED, over 1000 HIGH.
-              A baseline to monitor, not an alarm: plan the fix for a quiet window.
-              Fix: shrink the log to near-zero, then grow it in one large fixed-MB
-              increment matching expected steady-state size.
-              Run Get-TransactionLogSizeAndUsage first to size the target correctly.
-              sys.dm_db_log_info path: SQL Server 2016 SP2+ / 2017 CU4+.
-              Fallback cursor path (DBCC LOGINFO): SQL Server 2012+.
+Notes       : Bands: under 100 OK, 100-1000 ELEVATED, over 1000 HIGH (match the VLF collector).
+              sys.dm_db_log_info on 2016 SP2+ / 2017 CU4+; DBCC LOGINFO fallback on 2012+.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

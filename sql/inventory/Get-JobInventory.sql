@@ -3,7 +3,7 @@ Script Name : Get-JobInventory
 Category    : migration
 Purpose     : Inventory SQL Agent jobs with owner for migration dependency checks.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-login-and-job-inventory/)
-Requires    : db_datareader on msdb, plus VIEW ANY DEFINITION to resolve job owner names (the job rows return either way; an owner only resolves if that login is visible to you)
+Requires    : db_datareader on msdb; VIEW ANY DEFINITION to resolve job owner names
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low

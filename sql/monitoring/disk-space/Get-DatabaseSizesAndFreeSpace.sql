@@ -2,10 +2,7 @@
 Script Name : Get-DatabaseSizesAndFreeSpace
 Category    : storage-capacity-management
 Purpose     : Data and log file sizes with used and free space for all online user databases.
-              Uses dynamic SQL so FILEPROPERTY runs inside each database's own context,
-              where it correctly reports allocated vs used pages.
-              The original CTE approach querying sys.master_files from master caused
-              FILEPROPERTY to return NULL for other databases' files.
+              FILEPROPERTY runs inside each database, through dynamic SQL.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-database-sizes-and-free-space/)
 Requires    : VIEW ANY DATABASE, plus access to each online database it inspects (it opens every database)
 HealthCheck : Yes

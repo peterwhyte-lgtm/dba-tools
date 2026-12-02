@@ -13,15 +13,8 @@ Requires    : VIEW ANY DEFINITION and CONNECT ANY DATABASE (or sysadmin). Stops 
 -- IMPACT:Low
 SET NOCOUNT ON;
 
--- PERMISSION GUARD. Without VIEW ANY DEFINITION, metadata visibility hides rows instead of
--- raising an error, and both failures were measured on the lab 2026-10-05:
---   CONNECT ANY DATABASE alone: every database's users are invisible, so the script printed
---     "No orphaned users found. All database users map to a valid server login." over 112
---     real orphans.
---   a user with VIEW DEFINITION in one database: sys.server_principals shows only the caller,
---     so every mapped user in that database came out as a false "Cannot auto-fix" orphan, and
---     every other database stayed silent.
--- A missing CONNECT is loud (the per-database catch below), so only this one needs a guard.
+-- Permission guard. Without VIEW ANY DEFINITION, logins and users are hidden rather than
+-- refused, and the result would be a false all-clear or false orphans.
 IF HAS_PERMS_BY_NAME(NULL, NULL, N'VIEW ANY DEFINITION') <> 1
 BEGIN
     RAISERROR(N'Fix-OrphanedUsers needs VIEW ANY DEFINITION (and CONNECT ANY DATABASE or access to each database). Without it, logins and users are hidden rather than refused, and the result would be a false all-clear or false orphans.', 16, 1);
