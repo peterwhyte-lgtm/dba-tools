@@ -52,7 +52,7 @@ DECLARE @findings TABLE (
 INSERT INTO @findings
 SELECT 'WARNING', 'Security', '(instance)',
        N'Disabled login [' + p.name + N'] is still a member of [' + r.name + N']',
-       N'A disabled login raises nothing, and CREATE LOGIN always produces an ENABLED login, so any rebuild of this server silently re-arms it with its original password.',
+       N'A disabled login raises nothing, and CREATE LOGIN on its own produces an ENABLED login, so a rebuild that scripts only CREATE LOGIN silently re-arms it with its original password.',
        N'Remove the role membership as well as disabling, or document why the account still holds it.'
 FROM sys.server_principals p
 JOIN sys.server_role_members srm ON srm.member_principal_id = p.principal_id
