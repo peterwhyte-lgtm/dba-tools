@@ -2,7 +2,7 @@
 Script Name : Get-IndexDesignIssues
 Category    : performance
 Purpose     : Tables with index design problems: too many indexes, wide key columns (over 900 bytes),
-              and more than 3 Missing Index DMV recommendations.
+              and 5 or more Missing Index DMV recommendations for one table.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-index-design-issues/)
 Requires    : VIEW ANY DATABASE, VIEW DATABASE STATE
 */
