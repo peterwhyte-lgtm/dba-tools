@@ -22,11 +22,10 @@ SELECT
         WHEN 128 THEN 'When CPU idle'
         ELSE CAST(sc.freq_type AS VARCHAR(10))
     END AS freq_type,
-    sc.freq_interval,
+    sc.freq_interval, /* Daily: every N days. Weekly: day bitmask (1 Sun, 2 Mon ... 64 Sat; 62 = Mon-Fri). Monthly: day of month */
     STUFF(STUFF(RIGHT('000000' + CAST(sc.active_start_time AS VARCHAR(6)), 6), 5, 0, ':'), 3, 0, ':') AS scheduled_start_time,
 
-    /* msdb stores these as yyyymmdd + HHmmss integers; return real datetimes so the output
-       reads without decoding (matches Get-JobDurationTrends on the same page) */
+    /* msdb stores yyyymmdd + HHmmss integers; returned as datetimes */
     CASE WHEN jsch.next_run_date = 0 THEN NULL
          ELSE CONVERT(DATETIME,
                   STUFF(STUFF(CAST(jsch.next_run_date AS CHAR(8)), 7, 0, '-'), 5, 0, '-') + ' ' +

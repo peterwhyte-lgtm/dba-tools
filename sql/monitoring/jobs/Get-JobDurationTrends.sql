@@ -41,8 +41,7 @@ agg AS (
         MAX(CASE WHEN rn = 1 THEN duration_sec END) AS last_run_sec,
         MAX(CASE WHEN rn = 1 THEN run_started_at END) AS last_run_started_at,
         CAST(AVG(CAST(duration_sec AS FLOAT)) AS DECIMAL(10,1)) AS avg_sec_30d,
-        MAX(duration_sec) AS max_sec_30d,
-        MIN(duration_sec) AS min_sec_30d
+        MAX(duration_sec) AS max_sec_30d
     FROM history
     GROUP BY job_id, job_name, enabled
     HAVING COUNT(*) >= 2
@@ -72,9 +71,7 @@ SELECT
     last_run_sec,
     CAST(avg_sec_30d AS INT) AS avg_sec_30d,
     max_sec_30d,
-    /* was CONVERT(VARCHAR(16), ..., 120): style 120 is 19 chars, so VARCHAR(16) silently
-       truncated the seconds. Return the real datetime, matching Get-JobScheduleSummary
-       on the same post. */
+    /* run start as a datetime */
     last_run_started_at
 FROM agg
 ORDER BY pct_vs_avg DESC, job_name;
