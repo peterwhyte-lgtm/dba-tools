@@ -33,7 +33,7 @@ SELECT
     s.step_name AS current_step_name,
     s.subsystem AS step_type,
     NULLIF(CONCAT(CAST(u.avg_sec AS INT) / 3600, ':', RIGHT('0' + CAST(CAST(u.avg_sec AS INT) % 3600 / 60 AS VARCHAR(2)), 2), ':', RIGHT('0' + CAST(CAST(u.avg_sec AS INT) % 60 AS VARCHAR(2)), 2)), '::') AS usual_duration,
-    u.runs_30d AS runs_behind_usual,
+    u.runs_30d AS runs_in_average,
     CASE
         WHEN u.avg_sec IS NULL THEN 'No history to compare'
         WHEN u.avg_sec = 0 THEN 'Usually instant'

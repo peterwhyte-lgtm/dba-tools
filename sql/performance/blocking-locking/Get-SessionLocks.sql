@@ -17,7 +17,7 @@ SET LOCK_TIMEOUT 3000;
 DECLARE @database_id INT;
 DECLARE @sql NVARCHAR(MAX);
 
-CREATE TABLE #names (database_id INT, object_id INT, hobt_id BIGINT, table_name NVARCHAR(300));
+CREATE TABLE #names (database_id INT, object_id INT, hobt_id BIGINT, is_base BIT, table_name NVARCHAR(300));
 
 DECLARE db_cursor CURSOR LOCAL FAST_FORWARD FOR
     SELECT DISTINCT l.resource_database_id
@@ -30,11 +30,11 @@ FETCH NEXT FROM db_cursor INTO @database_id;
 WHILE @@FETCH_STATUS = 0
 BEGIN
     SET @sql = N'USE ' + QUOTENAME(DB_NAME(@database_id)) + N';
-        INSERT #names (database_id, object_id, hobt_id, table_name)
-        SELECT DB_ID(), o.object_id, p.hobt_id, QUOTENAME(SCHEMA_NAME(o.schema_id)) + N''.'' + QUOTENAME(o.name)
+        INSERT #names (database_id, object_id, hobt_id, is_base, table_name)
+        SELECT DB_ID(), o.object_id, p.hobt_id,
+            CASE WHEN p.index_id IN (0, 1) AND p.partition_number = 1 THEN 1 ELSE 0 END, QUOTENAME(SCHEMA_NAME(o.schema_id)) + N''.'' + QUOTENAME(o.name)
         FROM sys.partitions AS p
-        JOIN sys.objects AS o ON o.object_id = p.object_id
-        WHERE p.index_id IN (0, 1);';
+        JOIN sys.objects AS o ON o.object_id = p.object_id;';
     BEGIN TRY
         EXEC sys.sp_executesql @sql;
     END TRY
@@ -84,7 +84,7 @@ WITH locks AS (
     JOIN sys.dm_exec_sessions AS s ON s.session_id = l.request_session_id
     LEFT JOIN #names AS h
         ON h.database_id = l.resource_database_id
-       AND (   (l.resource_type = 'OBJECT' AND h.object_id = l.resource_associated_entity_id)
+       AND (   (l.resource_type = 'OBJECT' AND h.is_base = 1 AND h.object_id = l.resource_associated_entity_id)
             OR (l.resource_type IN ('KEY', 'PAGE', 'RID', 'HOBT') AND h.hobt_id = l.resource_associated_entity_id))
     WHERE l.resource_type <> 'DATABASE'
       AND l.request_session_id <> @@SPID
