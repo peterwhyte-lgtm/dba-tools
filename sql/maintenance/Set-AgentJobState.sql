@@ -9,15 +9,6 @@ Purpose     : Save, disable and restore SQL Agent job state as one operation, so
               @Action = N'Restore'  re-applies the latest snapshot and proves the result matches.
 Author      : Peter Whyte (https://sqldba.blog)
 Requires    : SQLAgentOperatorRole or sysadmin. Save also needs CREATE TABLE in @StateDatabase.
-Notes       : Disabling is not stopping. A job already running keeps running after it is disabled;
-              set @StopRunning = 1 to stop in-flight jobs as well, and understand that stopping a
-              job mid-step leaves whatever it was doing half done.
-              Restore only touches jobs whose current state DISAGREES with the snapshot, so it
-              cannot re-enable something you disabled deliberately after taking the snapshot.
-              Jobs created after the snapshot are not in it. Restore leaves them alone and Report
-              lists them, because guessing at their intended state is not a rollback.
-              Disable refuses to run when no snapshot exists. That is the whole safety property:
-              never turn everything off without a recorded way back.
 */
 -- WARNING: Disable turns off EVERY Agent job that is not excluded, run Save first
 -- SAFE:CreatesObjects
