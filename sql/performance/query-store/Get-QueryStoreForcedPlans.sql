@@ -9,6 +9,7 @@ Requires    : VIEW DATABASE PERFORMANCE STATE (SQL Server 2022+) or VIEW DATABAS
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
 
 IF ISNULL((SELECT actual_state_desc FROM sys.database_query_store_options), 'OFF')
    NOT IN ('READ_WRITE', 'READ_ONLY')
@@ -71,7 +72,7 @@ BEGIN
                 THEN 'no runtime stats kept for the forced plan'
                 WHEN bp.best_avg_cpu_ms < f.forced_avg_cpu_ms * 0.8
                 THEN CAST(CAST(100.0 * (f.forced_avg_cpu_ms - bp.best_avg_cpu_ms)
-                         / NULLIF(bp.best_avg_cpu_ms, 0) AS INT) AS VARCHAR) +
+                         / NULLIF(f.forced_avg_cpu_ms, 0) AS INT) AS VARCHAR) +
                      '% cheaper plan available - consider unforcing and testing'
                 ELSE 'OK - forced plan remains competitive'
             END AS plan_quality,

@@ -1,7 +1,7 @@
 /*
 Script Name : Get-QueryStoreRegressions
 Category    : performance
-Purpose     : Queries that regressed in the last 24 hours against their 7-day average: more than twice
+Purpose     : Queries that regressed in the last 24 hours against the 6 days before: more than twice
               as slow, or twice the CPU. Run in the target database (-Database <dbname>).
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-query-store-regressions-and-forced-plans/)
 Requires    : VIEW DATABASE PERFORMANCE STATE (SQL Server 2022+) or VIEW DATABASE STATE
@@ -9,6 +9,7 @@ Requires    : VIEW DATABASE PERFORMANCE STATE (SQL Server 2022+) or VIEW DATABAS
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
 
 DECLARE @regression_factor DECIMAL(5,2) = 2.0;
 DECLARE @min_executions INT = 5;

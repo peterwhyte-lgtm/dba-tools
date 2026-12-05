@@ -1,34 +1,33 @@
 /*
 Script Name : Get-DeadlockSummary
 Category    : performance-troubleshooting
-Purpose     : Show recent deadlock events from the system_health XEvent ring buffer.
+Purpose     : Show recent deadlocks from the system_health event files, with the victim session and the full graph.
 Author      : Peter Whyte (https://sqldba.blog/dba-scripts-get-deadlock-summary/)
 Requires    : VIEW SERVER PERFORMANCE STATE (SQL Server 2022+) or VIEW SERVER STATE
-Notes       : Reads the ring_buffer target only, which can be truncated, so recent deadlocks may be missing.
-              Event times are UTC. For history, read the system_health .xel files.
+Notes       : Reads every system_health .xel file, so it can take a minute on a busy instance.
+              A new deadlock can take up to 2 minutes to reach the files.
 */
 -- SAFE:ReadOnly
 -- IMPACT:Low
 SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
 
-WITH ring_buffer AS (
+WITH deadlock_events AS (
     SELECT
-        CAST(target_data AS XML) AS ring_xml
-    FROM sys.dm_xe_session_targets AS t
-    INNER JOIN sys.dm_xe_sessions AS s ON t.event_session_address = s.address
-    WHERE s.name = 'system_health'
-      AND t.target_name = 'ring_buffer'
+        CAST(f.event_data AS XML) AS event_xml
+    FROM sys.fn_xe_file_target_read_file('system_health*.xel', NULL, NULL, NULL) AS f
+    WHERE f.object_name = 'xml_deadlock_report'
 ),
-deadlock_nodes AS (
+deadlocks AS (
     SELECT
-        e.x.value('@timestamp', 'datetime2') AS event_timestamp,
-        e.x.query('data[@name="xml_report"]/value') AS deadlock_graph
-    FROM ring_buffer
-    CROSS APPLY ring_xml.nodes('RingBufferTarget/event[@name="xml_deadlock_report"]') AS e(x)
+        e.event_xml.value('(event/@timestamp)[1]', 'datetime2(3)') AS event_time_utc,
+        e.event_xml.query('event/data[@name="xml_report"]/value/deadlock') AS deadlock_graph
+    FROM deadlock_events AS e
 )
 SELECT TOP 50
-    event_timestamp,
-    deadlock_graph
-FROM deadlock_nodes
-ORDER BY event_timestamp DESC;
+    DATEADD(MINUTE, DATEDIFF(MINUTE, GETUTCDATE(), GETDATE()), d.event_time_utc) AS event_time_local,
+    d.event_time_utc,
+    d.deadlock_graph.value('(/deadlock/process-list/process[@id = /deadlock/victim-list/victimProcess/@id]/@spid)[1]', 'int') AS victim_session_id,
+    d.deadlock_graph
+FROM deadlocks AS d
+ORDER BY d.event_time_utc DESC;

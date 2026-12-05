@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-Shows recent deadlock events from the system_health XEvent ring buffer.
+Shows recent deadlock events from the system_health event files, with the victim session and the full graph.
 
 .NOTES
 ScriptType   : hybrid
 TargetScope  : single server
 RiskLevel    : SAFE
-Purpose      : Show recent deadlock events from the system_health XEvent ring buffer.
+Purpose      : Show recent deadlock events from the system_health event files, with the victim session and the full graph.
 
 .PARAMETER ServerInstance
 SQL Server instance to query. Defaults to '.'.
