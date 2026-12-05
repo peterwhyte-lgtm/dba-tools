@@ -5,7 +5,8 @@ Purpose     : Find the SQL Server problems that never raise an error. One row pe
               integrity, backup chain, constraint trust, statistics, security and Agent jobs, with
               why each one stays silent and what to do about it. Run when taking over an instance.
 Author      : Peter Whyte (https://sqldba.blog/sql-server-silent-failures/)
-Requires    : VIEW ANY DATABASE, VIEW SERVER STATE, VIEW ANY DEFINITION; db_datareader on msdb
+Requires    : sysadmin (the CHECKDB check runs DBCC DBINFO, which needs it; without it every database reports
+              'Could not read DBCC CHECKDB history')
 Notes       : Every check here is chosen on one rule: SQL Server does not complain about it.
               Nothing in this script appears in the error log, fails a job, or throws to an
               application. That is what makes them worth a scheduled query instead of an alert.
@@ -80,11 +81,11 @@ WHERE d.is_trustworthy_on = 1
   AND d.database_id > 4
   AND IS_SRVROLEMEMBER('sysadmin', SUSER_SNAME(d.owner_sid)) = 1;
 
--- Page verify anything other than CHECKSUM means torn pages can go unnoticed.
+-- Page verify anything other than CHECKSUM means most page damage goes unnoticed.
 INSERT INTO @findings
 SELECT 'CRITICAL', 'Integrity', d.name,
        N'PAGE_VERIFY is ' + d.page_verify_option_desc + N', not CHECKSUM',
-       N'Without CHECKSUM, corruption on disk is not detected when the page is read, so there is no 824 error to alert on. It is found later, or never.',
+       N'Without CHECKSUM most damage inside a page is not caught when it is read: NONE checks nothing, and TORN_PAGE_DETECTION catches only torn writes, not bit rot. No 824 is raised, so it is found later, or never.',
        N'ALTER DATABASE ' + QUOTENAME(d.name) + N' SET PAGE_VERIFY CHECKSUM;'
 FROM sys.databases d
 WHERE d.page_verify_option <> 2
