@@ -36,7 +36,7 @@ SELECT
     u.runs_30d AS runs_in_average,
     CASE
         WHEN u.avg_sec IS NULL THEN 'No history to compare'
-        WHEN u.avg_sec = 0 THEN 'Usually instant'
+        WHEN u.avg_sec < 1 THEN 'Usually instant'
         ELSE CAST(CAST(DATEDIFF(SECOND, a.start_execution_date, GETDATE()) * 100.0 / u.avg_sec AS INT) AS VARCHAR(10)) + '% of usual'
     END AS compared_with_usual,
     ses.session_id,
