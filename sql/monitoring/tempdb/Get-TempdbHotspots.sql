@@ -20,7 +20,7 @@ WITH running_tasks AS (
     FROM sys.dm_db_task_space_usage AS tsu
     GROUP BY tsu.session_id
 ),
-held AS (
+raw_held AS (
     SELECT
         ssu.session_id,
         ssu.user_objects_alloc_page_count - ssu.user_objects_dealloc_page_count
@@ -29,6 +29,15 @@ held AS (
             + ISNULL(rt.internal_pages, 0) AS internal_pages
     FROM sys.dm_db_session_space_usage AS ssu
     LEFT JOIN running_tasks AS rt ON rt.session_id = ssu.session_id
+),
+-- Pages can be freed by a different task than the one that allocated them, so dealloc can run ahead of
+-- alloc and the difference goes below zero. Space held cannot be negative: floor each figure at 0.
+held AS (
+    SELECT
+        session_id,
+        CASE WHEN user_pages < 0 THEN 0 ELSE user_pages END AS user_pages,
+        CASE WHEN internal_pages < 0 THEN 0 ELSE internal_pages END AS internal_pages
+    FROM raw_held
 )
 SELECT
     h.session_id,
