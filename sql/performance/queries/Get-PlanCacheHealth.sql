@@ -8,6 +8,7 @@ Requires    : VIEW SERVER STATE (VIEW SERVER PERFORMANCE STATE is enough on SQL 
 Notes       : WARN needs both a single-use ratio over 60% and at least 100 MB of single-use Adhoc
               plans. A ratio on its own fires on a handful of plans, and once OPTIMIZE FOR AD HOC
               WORKLOADS is on, the single-use entries are small stubs, so the size gate keeps it quiet.
+Thanks      : Jeffrey Belina, BIGINT fix for the size_in_bytes overflow (GitHub PR #3)
 HealthCheck : Yes
 */
 -- SAFE:ReadOnly

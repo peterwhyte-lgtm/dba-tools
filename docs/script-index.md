@@ -21,7 +21,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-BackupRestoreDurationEstimate` | Backup duration and throughput from msdb: the largest set per database, |
 | `Get-BackupSizeTrend` | Monthly backup size per database and backup type over the last 12 months. |
 | `Get-DatabaseBackupHistory` | Review detailed backup history for all databases over the last 2 months. |
-| `Get-LastDatabaseBackupTimes` | Display the latest backup timestamp per type (Full, Differential, Log) per database. |
+| `Get-LastDatabaseBackupTimes` | When each database was last backed up: the latest Full, Differential and Log backup time per database. |
 | `Get-LastRestoreHistory` | Last restore per database from msdb: when, from which backup, and by whom. |
 | `Get-RecoveryModelAudit` | Checks every database's recovery model against its backup history and |
 

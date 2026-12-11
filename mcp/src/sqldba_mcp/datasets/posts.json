@@ -6,7 +6,7 @@
  },
  {
   "title": "Applying Data Retention Safely in SQL Server",
-  "lead": "Data retention in SQL Server usually means deleting old data in a controlled and repeatable way.",
+  "lead": "The safe way to apply data retention is to write the rule as a date predicate, measure what it will remove, delete in small batches, then compare the counts afterwards.",
   "url": "https://sqldba.blog/applying-data-retention-safely-in-sql-server/"
  },
  {
@@ -41,12 +41,12 @@
  },
  {
   "title": "Check SQL Server Connection Encryption and Protocol",
-  "lead": "Modern SQL Server environments often use encrypted connections by default, but that does not always mean what people think it means.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/check-sql-server-connection-encryption-and-protocol/"
  },
  {
   "title": "Check When SQL Server Was Last Restarted",
-  "lead": "Knowing when SQL Server last restarted is one of the simplest checks a DBA can perform, and one of the most useful.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/check-when-sql-server-was-last-restarted/"
  },
  {
@@ -56,7 +56,7 @@
  },
  {
   "title": "Creating SQL Logins on an Availability Group (AG) Environment",
-  "lead": "In an Availability Group, the databases fail over.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/creating-sql-logins-on-an-availability-group-ag-environment/"
  },
  {
@@ -308,6 +308,11 @@
   "title": "DBA Scripts: Get CPU Topology and OS Configuration Checks",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/"
+ },
+ {
+  "title": "DBA Scripts: Get CPU Utilization History",
+  "lead": "A script that reads about four hours of per-minute CPU from the scheduler monitor ring buffer and splits SQL Server, other processes and idle.",
+  "url": "https://sqldba.blog/dba-scripts-get-cpu-utilization-history/"
  },
  {
   "title": "DBA Scripts: Get Database Backup History",
@@ -600,6 +605,11 @@
   "url": "https://sqldba.blog/dba-scripts-get-replication-status/"
  },
  {
+  "title": "DBA Scripts: Get Running Agent Jobs",
+  "lead": "Which Agent jobs are running right now, which step, and how that compares with the usual duration.",
+  "url": "https://sqldba.blog/dba-scripts-get-running-agent-jobs/"
+ },
+ {
   "title": "DBA Scripts: Get Schema Change History",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-get-schema-change-history/"
@@ -613,6 +623,16 @@
   "title": "DBA Scripts: Get Services Information",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-get-services-information/"
+ },
+ {
+  "title": "DBA Scripts: Get Session Locks",
+  "lead": "The locks held and requested by one session or all, grouped by table, with plain-English lock level and mode.",
+  "url": "https://sqldba.blog/dba-scripts-get-session-locks/"
+ },
+ {
+  "title": "DBA Scripts: Get Single-Use Plan Sources",
+  "lead": "A script that groups single-use ad hoc plans by query hash to name the query bloating the plan cache, with the memory it holds.",
+  "url": "https://sqldba.blog/dba-scripts-get-single-use-plan-sources/"
  },
  {
   "title": "DBA Scripts: Get SQL Agent Job Failure Summary",
@@ -836,7 +856,7 @@
  },
  {
   "title": "Difference Between DELETE and TRUNCATE in SQL Server",
-  "lead": "When someone asks: \u201cWhat\u2019s the difference between DELETE and TRUNCATE?\u201d Most answers stop at: DELETE is fully logged TRUNCATE is minimally logged TRUNCATE resets identity That is technically correct.",
+  "lead": "Use TRUNCATE when you want every row gone from a table that nothing references.",
   "url": "https://sqldba.blog/difference-between-delete-and-truncate-in-sql-server/"
  },
  {
@@ -866,7 +886,7 @@
  },
  {
   "title": "Enabling TCP Connections in SQL Server",
-  "lead": "A remote client cannot connect and the instance is running.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/enabling-tcp-connections-in-sql-server/"
  },
  {
@@ -876,7 +896,7 @@
  },
  {
   "title": "Forcing Encrypted Connections in SQL Server Using Certificates",
-  "lead": "You want every TCP connection to SQL Server encrypted, every time, with no client able to opt out.",
+  "lead": "Force Encryption makes SQL Server encrypt every TCP connection, whether the client asked for it or not.",
   "url": "https://sqldba.blog/forcing-encrypted-connections-in-sql-server-using-certificates/"
  },
  {
@@ -946,7 +966,7 @@
  },
  {
   "title": "How to Check Blocking SPIDs in SQL Server",
-  "lead": "Blocking is one of the most common causes of performance issues in SQL Server.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-check-blocking-spids-in-sql-server/"
  },
  {
@@ -966,7 +986,7 @@
  },
  {
   "title": "How to Delete Duplicate Rows in SQL Server",
-  "lead": "A table has rows that should exist once and now exist two or three times: a load ran twice, an import fired again, and nothing on the table stopped it.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-delete-duplicate-rows-in-sql-server/"
  },
  {
@@ -1001,7 +1021,7 @@
  },
  {
   "title": "How to Open PowerShell as Administrator on Windows",
-  "lead": "Running PowerShell as Administrator is required for many system-level tasks such as configuring Windows, installing software, or running administrative scripts.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/how-to-open-powershell-as-administrator-on-windows/"
  },
  {
@@ -1016,7 +1036,7 @@
  },
  {
   "title": "How to Right-Size SQL Server Database Files",
-  "lead": "Auto-growth is not the problem.",
+  "lead": "Every database file grows.",
   "url": "https://sqldba.blog/how-to-right-size-sql-server-database-files/"
  },
  {
@@ -1120,6 +1140,11 @@
   "url": "https://sqldba.blog/row-level-security-a-real-working-example/"
  },
  {
+  "title": "How to Script Out SQL Agent Jobs (SSMS and PowerShell)",
+  "lead": "Object Explorer scripts one Agent job at a time. PowerShell writes a.sql file per job, and the generated script has a few traps on another server.",
+  "url": "https://sqldba.blog/script-out-sql-agent-jobs/"
+ },
+ {
   "title": "MSSQL Scripts",
   "lead": "SQL Server DBA Scripts & Tools dba-tools is the toolkit I use as a working SQL Server DBA, free and open on GitHub.",
   "url": "https://sqldba.blog/scripts/"
@@ -1165,6 +1190,11 @@
   "url": "https://sqldba.blog/sql-agent-job-owner-server-access-15404/"
  },
  {
+  "title": "SQL Agent Job Stuck Running: Find It and Stop It Safely",
+  "lead": "Find a running Agent job and its step, tell slow from stuck, stop it with sp_stop_job, and what to do when it shows running but is not.",
+  "url": "https://sqldba.blog/sql-agent-job-stuck-running/"
+ },
+ {
   "title": "SQL Server Activity Monitor in SSMS (and the Performance Dashboard)",
   "lead": "Activity Monitor gives you a live look at a SQL Server instance from SSMS with no RDP session. What it shows, what it needs, and when a script does the job better.",
   "url": "https://sqldba.blog/sql-server-activity-monitor/"
@@ -1201,7 +1231,7 @@
  },
  {
   "title": "Troubleshoot SQL Server Blocking, Step by Step",
-  "lead": "Blocking isn't a bug, it's SQL Server enforcing correctness: one session holds a lock, another wants a conflicting one, and it has to wait.",
+  "lead": "To troubleshoot blocking, find the head blocker first: the session at the front of the queue that is not waiting on anyone itself.",
   "url": "https://sqldba.blog/sql-server-blocking-troubleshooting/"
  },
  {
@@ -1616,7 +1646,7 @@
  },
  {
   "title": "Shrinking a SQL Server Database Causes Fragmentation: Measured, Not Just Stated",
-  "lead": "How to Shrink SQL Server Database Files in Chunks already says it plainly in its common pitfalls: shrinking causes index fragmentation, every time.",
+  "lead": "A shrink leaves the indexes in the shrunk file almost completely fragmented, and the way to fix it is to rebuild them afterwards.",
   "url": "https://sqldba.blog/sql-server-shrink-fragmentation-measured/"
  },
  {
@@ -1641,7 +1671,7 @@
  },
  {
   "title": "Table Variables vs Temp Tables in SQL Server: What the Optimizer Actually Sees",
-  "lead": "The usual line on table variables vs temp tables is \"table variables don't have statistics, so the optimizer assumes 1 row.\" That was true once.",
+  "lead": "Use a temp table when the row count is large or the table is joined to others, and a table variable for small sets you only read once or twice.",
   "url": "https://sqldba.blog/sql-server-table-variable-vs-temp-table/"
  },
  {
@@ -2866,7 +2896,7 @@
  },
  {
   "title": "sqlcmd Examples for SQL Server",
-  "lead": "No SSMS on the box, or SSMS will not connect, and you need to run a query or a script file from a shell right now.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/sqlcmd-examples-for-sql-server/"
  },
  {
@@ -2941,7 +2971,7 @@
  },
  {
   "title": "Troubleshooting Database Mirroring Issues in SQL Server",
-  "lead": "Database Mirroring is deprecated, but you will still see it in many production environments.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/troubleshooting-database-mirroring-issues-in-sql-server/"
  },
  {
@@ -2991,12 +3021,17 @@
  },
  {
   "title": "When Shrinking Temp DB Just Won\u2019t Shrink",
-  "lead": "This is broken. You run DBCC SHRINKFILE on the Temp DB data files, maybe throw in a CHECKPOINT for good measure, and nothing moves.",
+  "lead": "You run DBCC SHRINKFILE on a tempdb data file and it hangs, or finishes and the file is the same size.",
   "url": "https://sqldba.blog/when-shrinking-temp-db-just-wont-shrink/"
  },
  {
+  "title": "Where Is the SQL Server Error Log?",
+  "lead": "Find the SQL Server error log path with SERVERPROPERTY, read it with xp_readerrorlog or SSMS, find the Agent log, and locate it when the instance will not start.",
+  "url": "https://sqldba.blog/where-is-the-sql-server-error-log/"
+ },
+ {
   "title": "Why Is the Database in \u201cIn Recovery\u201d Mode?",
-  "lead": "Seeing a database stuck in Recovery mode usually happens at the worst possible time.",
+  "lead": "A database stuck in Recovery mode usually shows up at the worst possible time: after a restart, a restore, or an unexpected shutdown.",
   "url": "https://sqldba.blog/why-is-the-database-in-in-recovery-mode/"
  },
  {
