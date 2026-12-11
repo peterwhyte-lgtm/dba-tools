@@ -754,6 +754,28 @@ def _overlap(query: str, text: str) -> float:
     return hit / total
 
 
+def _shares_informative(query: str, text: str) -> bool:
+    """Do the question asked and the question answered share a word that MEANS something?
+
+    The rank-1 gate in answer_question was documented as "one informative term in common"
+    and implemented as `_overlap(...) > 0`, which `sql` and `server` satisfy on their own:
+    they are in over a quarter of the FAQ records, so IDF shrinks them but never to zero.
+    The corpus grew 1453 -> 1540 pairs and two off-domain questions walked through that gap,
+    matching only `sql`+`server` in the pair's question:
+
+        what is the best sql server book      -> "Do I restart SQL Server after registering
+                                                  the SPN?" (Kerberos post, titled "Best
+                                                  Practices")
+        should I learn oracle or sql server   -> "When does SQL Server write error 17883?"
+
+    Ubiquitous terms are the index's own list (df > 25%), not a list kept here.
+    Measured 2026-12-11: off-domain answered 8 -> 6 of 38, retrieval eval unchanged.
+    """
+    idx = data.faq_index()
+    common = set(data.tokens(query)) & set(data.tokens(text or ''))
+    return any(t not in idx._ubiquitous and idx._idf.get(t) for t in common)
+
+
 def _lead_with_post(question: str, pair: dict) -> bool:
     """Should the reply name the POST, rather than quote this pair as the answer?
 
@@ -844,9 +866,11 @@ def answer_question(question: str) -> str:
     if hits:
         top_score = hits[0][1]
         ranked_first = hits[0][0]
+        # Rank 1: a shared INFORMATIVE word (see _shares_informative), not any word.
         hits = [h for i, h in enumerate(hits)
                 if h[1] >= 0.85 * top_score
-                and _overlap(q, h[0].get('question') or '') > (0 if i == 0 else 0.35)]
+                and (_shares_informative(q, h[0].get('question') or '') if i == 0
+                     else _overlap(q, h[0].get('question') or '') > 0.35)]
         # ONCE THE RANKER'S OWN CHOICE HAS BEEN REJECTED, ITS RESIDUAL ORDER IS NOT
         # EVIDENCE. Every survivor below a dropped rank 1 is a promotion, and the criterion
         # that promoted it - how much of the QUESTION its own question carries - is what
