@@ -32,18 +32,19 @@ SELECT
         100.0 * SUM(CASE WHEN cp.usecounts = 1 THEN 1 ELSE 0 END)
         / NULLIF(COUNT(*), 0)
     AS decimal(5,1)) AS single_use_pct,
-    CAST(SUM(cp.size_in_bytes) / 1048576.0 AS decimal(10,1)) AS total_mb,
-    CAST(SUM(CASE WHEN cp.usecounts = 1 THEN cp.size_in_bytes ELSE 0 END) / 1048576.0 AS decimal(10,1)) AS single_use_mb,
+    CAST(SUM(TRY_CAST(cp.size_in_bytes AS BIGINT)) / 1048576.0 AS decimal(10,1)) AS total_mb,
+    CAST(SUM(CASE WHEN cp.usecounts = 1 THEN TRY_CAST(cp.size_in_bytes AS BIGINT) ELSE 0 END) / 1048576.0 AS decimal(10,1)) AS single_use_mb,
     CASE
         WHEN CAST(
                 100.0 * SUM(CASE WHEN cp.usecounts = 1 THEN 1 ELSE 0 END)
                 / NULLIF(COUNT(*), 0)
              AS decimal(5,1)) > 60
             AND cp.objtype = 'Adhoc'
-            AND SUM(CASE WHEN cp.usecounts = 1 THEN cp.size_in_bytes ELSE 0 END) >= 104857600 /* 100 MB */
+            AND SUM(CASE WHEN cp.usecounts = 1 THEN TRY_CAST(cp.size_in_bytes AS BIGINT) ELSE 0 END) >= 104857600 /* 100 MB */
             THEN 'WARN - high ad-hoc single-use ratio; consider OPTIMIZE FOR AD HOC WORKLOADS'
         ELSE 'OK'
     END AS recommendation
 FROM sys.dm_exec_cached_plans cp
 GROUP BY cp.objtype
 ORDER BY total_mb DESC;
+
