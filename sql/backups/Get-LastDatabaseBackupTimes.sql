@@ -1,7 +1,7 @@
 /*
 Script Name : Get-LastDatabaseBackupTimes
 Category    : backups-and-recovery
-Purpose     : Display the latest backup timestamp per type (Full, Differential, Log) per database.
+Purpose     : When each database was last backed up: the latest Full, Differential and Log backup time per database.
 Author      : Peter Whyte (https://sqldba.blog/get-last-database-backup-times-in-sql-server/)
 Requires    : db_datareader on msdb
 HealthCheck : Yes
