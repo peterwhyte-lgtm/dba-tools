@@ -4314,32 +4314,26 @@
   "url": "https://sqldba.blog/enabling-tcp-connections-in-sql-server/"
  },
  {
-  "question": "How do I include column headers?",
-  "answer": "The grid export needs the option enabled under Tools, Options, Query Results, Results to Grid, and it only applies to query windows opened afterwards. sqlcmd includes headers by default. bcp cannot produce them at all. PowerShell Export-Csv always writes them.",
+  "question": "Can I avoid the comma problem by using a different delimiter?",
+  "answer": "Yes, if you control what reads the file. A pipe or a tab rarely appears in business data: use -s\"|\" with sqlcmd or -t\"|\" with bcp. It is no longer a CSV that Excel opens on a double click, and a value that contains the new delimiter breaks it in the same way.",
+  "post_title": "How to Export SQL Server Query Results to CSV",
+  "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
+ },
+ {
+  "question": "How do I add a header row to a bcp export?",
+  "answer": "bcp has no header option. The workaround is a query that unions a row of column names, cast to text, on top of the data, which is awkward enough that PowerShell is usually the better tool when a header is needed.",
   "post_title": "How to Export SQL Server Query Results to CSV",
   "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
  },
  {
   "question": "What is the fastest way to export a very large table?",
-  "answer": "bcp, comfortably. It bypasses the result rendering that SSMS and sqlcmd do per row. For a table of millions of rows the difference is minutes against hours. Just accept that you get no headers and no quoting, so it suits clean data going into another system rather than a report.",
+  "answer": "bcp. It streams rows straight to the file without formatting a result set first. You get no headers and no quoting, so it suits clean data going into another system more than a report.",
   "post_title": "How to Export SQL Server Query Results to CSV",
   "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
  },
  {
   "question": "Why do I get a certificate error running sqlcmd or bcp?",
-  "answer": "ODBC Driver 18 encrypts by default and will not accept a self-signed certificate silently. Add -C to sqlcmd or -u to bcp to trust the server certificate. The proper fix is installing a trusted certificate, which is covered in the certificate chain not trusted fix.",
-  "post_title": "How to Export SQL Server Query Results to CSV",
-  "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
- },
- {
-  "question": "Why does my CSV have extra columns on some rows?",
-  "answer": "A value in the data contains the delimiter, and the export method did not quote it. This is the single most common CSV export defect and it does not raise an error. Use the SSMS grid export or PowerShell Export-Csv, both of which quote correctly, or switch to a delimiter that cannot appear in the data such as a pipe or a tab.",
-  "post_title": "How to Export SQL Server Query Results to CSV",
-  "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
- },
- {
-  "question": "Why is every column padded with spaces in my sqlcmd output?",
-  "answer": "Add the -W flag, which trims trailing whitespace. Without it sqlcmd pads each column to its full declared width, so an nvarchar(200) column produces very wide rows.",
+  "answer": "ODBC Driver 18 encrypts by default and does not accept a self-signed certificate. Add -C to sqlcmd or -u to bcp to trust the server certificate. The proper fix is installing a trusted certificate, which is covered in the certificate chain not trusted fix.",
   "post_title": "How to Export SQL Server Query Results to CSV",
   "url": "https://sqldba.blog/export-sql-server-query-results-to-csv/"
  },
@@ -5706,38 +5700,32 @@
   "url": "https://sqldba.blog/sql-server-agent-jobs-queued-maximum-user-working-threads/"
  },
  {
-  "question": "Do I need to restart SQL Server after enabling Agent XPs?",
-  "answer": "No. MS Docs states the setting takes effect immediately without a stop and restart, and value_in_use changing after RECONFIGURE is the proof. You may need to reconnect SSMS for Object Explorer to notice, which is not the same thing as restarting anything.",
+  "question": "Does enabling Agent XPs start the SQL Server Agent service?",
+  "answer": "No. Agent XPs controls whether the Agent\u2019s extended stored procedures can be called, which is what SSMS uses to fill the node. It cannot start a Windows service. The relationship runs the other way: the service turns the setting on when it starts.",
   "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
   "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
  },
  {
-  "question": "Does enabling Agent XPs start the SQL Server Agent service?",
-  "answer": "No, and this is the single most common misunderstanding on the subject. Agent XPs controls whether the Agent's extended stored procedures can be called, which is what SSMS uses to populate the node. It has no power to start a Windows service. The relationship only runs the other way: MS Docs notes that starting the Agent service from SSMS enables the procedures automatically. Starting it any other way does not.",
+  "question": "How do I start the Agent service without remoting onto the server?",
+  "answer": "From SSMS, right-click the SQL Server Agent node and choose Start, which needs Windows rights to control the service on that server. From a command prompt on the server, net start SQLSERVERAGENT starts the Agent of a default instance, and net start SQLAgent$InstanceName a named one.",
   "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
   "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
  },
  {
   "question": "I ran the sp_configure fix and the Agent node is still greyed out. Why?",
-  "answer": "Either the RECONFIGURE did not run, or you are fixing the wrong thing. Check value_in_use for Agent XPs: if it is still 0, the RECONFIGURE was missed. If it is 1, the setting is right and SSMS is simply holding a stale connection, so reconnect Object Explorer rather than refreshing it. If it is 1 and a fresh connection still shows nothing, run the service state query, because the service is not running and the node has nothing to show you.",
+  "answer": "Check value_in_use for Agent XPs. If it is still 0, the RECONFIGURE was missed. If it is 1, SSMS is holding a stale connection, so disconnect and reconnect Object Explorer instead of refreshing it. If a fresh connection still shows nothing, run the service state query.",
   "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
   "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
  },
  {
   "question": "Is it safe to leave Agent XPs enabled?",
-  "answer": "Yes, on any instance that actually uses the Agent, and leaving it off while the Agent runs buys you no security and costs you visibility. It belongs to the same family of surface area switches as xp_cmdshell and Database Mail XPs, but unlike xp_cmdshell it does not hand anybody a shell: it exposes the Agent's own procedures, which are already gated by the msdb Agent roles. The 2 to be careful with are the other 2, and Get Database Mail and xp_cmdshell reports where they are turned on across an estate.",
+  "answer": "Yes, on any instance that uses the Agent. It exposes the Agent\u2019s own procedures, which are already gated by the msdb Agent roles, and it does not hand anybody a shell the way xp_cmdshell can. Get Database Mail and xp_cmdshell reports where those 2 sibling switches are turned on.",
   "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
   "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
  },
  {
   "question": "Jobs have vanished from the Agent node but the service is running. Where did they go?",
-  "answer": "Jobs live in msdb, so check which msdb you are looking at before assuming they were deleted. An msdb restored from another instance, or a point in time before the jobs were created, takes the job list with it. Query msdb.dbo.sysjobs directly rather than trusting the tree, and if the list is genuinely short, the rebuild is a scripting job rather than a configuration one. Get SQL Agent Job Overview gives you the full inventory in one result set.",
-  "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
-  "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
- },
- {
-  "question": "Why is there no SQL Server Agent in my SQL Server Express instance?",
-  "answer": "Because Express does not ship one. The edition feature table on MS Docs lists SQL Server Agent as supported on Enterprise, Standard and Web, and not supported on Express or Express with Advanced Services. SERVERPROPERTY('EngineEdition') returning 4 confirms the edition. See the Express section; the scheduling options are Windows Task Scheduler or a different edition.",
+  "answer": "Jobs live in msdb, so check which msdb you are looking at before assuming they were deleted. An msdb restored from another instance, or from a point in time before the jobs were created, takes the job list with it. Query msdb.dbo.sysjobs directly, and use Get SQL Agent Job Overview for the full inventory in one result set.",
   "post_title": "SQL Server Agent Will Not Start, or \u201cAgent XPs Component Is Turned Off\u201d (Error 15281)",
   "url": "https://sqldba.blog/sql-server-agent-will-not-start/"
  },
@@ -6654,6 +6642,30 @@
   "url": "https://sqldba.blog/sql-server-endpoint-cannot-be-reached-1418/"
  },
  {
+  "question": "Can I stop the 833 message from appearing?",
+  "answer": "No, and you would not want to. The fix is to make the storage faster or find the fault, not to hide the message.",
+  "post_title": "SQL Server Error 833: I/O Requests Taking Longer Than 15 Seconds",
+  "url": "https://sqldba.blog/sql-server-error-833-io-longer-than-15-seconds/"
+ },
+ {
+  "question": "Does restarting SQL Server fix it?",
+  "answer": "Not usually. The delay is in the I/O path below SQL Server. Microsoft notes that a truly stuck request may need a server restart to clear, but that points at faulty hardware or a bug lower down, which still needs finding.",
+  "post_title": "SQL Server Error 833: I/O Requests Taking Longer Than 15 Seconds",
+  "url": "https://sqldba.blog/sql-server-error-833-io-longer-than-15-seconds/"
+ },
+ {
+  "question": "Is error 833 serious?",
+  "answer": "It is logged as informational, but it means the disk took at least 15 seconds to answer a read or write, which users feel as hangs and timeouts. Treat repeated entries as a storage incident.",
+  "post_title": "SQL Server Error 833: I/O Requests Taking Longer Than 15 Seconds",
+  "url": "https://sqldba.blog/sql-server-error-833-io-longer-than-15-seconds/"
+ },
+ {
+  "question": "Why does the file latency query show low numbers when I have 833s?",
+  "answer": "The DMV averages everything since the instance started, so a short bad spell is diluted by weeks of normal I/O. Check it during the problem, or compare against a baseline.",
+  "post_title": "SQL Server Error 833: I/O Requests Taking Longer Than 15 Seconds",
+  "url": "https://sqldba.blog/sql-server-error-833-io-longer-than-15-seconds/"
+ },
+ {
   "question": "Is there anything in the SQL Server error log?",
   "answer": "No. The attempt never reached SQL Server. The evidence is the message on the client, and the Browser service state and firewall rules on the server.",
   "post_title": "Error Locating Server/Instance Specified (Error 26)",
@@ -7555,13 +7567,13 @@
  },
  {
   "question": "How do I check a column exists before I reference it?",
-  "answer": "COL_LENGTH('schema.object', 'column') returns NULL when the column is not there, and it works for DMVs as well as tables. For a one-off look, query sys.all_columns for the object as in the first query on this page, or run the batch under SET NOEXEC ON, which binds every column name without executing anything.",
+  "answer": "Test it with COL_LENGTH('schema.object', 'column'), which returns NULL when the column is missing. To see every column the object has, use the check at the top of this page. To test a whole script, run it under SET NOEXEC ON.",
   "post_title": "Fix \u201cMsg 207: Invalid Column Name\u201d in SQL Server",
   "url": "https://sqldba.blog/sql-server-msg-207-invalid-column-name/"
  },
  {
   "question": "I wrapped the column in an IF version check and it still fails. Why?",
-  "answer": "Because the whole batch is bound at compile time, before the IF is evaluated, so a missing column fails the batch even inside a branch that never runs. Test with COL_LENGTH() and keep the guarded query in sp_executesql so it is only bound when it can succeed. The version-guard section above shows both halves.",
+  "answer": "Because the whole batch is bound at compile time, before the IF is evaluated. Test with COL_LENGTH() and keep the guarded query in sp_executesql, as the version-guard section shows.",
   "post_title": "Fix \u201cMsg 207: Invalid Column Name\u201d in SQL Server",
   "url": "https://sqldba.blog/sql-server-msg-207-invalid-column-name/"
  },
@@ -7573,7 +7585,7 @@
  },
  {
   "question": "The query works on one server and not another.",
-  "answer": "Compare the two schemas rather than the query. A column added in one environment and never deployed to the other is the usual answer, and Get Schema Change History will date the change.",
+  "answer": "Compare the two schemas rather than the query. A column added in one environment and never deployed to the other is the usual answer, and Get Schema Change History (linked below) will date the change.",
   "post_title": "Fix \u201cMsg 207: Invalid Column Name\u201d in SQL Server",
   "url": "https://sqldba.blog/sql-server-msg-207-invalid-column-name/"
  },
@@ -7762,6 +7774,30 @@
   "answer": "Severity 10 is informational, so no default alert fires, no job fails and the application sees nothing. Setting an Agent alert on message 825 is the single most valuable thing in this post.",
   "post_title": "A Read of the File Succeeded After Failing (Error 825, the Read-Retry Warning)",
   "url": "https://sqldba.blog/sql-server-read-retry-825/"
+ },
+ {
+  "question": "What does high Log Reader latency point to?",
+  "answer": "Usually log contention, large transactions, or connectivity between the Publisher and the Distributor.",
+  "post_title": "SQL Server Replication Monitoring Scripts",
+  "url": "https://sqldba.blog/sql-server-replication-monitoring-scripts/"
+ },
+ {
+  "question": "Where do I run these queries?",
+  "answer": "The agent history and undistributed command queries run in the distribution database on the Distributor. The publications query runs in the published database on the Publisher.",
+  "post_title": "SQL Server Replication Monitoring Scripts",
+  "url": "https://sqldba.blog/sql-server-replication-monitoring-scripts/"
+ },
+ {
+  "question": "Why is the Distribution Agent falling behind?",
+  "answer": "A growing UndistributedCommands count means it is not keeping up. Check agent status, subscriber availability, and resource pressure on the subscriber and the network next.",
+  "post_title": "SQL Server Replication Monitoring Scripts",
+  "url": "https://sqldba.blog/sql-server-replication-monitoring-scripts/"
+ },
+ {
+  "question": "Why sum UndelivCmdsInDistDB instead of counting rows?",
+  "answer": "MSdistribution_status holds one row per article per agent, so counting rows gives the number of articles, not the backlog. Summing UndelivCmdsInDistDB gives the pending commands.",
+  "post_title": "SQL Server Replication Monitoring Scripts",
+  "url": "https://sqldba.blog/sql-server-replication-monitoring-scripts/"
  },
  {
   "question": "Can I just kill the sessions that are waiting?",

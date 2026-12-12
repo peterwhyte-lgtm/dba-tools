@@ -1390,6 +1390,11 @@
   "url": "https://sqldba.blog/sql-server-endpoint-cannot-be-reached-1418/"
  },
  {
+  "title": "SQL Server Error 833: I/O Requests Taking Longer Than 15 Seconds",
+  "lead": "Error 833 is SQL Server reporting that the storage took 15 seconds or more to answer. Find the file in the error log, compare its latency, and hand the storage team the facts.",
+  "url": "https://sqldba.blog/sql-server-error-833-io-longer-than-15-seconds/"
+ },
+ {
   "title": "Error Locating Server/Instance Specified (Error 26)",
   "lead": "Error 26 means the client could not look up a named instance\u2019s port. Check the instance name, the SQL Server Browser and UDP 1434, or connect with server,port.",
   "url": "https://sqldba.blog/sql-server-error-locating-server-instance-specified-26/"
