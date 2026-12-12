@@ -129,11 +129,12 @@ The 45 scripts in the healthcheck suite are tagged `HealthCheck : Yes` in their 
 
 ## What is safe to run immediately
 
-**185 of the 198 scripts in `sql/` are read-only** — `SET NOCOUNT ON`, no `USE database`, safe to run in production at any time. That is all of `inventory/`, `monitoring/`, `performance/`, `backups/`, `security/`, `high-availability/`, `migration/`, and `collectors/`, plus everything in `maintenance/` except `Set-AgentJobState`.
+**187 of the 202 scripts in `sql/` are read-only** — `SET NOCOUNT ON`, no `USE database`, safe to run in production at any time. That is all of `inventory/`, `monitoring/`, `performance/`, `backups/`, `security/`, `high-availability/`, `migration/`, and `collectors/`, plus everything in `maintenance/` except `Set-AgentJobState`.
 
-Only 13 are not, and each says so in its own `-- SAFE:` annotation:
+Only 15 are not, and each says so in its own `-- SAFE:` annotation:
 
-- `sql/traces/Create-*` (3 scripts, `CreatesObjects`) — running one creates a live Extended Events session
+- `sql/traces/Create-*` (4 scripts, `CreatesObjects`) — running one creates a live Extended Events session
+- `sql/traces/Create-BlockedProcessReportSession` and `Remove-BlockedProcessReportSession` (`CreatesObjects`) — these two also change a server setting, `blocked process threshold (s)`: Create turns it on only if it is off, Remove puts it back
 - `sql/maintenance/Set-AgentJobState` (`CreatesObjects`) — saves, disables and restores SQL Agent job state; `Disable` turns off every job that is not excluded
 - `sql/lab/*` (9 of the 10 scripts, `CreatesObjects` / `WritesData`) — dev and test only
 

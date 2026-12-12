@@ -326,15 +326,18 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-CertificatesAndKeys` | Certificates and asymmetric keys in the current database (run it in master for |
 | `Get-TdeStatus` | Transparent Data Encryption (TDE) status across all databases. Includes |
 
-### traces  (6 scripts)
+### traces  (9 scripts)
 
 | Script | Purpose |
 |--------|---------|
+| `Create-BlockedProcessReportSession` | Turns on the blocked process report (only if it is off) and creates an Extended |
 | `Create-DecommissionAuditSession` | Creates an Extended Events session capturing batch, RPC and login activity (successful and |
 | `Create-LoginActivitySession` | Creates a lightweight Extended Events session capturing every successful and failed |
 | `Create-SpExecutionSession` | Creates an Extended Events session capturing stored procedure (RPC) calls: |
 | `Get-ActiveXeSessions` | Shows all currently running Extended Events sessions with their targets and file output paths. |
+| `Get-BlockedProcessReports` | Decodes every blocked process report captured by the BlockedProcessReport |
 | `Get-XeSessionActivity` | Summarises a named Extended Events session's file target: one row per unique caller |
+| `Remove-BlockedProcessReportSession` | Stops and drops the BlockedProcessReport Extended Events session and puts |
 | `Remove-XeSession` | Lists DBA-created Extended Events sessions (running and stopped) with the DDL to |
 
 ## PowerShell Scripts
@@ -692,13 +695,16 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-CertificatesAndKeys` | Server-level certificates and keys with expiry dates, usage (TDE/endpoint/EKM), and lifecycle risk flags. |
 | `Get-TdeStatus` | Reports TDE (Transparent Data Encryption) status across all databases on the target instance. |
 
-### wrappers/traces  (6 wrappers)
+### wrappers/traces  (9 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
+| `Create-BlockedProcessReportSession` | Turns on the blocked process report if it is off and creates an XE session that keeps every report. |
 | `Create-DecommissionAuditSession` | Creates an XE session capturing all activity on a database — use before decommissioning. |
 | `Create-LoginActivitySession` | Creates an XE session capturing all logins to the server. |
 | `Create-SpExecutionSession` | Creates an XE session capturing stored procedure execution. |
 | `Get-ActiveXeSessions` | Shows all running Extended Events sessions and their file targets. |
+| `Get-BlockedProcessReports` | Decodes every captured blocked process report, newest first: blocked session, blocker, wait time and both statements. |
 | `Get-XeSessionActivity` | Reads and summarises collected XE file target data for a named session. |
+| `Remove-BlockedProcessReportSession` | Drops the blocked process report XE session and sets the blocked process threshold back to 0 (off). |
 | `Remove-XeSession` | Lists all DBA-created Extended Events sessions and generates the DDL to stop and drop each one. |

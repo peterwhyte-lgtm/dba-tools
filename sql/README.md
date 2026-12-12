@@ -1,6 +1,6 @@
 # SQL scripts
 
-198 scripts you can open, copy, and paste straight into SSMS. No parameters to fill in, no magic
+202 scripts you can open, copy, and paste straight into SSMS. No parameters to fill in, no magic
 variables, no install step. Every script is a single result set and starts with `SET NOCOUNT ON;`.
 
 Full list with descriptions and companion blog posts: [docs/script-catalog.md](../docs/script-catalog.md).
@@ -28,7 +28,7 @@ the catalog — script names describe the outcome, so `Get-BlockingChains` is in
 
 ## What is safe to run
 
-**185 of the 198 scripts are read-only.** They read DMVs, system catalog views, and msdb history.
+**187 of the 202 scripts are read-only.** They read DMVs, system catalog views, and msdb history.
 Nothing in `sql/` writes to your databases unless its header says so.
 
 Check the two annotations at the top of any script before you run it:
@@ -41,7 +41,7 @@ Check the two annotations at the top of any script before you run it:
 | `SAFE:` | Meaning | Where |
 |---------|---------|-------|
 | `ReadOnly` | Reads only. Safe on production at any time. | 175 scripts |
-| `CreatesObjects` | Creates something when you run it. | The three `traces/Create-*` scripts |
+| `CreatesObjects` | Creates something when you run it. | The four `traces/Create-*` scripts and `traces/Remove-BlockedProcessReportSession` |
 | `WritesData` | Changes data. | `lab/` only |
 
 `IMPACT:` is `Low` / `Medium` / `High` and describes the load the script itself puts on the instance,

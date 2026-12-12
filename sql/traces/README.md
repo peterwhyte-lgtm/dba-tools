@@ -1,11 +1,12 @@
 # Traces (Extended Events)
 
-Six scripts for the "something specific happened and I need evidence" problem: stand up a targeted
+Nine scripts for the "something specific happened and I need evidence" problem: stand up a targeted
 Extended Events session, check what is already running, read the captured events, and clean up.
 
-**This is the only folder in `sql/` where a script changes your server.** The three `Create-*` scripts
-are marked `SAFE:CreatesObjects` — running one creates a live XE session on the instance. Everything
-else here reads.
+**This is the only folder in `sql/` where a script changes your server.** The four `Create-*` scripts
+are marked `SAFE:CreatesObjects` — running one creates a live XE session on the instance. The blocked
+process report pair goes one step further and changes a server setting (see below). Everything else
+here reads.
 
 ## The scripts
 
@@ -17,6 +18,35 @@ else here reads.
 | `Get-ActiveXeSessions` | ReadOnly | Currently running sessions with target, output file, buffer size, dropped-event counts, and whether they restart with the instance |
 | `Get-XeSessionActivity` | ReadOnly | Reads the captured events back out of the `.xel` files |
 | `Remove-XeSession` | ReadOnly | Lists the DBA-created sessions and generates the stop-and-drop DDL for each |
+| `Create-BlockedProcessReportSession` | CreatesObjects | Turns on the blocked process report if it is off and keeps every report in an `.xel` file |
+| `Get-BlockedProcessReports` | ReadOnly | Decodes every captured report, newest first: blocked session, blocker, wait time, both statements |
+| `Remove-BlockedProcessReportSession` | CreatesObjects | Drops that session and puts the threshold back |
+
+## The blocked process report
+
+For blocking that has already cleared: "everything hung for 20 seconds at 09:14". SQL Server writes a
+report naming the blocked session and the blocker, with each one's SQL, but only once
+`blocked process threshold (s)` is above 0. It ships at 0.
+
+```text
+Create-BlockedProcessReportSession  →  threshold 0 → 5 (only if it was 0), session writing to the LOG folder
+Get-BlockedProcessReports           →  one row per report, newest first
+Remove-BlockedProcessReportSession  →  session dropped, threshold back to @RestoreThresholdSeconds (default 0)
+```
+
+These three differ from the other scripts in this folder:
+
+- **They change a server setting.** `Create` returns `threshold_before_seconds`; if that was not 0,
+  put the same value in `@RestoreThresholdSeconds` when you run `Remove`. A threshold that is already
+  set is left alone. `show advanced options` is put back to what it was by both scripts.
+- **Both stop without changing anything if another `sp_configure` change is pending**, because
+  `RECONFIGURE` would apply that one too.
+- `@TraceFolder` defaults to the instance `LOG` folder, so there is no folder to create first.
+- `Remove` drops the session itself; it does not hand you DDL to run.
+- Blocking that lasts reports again every threshold interval, so one incident is several rows with a
+  rising `wait_time_ms`.
+
+Permissions: `ALTER SETTINGS`, `ALTER ANY EVENT SESSION` and `VIEW SERVER STATE`.
 
 ## Before you run a `Create-*` script
 

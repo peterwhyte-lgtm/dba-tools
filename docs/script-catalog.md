@@ -394,11 +394,14 @@ Create, review, and remove Extended Events sessions. See `sql/traces/README.md`.
 
 | Script | What it returns | Post | Writes | HC |
 |--------|-----------------|------|--------|----|
+| `Create-BlockedProcessReportSession` | Turns on the blocked process report (only if it is off) and creates an Extended Events session that keeps every report in an .xel file. Returns the previous threshold so Remove-BlockedProcessReportSession can put it back. Changes a server setting: blocked process threshold (s). | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) | CreatesObjects |  |
 | `Create-DecommissionAuditSession` | Creates an Extended Events session that captures all T-SQL batch, RPC, successful login, and failed login activity against a specific database (or all databases). Use before decommissioning or retiring a database to prove zero usage. Run for at least 5–7 business days to catch batch jobs and end-of-period activity. | [post](https://sqldba.blog/dba-scripts-create-decommission-audit-session/) | CreatesObjects |  |
 | `Create-LoginActivitySession` | Creates a lightweight Extended Events session that captures every successful and failed login to the server — who, from where, and using which application. Use to answer "who connects to this server" before decommissioning, during security reviews, or to baseline connection patterns. | [post](https://sqldba.blog/dba-scripts-create-login-activity-session/) | CreatesObjects |  |
 | `Create-SpExecutionSession` | Creates an Extended Events session capturing stored procedure and RPC execution — procedure name, duration, login, and hostname. Use to profile what procedures are called most often, by whom, and how long they take — especially useful before a migration or decommission. | [post](https://sqldba.blog/dba-scripts-create-sp-execution-session/) | CreatesObjects |  |
 | `Get-ActiveXeSessions` | Shows all currently running Extended Events sessions with their targets and file output paths. | [post](https://sqldba.blog/dba-scripts-get-active-xe-sessions/) |  |  |
+| `Get-BlockedProcessReports` | Decodes every blocked process report captured by the BlockedProcessReport session, newest first: when, which database, the blocked session, the blocker, how long it waited and the SQL on both sides. Answers what blocked earlier, after it has cleared. | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) |  |  |
 | `Get-XeSessionActivity` | Reads and summarises Extended Events file target data for a named session. Returns unique caller combinations (login, hostname, app, database) with occurrence counts and time range. Primary use: reviewing DecommissionAudit or LoginActivity session output to determine if a database or server is still in active use. | [post](https://sqldba.blog/dba-scripts-get-xe-session-activity/) |  |  |
+| `Remove-BlockedProcessReportSession` | Stops and drops the BlockedProcessReport session and puts blocked process threshold (s) back to @RestoreThresholdSeconds (0 = off, the SQL Server default). The .xel files are kept. | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) | CreatesObjects |  |
 | `Remove-XeSession` | Lists all DBA-created Extended Events sessions (running and stopped) and generates the DDL to stop and drop each one. Copy the remove_cmd value for any session you want to clean up and run it. .xel files on disk are NOT deleted — review them first with Get-XeSessionActivity.sql, then delete manually. | [post](https://sqldba.blog/dba-scripts-remove-xe-session/) |  |  |
 
 ### Lab — `sql/lab/`
@@ -422,7 +425,7 @@ Dev and test only. Never run these against production.
 
 ## PowerShell scripts
 
-Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 163 thin wrappers
+Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 167 thin wrappers
 under `powershell/wrappers/` are not listed here: there is exactly one per SQL script, it carries the
 same name, and it does nothing but pass your parameters to the matching `.sql` file. Adding one is
 what makes a SQL script appear in the web UI.
@@ -562,9 +565,9 @@ Dev and test only.
 
 | Layer | Count |
 |-------|-------|
-| SQL scripts | 198 |
-| — of which have a companion post | 184 |
+| SQL scripts | 202 |
+| — of which have a companion post | 187 |
 | — of which are in the health check suite | 45 |
-| — of which create objects or write data | 13 |
+| — of which create objects or write data | 15 |
 | PowerShell scripts with real logic | 52 |
-| Thin wrappers (one per SQL script) | 163 |
+| Thin wrappers (one per SQL script) | 167 |
