@@ -27,7 +27,7 @@ and a wrong pick is worse than no server at all — so anything else this could 
 or a Prompt instead. A test enforces the cap.
 
 Covering **92 errors**, **268 wait types**, **7 SQL Server versions** with all **498 published
-builds** behind them, **247 scripts** (198 SQL, 49 PowerShell) and **1540 answered questions**.
+builds** behind them, **247 scripts** (198 SQL, 49 PowerShell) and **1545 answered questions**.
 
 ### Also included
 

@@ -1590,6 +1590,12 @@
   "url": "https://sqldba.blog/dba-scripts-get-database-health/"
  },
  {
+  "question": "My log file keeps growing, what do I do?",
+  "answer": "Check log_reuse_wait_desc in sys.databases first, it names what is holding the log. The usual causes are a database in FULL recovery with no log backups, a long open transaction, or replication or an availability group that is behind. What log_reuse_wait_desc is telling you works through each value.",
+  "post_title": "DBA Scripts: Get Database Health",
+  "url": "https://sqldba.blog/dba-scripts-get-database-health/"
+ },
+ {
   "question": "Should auto-shrink be enabled on a SQL Server database?",
   "answer": "No, on essentially every production workload. Auto- shrink causes files to shrink and then immediately grow again under normal usage, which generates fragmentation and I/O with no lasting benefit. Microsoft's own documentation recommends against it.",
   "post_title": "DBA Scripts: Get Database Health",
@@ -3986,6 +3992,12 @@
  {
   "question": "Is a linked server inventory really part of an inventory?",
   "answer": "Yes, and it is the part people forget. Linked servers are how a problem on one instance becomes a problem on another, and they carry credentials, so they are a security question as much as an inventory one.",
+  "post_title": "DBA Scripts: Server Inventory",
+  "url": "https://sqldba.blog/dba-scripts-server-inventory/"
+ },
+ {
+  "question": "Is data compression available on Standard Edition?",
+  "answer": "Yes. Row and page compression came to every edition in SQL Server 2016 SP1, so SQL Server 2022 Standard has data compression available. Backup compression is on Standard edition too. Before 2016 SP1, data compression was Enterprise only, which is why older advice still says otherwise.",
   "post_title": "DBA Scripts: Server Inventory",
   "url": "https://sqldba.blog/dba-scripts-server-inventory/"
  },
@@ -9052,6 +9064,24 @@
   "answer": "Yes, both are supported for clone, push and pull, with the standard sign-in flows.",
   "post_title": "Use Git in SSMS to Version Control Your DBA Scripts",
   "url": "https://sqldba.blog/use-git-in-ssms/"
+ },
+ {
+  "question": "Does an Availability Group failover show up here?",
+  "answer": "Yes, on a Windows cluster: the AG is a clustered role, so its move is logged as 1641 under the AG\u2019s name. Only an AG created with CLUSTER_TYPE = NONE changes primary without the cluster. Confirm which replica is primary now with the replica role check in Related Scripts.",
+  "post_title": "Using PowerShell to Get Last SQL Failover Time",
+  "url": "https://sqldba.blog/using-powershell-to-get-last-sql-failover-time/"
+ },
+ {
+  "question": "Which time zone is TimeCreated in?",
+  "answer": "The local time of the machine running the command, not the node that logged it. Keep that in mind when you line it up against the SQL Server error log.",
+  "post_title": "Using PowerShell to Get Last SQL Failover Time",
+  "url": "https://sqldba.blog/using-powershell-to-get-last-sql-failover-time/"
+ },
+ {
+  "question": "Why does it return nothing?",
+  "answer": "Either the cluster has not moved a role within the log retention, the log has rolled over, or you are reading the wrong computer. Reading a remote log also needs rights to it, and the remote event log service must be reachable through the firewall.",
+  "post_title": "Using PowerShell to Get Last SQL Failover Time",
+  "url": "https://sqldba.blog/using-powershell-to-get-last-sql-failover-time/"
  },
  {
   "question": "Can I get the text of an encrypted procedure?",

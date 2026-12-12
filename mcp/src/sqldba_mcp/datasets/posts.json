@@ -2996,7 +2996,7 @@
  },
  {
   "title": "Using PowerShell to Get Last SQL Failover Time",
-  "lead": "When reviewing availability events on SQL Server, one of the first questions is often: Did the cluster move, and when?",
+  "lead": "Did the cluster move, and when?",
   "url": "https://sqldba.blog/using-powershell-to-get-last-sql-failover-time/"
  },
  {
