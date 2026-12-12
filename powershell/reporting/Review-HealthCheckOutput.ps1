@@ -494,10 +494,10 @@ $growthRisk = Read-Csv-Safe 'growth-risk'
 foreach ($row in $growthRisk) {
     if ($row.growth_status -eq 'AT_LIMIT') {
         Add-Finding 'CRITICAL' 'Growth Risk' $row.database_name (
-            "Database is at its configured growth limit ($($row.total_mb) MB of $($row.growth_limit_mb) MB) - writes will fail when full")
+            "File $($row.tightest_file) is at its configured cap ($($row.pct_of_cap_used)% used, $($row.mb_left_before_cap) MB left) - writes to it fail when full")
     } elseif ($row.growth_status -eq 'NEAR_LIMIT') {
         Add-Finding 'WARNING' 'Growth Risk' $row.database_name (
-            "Database is near its configured growth limit ($($row.total_mb) MB of $($row.growth_limit_mb) MB)")
+            "File $($row.tightest_file) is near its configured cap ($($row.pct_of_cap_used)% used, $($row.mb_left_before_cap) MB left)")
     }
 }
 
