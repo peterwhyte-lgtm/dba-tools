@@ -27,7 +27,7 @@ and a wrong pick is worse than no server at all — so anything else this could 
 or a Prompt instead. A test enforces the cap.
 
 Covering **92 errors**, **268 wait types**, **7 SQL Server versions** with all **498 published
-builds** behind them, **247 scripts** (198 SQL, 49 PowerShell) and **1551 answered questions**.
+builds** behind them, **248 scripts** (199 SQL, 49 PowerShell) and **1560 answered questions**.
 
 ### Also included
 
@@ -178,9 +178,9 @@ The boundary is deliberately asymmetric:
 
 Tests assert both directions, so a later refactor cannot quietly flip either one.
 
-## The 14 scripts with no link
+## The 15 scripts with no link
 
-`find_script` returns a write-up URL for 184 of the 198 SQL scripts. The other 14 come back
+`find_script` returns a write-up URL for 184 of the 199 SQL scripts. The other 15 come back
 with no link. Most are new scripts whose write-ups are not published yet, plus two lab helpers;
 the rest have a write-up but an `Author :` line that reads `https://sqldba.blog` instead of
 naming the post, so nothing can map the script to it. Each header gets its URL when its post goes live.

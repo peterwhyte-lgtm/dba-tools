@@ -2910,6 +2910,24 @@
   "url": "https://sqldba.blog/dba-scripts-get-replication-status/"
  },
  {
+  "question": "Can I cancel a rollback once it has started?",
+  "answer": "No. KILL ends the session and the rollback runs to the end. The way to make it shorter is to have killed it sooner, before it had changed so much.",
+  "post_title": "DBA Scripts: Get Rollback Progress",
+  "url": "https://sqldba.blog/dba-scripts-get-rollback-progress/"
+ },
+ {
+  "question": "Why does KILL WITH STATUSONLY return an error?",
+  "answer": "Msg 6120 means no rollback is in progress for that session id. It has either finished or it was never rolling back.",
+  "post_title": "DBA Scripts: Get Rollback Progress",
+  "url": "https://sqldba.blog/dba-scripts-get-rollback-progress/"
+ },
+ {
+  "question": "Will restarting SQL Server stop the rollback?",
+  "answer": "No. The database recovers on startup and undoes the same transaction.",
+  "post_title": "DBA Scripts: Get Rollback Progress",
+  "url": "https://sqldba.blog/dba-scripts-get-rollback-progress/"
+ },
+ {
   "question": "Does a long-running job mean it is stuck?",
   "answer": "No. A job that is processing more data than usual runs longer without being stuck. Compare the running time with the usual duration, then check whether the session is making progress or waiting on something.",
   "post_title": "DBA Scripts: Get Running Agent Jobs",
@@ -3004,6 +3022,30 @@
   "answer": "Usually an oversight from the original build rather than a deliberate choice. Automatic is correct for almost every production instance, since Agent-dependent jobs (backups, maintenance, collectors) need it running after every reboot without anyone intervening.",
   "post_title": "DBA Scripts: Get Services Information",
   "url": "https://sqldba.blog/dba-scripts-get-services-information/"
+ },
+ {
+  "question": "Is it safe to kill the session I find?",
+  "answer": "Check for an open transaction first. A kill rolls the transaction back, and a large one can take as long to undo as it did to do.",
+  "post_title": "DBA Scripts: Get Session Input Buffer",
+  "url": "https://sqldba.blog/dba-scripts-get-session-input-buffer/"
+ },
+ {
+  "question": "Is the text shown the statement that holds the locks?",
+  "answer": "Not necessarily. It is the last batch the session sent, and an earlier statement in the same open transaction may have taken the locks, so check the open transaction count as well.",
+  "post_title": "DBA Scripts: Get Session Input Buffer",
+  "url": "https://sqldba.blog/dba-scripts-get-session-input-buffer/"
+ },
+ {
+  "question": "Why do the other scripts show no SQL text for this session?",
+  "answer": "They read the text of a running request. A sleeping session has no request, so there is nothing to read. The input buffer is kept separately and survives until the session sends something else.",
+  "post_title": "DBA Scripts: Get Session Input Buffer",
+  "url": "https://sqldba.blog/dba-scripts-get-session-input-buffer/"
+ },
+ {
+  "question": "Will this show the values passed to a stored procedure?",
+  "answer": "No. For an RPC call it shows the procedure name and the parameter declarations, not the values. If you need the values, you need a trace or an Extended Events session.",
+  "post_title": "DBA Scripts: Get Session Input Buffer",
+  "url": "https://sqldba.blog/dba-scripts-get-session-input-buffer/"
  },
  {
   "question": "Are intent locks a problem?",
@@ -7999,7 +8041,7 @@
  },
  {
   "question": "How do I see what the user really has, rather than what I think I granted?",
-  "answer": "Ask SQL Server as that user. EXECUTE AS USER = 'name'; then SELECT permission_name FROM sys.fn_my_permissions('dbo.YourTable', 'OBJECT'); and REVERT;. This is worth more than reading role membership, because it resolves the whole chain for you. Adding a user to db_datareader and then putting an object-level DENY SELECT on one table returns Msg 229, Level 14, State 5 on that table and nothing back from fn_my_permissions, while the role membership still looks correct in every list you can read. A DENY anywhere beats a GRANT everywhere.",
+  "answer": "Ask SQL Server as that user. EXECUTE AS USER = 'name'; then SELECT permission_name FROM sys.fn_my_permissions('dbo.YourTable', 'OBJECT'); and REVERT;. It resolves the whole chain for you. A user in db_datareader with an object-level DENY SELECT on one table gets Msg 229, Level 14, State 5 on that table and nothing back from fn_my_permissions, while the role membership still looks correct in every list you can read.",
   "post_title": "The SELECT Permission Was Denied on the Object (Error 229)",
   "url": "https://sqldba.blog/sql-server-select-permission-denied-229/"
  },
@@ -8011,13 +8053,13 @@
  },
  {
   "question": "The user is in a role that has SELECT. Why still denied?",
-  "answer": "A DENY somewhere wins over every GRANT, always. Check sys.database_permissions for DENY rows against the user AND every role it sits in; one hit is the whole answer.",
+  "answer": "A DENY on the user, or on any role it sits in, wins over the GRANT. The check above lists both, and one DENY row is the whole answer.",
   "post_title": "The SELECT Permission Was Denied on the Object (Error 229)",
   "url": "https://sqldba.blog/sql-server-select-permission-denied-229/"
  },
  {
   "question": "Why did a view that worked for years suddenly throw this?",
-  "answer": "An ownership chain broke. While view and table shared an owner, the table was never permission-checked through the view. A schema or ownership change ends that, and the caller suddenly needs rights on the base table.",
+  "answer": "An ownership chain broke. By default an object is owned by the owner of its schema, so compare the owners of the view's schema and the table's schema ( principal_id in sys.schemas ). If they differ, the table is permission-checked and the caller needs rights on it.",
   "post_title": "The SELECT Permission Was Denied on the Object (Error 229)",
   "url": "https://sqldba.blog/sql-server-select-permission-denied-229/"
  },
@@ -8388,6 +8430,30 @@
   "url": "https://sqldba.blog/sql-server-unable-to-open-the-physical-file-5120/"
  },
  {
+  "question": "Does STRING_AGG work on older versions?",
+  "answer": "From SQL Server 2017, at any compatibility level. On 2016 and earlier use FOR XML PATH with.value() instead.",
+  "post_title": "SQL Server Login Script Missed 10 of 11 Server Role Lines. STRING_AGG Fixed It",
+  "url": "https://sqldba.blog/sql-server-variable-concatenation-order/"
+ },
+ {
+  "question": "How do I check a generated script is complete?",
+  "answer": "Count the statements it emitted against the source rows (for roles, sys.server_role_members ) before you run it.",
+  "post_title": "SQL Server Login Script Missed 10 of 11 Server Role Lines. STRING_AGG Fixed It",
+  "url": "https://sqldba.blog/sql-server-variable-concatenation-order/"
+ },
+ {
+  "question": "What should I use instead?",
+  "answer": "Use STRING_AGG with WITHIN GROUP (ORDER BY...). Cast the input to nvarchar(max) first, or the result is capped at 8,000 bytes and fails once it grows past that.",
+  "post_title": "SQL Server Login Script Missed 10 of 11 Server Role Lines. STRING_AGG Fixed It",
+  "url": "https://sqldba.blog/sql-server-variable-concatenation-order/"
+ },
+ {
+  "question": "Why does SELECT @ddl = @ddl +... drop rows?",
+  "answer": "The assignment can run fewer times than there are rows, or out of order, and the query still succeeds, so lines go missing without an error.",
+  "post_title": "SQL Server Login Script Missed 10 of 11 Server Role Lines. STRING_AGG Fixed It",
+  "url": "https://sqldba.blog/sql-server-variable-concatenation-order/"
+ },
+ {
   "question": "Can I upgrade and move hardware at once?",
   "answer": "That is exactly what side-by-side is. One window, one validation, and a rollback that does not involve a restore.",
   "post_title": "SQL Server Version Upgrade Runbook: Side-by-Side and In-Place",
@@ -8677,31 +8743,25 @@
  },
  {
   "question": "How do I confirm the connection ended up encrypted, rather than assume it?",
-  "answer": "Ask the engine, from the session you care about: SELECT encrypt_option, auth_scheme, net_transport FROM sys.dm_exec_connections WHERE session_id = @@SPID;. encrypt_option comes back TRUE when the connection is encrypted and FALSE when it is not. This matters because TrustServerCertificate=True does not turn encryption off, it turns the identity check off: the traffic is still encrypted, you have simply stopped verifying who you are encrypting to. Drop the WHERE clause to audit every current connection at once.",
+  "answer": "Ask the engine, from the session you care about: SELECT encrypt_option, auth_scheme, net_transport FROM sys.dm_exec_connections WHERE session_id = @@SPID;. encrypt_option comes back TRUE when the connection is encrypted and FALSE when it is not. Drop the WHERE clause to audit every current connection at once.",
   "post_title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
   "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
  },
  {
   "question": "I installed a certificate and it is still using the self-signed one.",
-  "answer": "Check it was actually bound. A certificate that is only imported into the store, and never selected on the Certificate tab in Configuration Manager, is not used, and the ERRORLOG still says \"A self-generated certificate was successfully loaded for encryption.\" A certificate that is bound but does not meet the requirements does not fall back quietly: the service fails to start, with message 26014 in the ERRORLOG. The usual causes are the service account's read permission on the private key, a KeySpec other than AT_KEYEXCHANGE, or a name missing from the Subject Alternative Name.",
+  "answer": "Check it was actually bound. A certificate that is only imported into the store, and never selected on the Certificate tab in Configuration Manager, is not used, and the ERRORLOG still says \"A self-generated certificate was successfully loaded for encryption.\" A bound certificate that misses the requirements does not fall back to the self-signed one: the service fails to start.",
   "post_title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
   "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
  },
  {
   "question": "Is TrustServerCertificate=True safe?",
-  "answer": "On a laptop talking to a local development instance, yes. Across a network you do not control, no. The connection stays encrypted either way, but the client stops checking that the server is who it claims to be, so you lose protection against an active man-in-the-middle.",
-  "post_title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
-  "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
- },
- {
-  "question": "Why did this start after upgrading SSMS?",
-  "answer": "SSMS 20 and ODBC Driver 18 changed their defaults to encrypt and validate, and Microsoft.Data.SqlClient did the same from version 4.0. Your server did not change, the client got stricter.",
+  "answer": "On a laptop talking to a local development instance, yes. Across a network you do not control, no: the connection stays encrypted, but the client no longer checks who it is talking to.",
   "post_title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
   "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
  },
  {
   "question": "Why do I get it with Encryption set to Optional?",
-  "answer": "Because the server forces encryption. When Force Encryption is on at the instance, a client on Optional with Trust server certificate unticked still validates the certificate, and fails the same way (MS Docs, Encryption and certificate validation). Optional is not a fix for this error in any case: against a server that does not force encryption it leaves everything after the login unencrypted.",
+  "answer": "Because the server forces encryption. With Force Encryption on at the instance, a client on Optional with Trust server certificate unticked still validates the certificate, and fails the same way (MS Docs, Encryption and certificate validation). Optional is not a fix in any case: against a server that does not force encryption, everything after the login travels unencrypted.",
   "post_title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
   "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
  },
@@ -9132,12 +9192,6 @@
   "url": "https://sqldba.blog/view-the-definition-of-a-stored-procedure/"
  },
  {
-  "question": "How do I stop SSMS mangling the line breaks?",
-  "answer": "Switch the query results to text with Ctrl+T, or click the result cell in grid mode to open it. The grid renders a multi-line value on one line, which is a display choice rather than anything wrong with the definition itself. The text is intact either way.",
-  "post_title": "View the Definition of a Stored Procedure in SQL Server",
-  "url": "https://sqldba.blog/view-the-definition-of-a-stored-procedure/"
- },
- {
   "question": "What is the difference between sp_helptext and OBJECT_DEFINITION?",
   "answer": "sp_helptext returns the text split across many rows, one per line of source. OBJECT_DEFINITION returns the whole thing as a single value. For reading, either is fine. For anything programmatic, use the function, because reassembling rows in the right order is work you do not need to do.",
   "post_title": "View the Definition of a Stored Procedure in SQL Server",
@@ -9151,7 +9205,7 @@
  },
  {
   "question": "Why does OBJECT_DEFINITION return NULL for a procedure I know exists?",
-  "answer": "Three possible reasons, and only one of them is obvious. The object name did not resolve, so OBJECT_ID returned NULL. Or the procedure was created WITH ENCRYPTION. Or, most often, you do not have VIEW DEFINITION on it. Tested on SQL Server 2025: a user with EXECUTE but no VIEW DEFINITION gets NULL back, not a permission error, which reads exactly like the object is missing.",
+  "answer": "The object name did not resolve, so OBJECT_ID returned NULL. Or the procedure was created WITH ENCRYPTION. Or, most often, you do not have VIEW DEFINITION on it. A user with EXECUTE but no VIEW DEFINITION gets NULL back, not a permission error, which reads exactly like the object is missing.",
   "post_title": "View the Definition of a Stored Procedure in SQL Server",
   "url": "https://sqldba.blog/view-the-definition-of-a-stored-procedure/"
  },

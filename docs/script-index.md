@@ -1,4 +1,4 @@
-﻿# Script Index
+# Script Index
 
 All scripts with one-line descriptions, organised by layer and category.
 Re-generate with `.\tools\Generate-ScriptIndex.ps1` after adding scripts.
@@ -131,7 +131,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-PostMigrationValidation` | Run on both SOURCE and TARGET and compare the CSV outputs to confirm the |
 | `Get-VersionUpgradeReadiness` | Pre-upgrade readiness summary. One result set with a section column: instance |
 
-### monitoring  (50 scripts)
+### monitoring  (51 scripts)
 
 | Script | Purpose |
 |--------|---------|
@@ -156,7 +156,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-DatabaseFilesDetail` | Show per-file details for all user databases: path, size, max size, growth settings. |
 | `Get-DatabaseFreeSpaceSummary` | Allocated, used and free space for every online database, split into data and log, |
 | `Get-DatabaseGrowthForecast` | Projects when database files will reach their configured size limits, from the |
-| `Get-DatabaseGrowthRisk` | Flag databases approaching their configured file size limits. |
+| `Get-DatabaseGrowthRisk` | Flag databases approaching their configured file size limits, judged by the tightest capped file: |
 | `Get-DatabaseSizesAndFreeSpace` | Data and log file sizes with used and free space for all online user databases. |
 | `Get-DiskSpace` | Show free and used space per volume that hosts SQL Server database files. |
 | `Get-FilegroupSpace` | Allocated, used and free space per filegroup across all online databases, lowest free % first. |
@@ -181,11 +181,11 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-CompressionCandidates` | Largest uncompressed tables and heaps in the current database, by reserved space: |
 | `Get-CrossDatabaseDependencies` | Objects in the current database that reference other databases or linked servers. |
 | `Get-DatabaseMailQueue` | Database Mail items that are failed, retrying or unsent, with the error detail, plus the |
-| `Get-ExtendedEventsSessions` | Active Extended Events sessions â€” name, state, targets, and estimated disk impact. |
+| `Get-ExtendedEventsSessions` | Active Extended Events sessions — name, state, targets, and estimated disk impact. |
 | `Get-QueryStoreStatus` | Query Store enablement, fill ratio, capture mode, and health across all user databases. |
 | `Get-ServiceBrokerHealth` | Service Broker health across all user databases: conversation endpoints by state, |
 
-#### monitoring/instance  (10 scripts)
+#### monitoring/instance  (11 scripts)
 
 | Script | Purpose |
 |--------|---------|
@@ -194,6 +194,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-InstanceConfigurationSnapshot` | Capture all sp_configure settings for baseline review and change tracking. |
 | `Get-MaxdopConfiguration` | Show MAXDOP and cost threshold settings alongside current CPU topology. |
 | `Get-MemoryConfigurationAndUsage` | Show configured memory limits alongside current SQL Server memory consumption. |
+| `Get-MemoryConsumers` | Show what is using SQL Server's memory: the top memory clerks by MB, then the |
 | `Get-OsConfigurationChecks` | OS and hardware checks visible from DMVs: Lock Pages in Memory, NUMA topology, |
 | `Get-ResourceGovernorConfig` | Resource Governor enabled state, resource pools, workload groups and classifier. |
 | `Get-SilentFailureAudit` | Find the SQL Server problems that never raise an error. One row per finding across |
@@ -251,7 +252,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 | `Get-BlockingChainsWithPlan` | Get-BlockingChains plus the query plan of every session in the chain. |
 | `Get-BlockingSummary` | Head blockers with context: who is blocking, how many sessions, and what they are running. |
 | `Get-ContentionAnalysis` | Lock, latch, page latch and spinlock contention in one summary, |
-| `Get-DeadlockSummary` | Show recent deadlock events from the system_health XEvent ring buffer. |
+| `Get-DeadlockSummary` | Show recent deadlocks from the system_health event files, with the victim session and the full graph. |
 | `Get-LockEscalationStats` | Tables with the most lock escalations since the last restart. |
 | `Get-OpenTransactions` | Active transactions with age, session details and the SQL running or last executed. |
 | `Get-SessionLocks` | Locks held and requested per session, grouped by table, with plain-English lock modes. |
@@ -290,7 +291,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 |--------|---------|
 | `Get-MemoryGrantFeedback` | Queries in the current database that memory grant feedback has had to correct, |
 | `Get-QueryStoreForcedPlans` | Forced plans in Query Store with failure counts, plan age and forcing reason, and whether |
-| `Get-QueryStoreRegressions` | Queries that regressed in the last 24 hours against their 7-day average: more than twice |
+| `Get-QueryStoreRegressions` | Queries that regressed in the last 24 hours against the 6 days before: more than twice |
 | `Get-QueryStoreTopQueries` | Top queries from Query Store by CPU, duration, execution count, or plan regressions. |
 
 ### security  (18 scripts)
@@ -504,7 +505,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-PostMigrationValidation` | Runs post-migration validation checks and produces a summary result set for comparison between source and target. |
 | `Get-VersionUpgradeReadiness` | Pre-upgrade readiness summary for SQL Server version upgrades — version info, compat level matrix, |
 
-### wrappers/monitoring  (50 wrappers)
+### wrappers/monitoring  (51 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
@@ -558,7 +559,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-QueryStoreStatus` | Checks Query Store status across all user databases on the target SQL Server instance. |
 | `Get-ServiceBrokerHealth` | Service Broker health across all user databases — conversation endpoints, queue state, transmission errors. |
 
-#### wrappers/monitoring/instance  (10 wrappers)
+#### wrappers/monitoring/instance  (11 wrappers)
 
 | Script | Synopsis |
 |--------|---------|
@@ -567,6 +568,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 | `Get-InstanceConfigurationSnapshot` | Runs the instance configuration snapshot review query. |
 | `Get-MaxdopConfiguration` | Shows MAXDOP and cost threshold for parallelism alongside current CPU topology. |
 | `Get-MemoryConfigurationAndUsage` | Runs the memory configuration and usage review query. |
+| `Get-MemoryConsumers` | Runs the memory consumers query (top memory clerks and buffer pool by database). |
 | `Get-OsConfigurationChecks` | DMV-accessible OS and hardware configuration checks: LPIM, NUMA, IFI, scheduler affinity. |
 | `Get-ResourceGovernorConfig` | Returns Resource Governor configuration — pools, workload groups, and classifier function. |
 | `Get-SilentFailureAudit` | Finds the SQL Server problems that never raise an error, in one pass across the whole instance. |
@@ -589,7 +591,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 
 | Script | Synopsis |
 |--------|---------|
-| `Get-TempDbConfiguration` | Reviews TempDB file configuration â€” file count, sizing parity, autogrowth |
+| `Get-TempDbConfiguration` | Reviews TempDB file configuration — file count, sizing parity, autogrowth |
 | `Get-TempDbFileBalance` | Reviews TempDB data file configuration for size imbalance, growth mismatches, and file count vs CPU count. |
 | `Get-TempdbHotspots` | Shows sessions consuming the most TempDB space right now. |
 | `Get-TempdbUsage` | Runs the TempDB usage review query. |
@@ -620,7 +622,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 |--------|---------|
 | `Get-BlockingSummary` | Shows a summary of current blocking chains — head blockers and all waiting sessions. |
 | `Get-ContentionAnalysis` | Unified contention summary — lock waits, latch waits, TempDB allocation pressure, and spinlocks. |
-| `Get-DeadlockSummary` | Shows recent deadlock events from the system_health XEvent ring buffer. |
+| `Get-DeadlockSummary` | Shows recent deadlock events from the system_health event files, with the victim session and the full graph. |
 | `Get-LockEscalationStats` | Shows tables with the highest lock escalation counts since the last SQL Server restart. |
 | `Get-OpenTransactions` | Checking open transactions. |
 | `Get-SessionLocks` | Checking locks held and requested per session. |
@@ -644,7 +646,7 @@ Wrappers and orchestrators. Run via `.\run.ps1 <ScriptName>` or directly.
 |--------|---------|
 | `Get-ImplicitConversions` | Scans the plan cache for implicit conversion warnings causing index scans and CPU waste. |
 | `Get-MemoryGrantSpills` | Top queries by memory grant spills to TempDB — identifies under-granted sorts and hash joins. |
-| `Get-PlanCacheHealth` | Summarises plan cache composition by object type â€” highlights single-use |
+| `Get-PlanCacheHealth` | Summarises plan cache composition by object type — highlights single-use |
 | `Get-QueryVariance` | Analysing query variance (parameter sniffing suspects). |
 | `Get-SingleUsePlanSources` | Groups single-use ad hoc plans by query shape (query_hash) and names the source |
 | `Get-SlowQueriesFromCache` | Top 20 queries by average elapsed time from the plan cache — habitually slow queries. |

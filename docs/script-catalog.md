@@ -54,6 +54,7 @@ Config score and snapshot, memory, MAXDOP, CPU topology, trace flags, Resource G
 | `Get-InstanceConfigurationSnapshot` | Capture all sp_configure settings for baseline review and change tracking. | [post](https://sqldba.blog/dba-scripts-get-instance-configuration-snapshot/) |  | yes |
 | `Get-MaxdopConfiguration` | Show MAXDOP and cost threshold settings alongside current CPU topology. | [post](https://sqldba.blog/dba-scripts-get-maxdop-configuration/) |  |  |
 | `Get-MemoryConfigurationAndUsage` | Show configured memory limits alongside current SQL Server memory consumption. | [post](https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/) |  | yes |
+| `Get-MemoryConsumers` | Show what is using SQL Server's memory: the top memory clerks by MB, then the buffer pool broken down by database. |  |  |  |
 | `Get-OsConfigurationChecks` | DMV-accessible OS and hardware configuration checks: Lock Pages in Memory, NUMA topology, scheduler affinity, and Instant File Initialization (SQL 2019+). Surfaces common misconfigurations invisible from inside SQL Server. Pair with Test-OsConfiguration.ps1 for power plan and page file checks. | [post](https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/) |  |  |
 | `Get-ResourceGovernorConfig` | Resource Governor configuration — enabled state, resource pools, workload groups, and classifier function. An active but misconfigured RG can silently throttle queries or starve the DBA's own sessions on an inherited server. | [post](https://sqldba.blog/dba-scripts-get-trace-flags-and-resource-governor/) |  |  |
 | `Get-SilentFailureAudit` | Find the SQL Server problems that never raise an error. One row per finding across integrity, backup chain, constraint trust, statistics, security and Agent jobs, with why each one stays silent and what to do about it. Run when taking over an instance. | [post](https://sqldba.blog/sql-server-silent-failures/) |  |  |
@@ -394,14 +395,14 @@ Create, review, and remove Extended Events sessions. See `sql/traces/README.md`.
 
 | Script | What it returns | Post | Writes | HC |
 |--------|-----------------|------|--------|----|
-| `Create-BlockedProcessReportSession` | Turns on the blocked process report (only if it is off) and creates an Extended Events session that keeps every report in an .xel file. Returns the previous threshold so Remove-BlockedProcessReportSession can put it back. Changes a server setting: blocked process threshold (s). | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) | CreatesObjects |  |
+| `Create-BlockedProcessReportSession` | Turns on the blocked process report (only if it is off) and creates an Extended Events session that keeps every report in an .xel file. Returns the previous threshold so Remove-BlockedProcessReportSession can put it back. Changes a server setting: blocked process threshold (s). |  | CreatesObjects |  |
 | `Create-DecommissionAuditSession` | Creates an Extended Events session that captures all T-SQL batch, RPC, successful login, and failed login activity against a specific database (or all databases). Use before decommissioning or retiring a database to prove zero usage. Run for at least 5–7 business days to catch batch jobs and end-of-period activity. | [post](https://sqldba.blog/dba-scripts-create-decommission-audit-session/) | CreatesObjects |  |
 | `Create-LoginActivitySession` | Creates a lightweight Extended Events session that captures every successful and failed login to the server — who, from where, and using which application. Use to answer "who connects to this server" before decommissioning, during security reviews, or to baseline connection patterns. | [post](https://sqldba.blog/dba-scripts-create-login-activity-session/) | CreatesObjects |  |
 | `Create-SpExecutionSession` | Creates an Extended Events session capturing stored procedure and RPC execution — procedure name, duration, login, and hostname. Use to profile what procedures are called most often, by whom, and how long they take — especially useful before a migration or decommission. | [post](https://sqldba.blog/dba-scripts-create-sp-execution-session/) | CreatesObjects |  |
 | `Get-ActiveXeSessions` | Shows all currently running Extended Events sessions with their targets and file output paths. | [post](https://sqldba.blog/dba-scripts-get-active-xe-sessions/) |  |  |
-| `Get-BlockedProcessReports` | Decodes every blocked process report captured by the BlockedProcessReport session, newest first: when, which database, the blocked session, the blocker, how long it waited and the SQL on both sides. Answers what blocked earlier, after it has cleared. | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) |  |  |
+| `Get-BlockedProcessReports` | Decodes every blocked process report captured by the BlockedProcessReport session, newest first: when, which database, the blocked session, the blocker, how long it waited and the SQL on both sides. Answers what blocked earlier, after it has cleared. |  |  |  |
 | `Get-XeSessionActivity` | Reads and summarises Extended Events file target data for a named session. Returns unique caller combinations (login, hostname, app, database) with occurrence counts and time range. Primary use: reviewing DecommissionAudit or LoginActivity session output to determine if a database or server is still in active use. | [post](https://sqldba.blog/dba-scripts-get-xe-session-activity/) |  |  |
-| `Remove-BlockedProcessReportSession` | Stops and drops the BlockedProcessReport session and puts blocked process threshold (s) back to @RestoreThresholdSeconds (0 = off, the SQL Server default). The .xel files are kept. | [post](https://sqldba.blog/dba-scripts-blocked-process-report/) | CreatesObjects |  |
+| `Remove-BlockedProcessReportSession` | Stops and drops the BlockedProcessReport session and puts blocked process threshold (s) back to @RestoreThresholdSeconds (0 = off, the SQL Server default). The .xel files are kept. |  | CreatesObjects |  |
 | `Remove-XeSession` | Lists all DBA-created Extended Events sessions (running and stopped) and generates the DDL to stop and drop each one. Copy the remove_cmd value for any session you want to clean up and run it. .xel files on disk are NOT deleted — review them first with Get-XeSessionActivity.sql, then delete manually. | [post](https://sqldba.blog/dba-scripts-remove-xe-session/) |  |  |
 
 ### Lab — `sql/lab/`
@@ -566,7 +567,7 @@ Dev and test only.
 | Layer | Count |
 |-------|-------|
 | SQL scripts | 202 |
-| — of which have a companion post | 187 |
+| — of which have a companion post | 184 |
 | — of which are in the health check suite | 45 |
 | — of which create objects or write data | 15 |
 | PowerShell scripts with real logic | 52 |

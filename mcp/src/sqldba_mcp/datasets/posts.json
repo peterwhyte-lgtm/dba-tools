@@ -605,6 +605,11 @@
   "url": "https://sqldba.blog/dba-scripts-get-replication-status/"
  },
  {
+  "title": "DBA Scripts: Get Rollback Progress",
+  "lead": "Every session rolling back after a KILL, with percent complete, estimated finish, what it waits on and the log still to undo.",
+  "url": "https://sqldba.blog/dba-scripts-get-rollback-progress/"
+ },
+ {
   "title": "DBA Scripts: Get Running Agent Jobs",
   "lead": "Which Agent jobs are running right now, which step, and how that compares with the usual duration.",
   "url": "https://sqldba.blog/dba-scripts-get-running-agent-jobs/"
@@ -623,6 +628,11 @@
   "title": "DBA Scripts: Get Services Information",
   "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/dba-scripts-get-services-information/"
+ },
+ {
+  "title": "DBA Scripts: Get Session Input Buffer",
+  "lead": "A script that shows the last batch each user session sent, with open transactions and blocking counts, for finding an idle head blocker.",
+  "url": "https://sqldba.blog/dba-scripts-get-session-input-buffer/"
  },
  {
   "title": "DBA Scripts: Get Session Locks",
@@ -1011,7 +1021,7 @@
  },
  {
   "title": "How to Kill a SPID in SQL Server",
-  "lead": "\u26a1 Find the head blocker, then KILL 69; with its session id.",
+  "lead": "In SQL Server, every connection to the database engine is assigned a Session Process ID, commonly known as a SPID.",
   "url": "https://sqldba.blog/how-to-kill-a-spid-in-sql-server/"
  },
  {
@@ -1703,6 +1713,11 @@
   "title": "Unable to Open the Physical File (Error 5120)",
   "lead": "SQL Server error 5120 reports an operating system error, and error 5 has two completely different causes: the file is already open, or the service account cannot read it. The message cannot tell them apart.",
   "url": "https://sqldba.blog/sql-server-unable-to-open-the-physical-file-5120/"
+ },
+ {
+  "title": "SQL Server Login Script Missed 10 of 11 Server Role Lines. STRING_AGG Fixed It",
+  "lead": "A permissions-audit batch returned every generated statement in each run. The test confirmed completeness for that input, not a guaranteed order.",
+  "url": "https://sqldba.blog/sql-server-variable-concatenation-order/"
  },
  {
   "title": "SQL Server Version Upgrade Runbook: Side-by-Side and In-Place",
@@ -2986,7 +3001,7 @@
  },
  {
   "title": "Understanding SQL Server AG Latency (AAG Latency Explained)",
-  "lead": "As a production SQL Server DBA, one of the fastest health checks I run on an Always On Availability Group is a latency check.",
+  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
   "url": "https://sqldba.blog/understanding-sql-server-ag-latency-aag-latency-explained/"
  },
  {
