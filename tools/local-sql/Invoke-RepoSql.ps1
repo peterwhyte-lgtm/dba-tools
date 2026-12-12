@@ -24,6 +24,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# -NoTypeInformation is needed on Windows PowerShell 5.1; on PowerShell 7 it is the default and the switch prints an obsolete warning.
+$csvTypeArgs = if ($PSVersionTable.PSVersion.Major -lt 6) { @{ NoTypeInformation = $true } } else { @{} }
 
 function Show-ResultsFooter([string]$csvPath) {
     if ($env:DBASCRIPTS_BATCH) { return }
@@ -116,9 +118,9 @@ if ($invokeSqlcmd) {
         $col     = $results[0].PSObject.Properties.Name | Select-Object -First 1
         $rawText = ($results | ForEach-Object { $_.$col }) -join "`n"
         [PSCustomObject]@{ script = $rawText } |
-            Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
+            Export-Csv -LiteralPath $OutputPath @csvTypeArgs -Encoding UTF8
     } else {
-        $results | Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
+        $results | Export-Csv -LiteralPath $OutputPath @csvTypeArgs -Encoding UTF8
     }
 
     if ($results.Count -eq 0) {
@@ -187,9 +189,9 @@ if ($sqlcmd) {
             $col     = $rows[0].PSObject.Properties.Name | Select-Object -First 1
             $rawText = ($rows | ForEach-Object { $_.$col }) -join "`n"
             [PSCustomObject]@{ script = $rawText } |
-                Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
+                Export-Csv -LiteralPath $OutputPath @csvTypeArgs -Encoding UTF8
         } else {
-            $rows | Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
+            $rows | Export-Csv -LiteralPath $OutputPath @csvTypeArgs -Encoding UTF8
         }
 
         if ($rows.Count -eq 0) {
