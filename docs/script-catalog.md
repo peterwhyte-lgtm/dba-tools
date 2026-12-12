@@ -54,6 +54,7 @@ Config score and snapshot, memory, MAXDOP, CPU topology, trace flags, Resource G
 | `Get-InstanceConfigurationSnapshot` | Capture all sp_configure settings for baseline review and change tracking. | [post](https://sqldba.blog/dba-scripts-get-instance-configuration-snapshot/) |  | yes |
 | `Get-MaxdopConfiguration` | Show MAXDOP and cost threshold settings alongside current CPU topology. | [post](https://sqldba.blog/dba-scripts-get-maxdop-configuration/) |  |  |
 | `Get-MemoryConfigurationAndUsage` | Show configured memory limits alongside current SQL Server memory consumption. | [post](https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/) |  | yes |
+| `Get-MemoryConsumers` | Show what is using SQL Server's memory: the top memory clerks by MB, then the buffer pool broken down by database. |  |  |  |
 | `Get-OsConfigurationChecks` | DMV-accessible OS and hardware configuration checks: Lock Pages in Memory, NUMA topology, scheduler affinity, and Instant File Initialization (SQL 2019+). Surfaces common misconfigurations invisible from inside SQL Server. Pair with Test-OsConfiguration.ps1 for power plan and page file checks. | [post](https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/) |  |  |
 | `Get-ResourceGovernorConfig` | Resource Governor configuration — enabled state, resource pools, workload groups, and classifier function. An active but misconfigured RG can silently throttle queries or starve the DBA's own sessions on an inherited server. | [post](https://sqldba.blog/dba-scripts-get-trace-flags-and-resource-governor/) |  |  |
 | `Get-SilentFailureAudit` | Find the SQL Server problems that never raise an error. One row per finding across integrity, backup chain, constraint trust, statistics, security and Agent jobs, with why each one stays silent and what to do about it. Run when taking over an instance. | [post](https://sqldba.blog/sql-server-silent-failures/) |  |  |
@@ -422,7 +423,7 @@ Dev and test only. Never run these against production.
 
 ## PowerShell scripts
 
-Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 163 thin wrappers
+Scripts with real logic — orchestrators, DDL generators, and OS-level tools. The 164 thin wrappers
 under `powershell/wrappers/` are not listed here: there is exactly one per SQL script, it carries the
 same name, and it does nothing but pass your parameters to the matching `.sql` file. Adding one is
 what makes a SQL script appear in the web UI.
@@ -562,9 +563,9 @@ Dev and test only.
 
 | Layer | Count |
 |-------|-------|
-| SQL scripts | 198 |
+| SQL scripts | 199 |
 | — of which have a companion post | 184 |
 | — of which are in the health check suite | 45 |
 | — of which create objects or write data | 13 |
 | PowerShell scripts with real logic | 52 |
-| Thin wrappers (one per SQL script) | 163 |
+| Thin wrappers (one per SQL script) | 164 |

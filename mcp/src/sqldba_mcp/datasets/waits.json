@@ -1203,7 +1203,7 @@
   "verdict_question": "Is It a Problem?",
   "matters": true,
   "when_to_ignore": "",
-  "what_to_do": "Look at the waiting transaction first. If it reads with TABLOCK or HOLDLOCK and then updates, drop the hint or split the read from the write. If it runs under REPEATABLE READ or SERIALIZABLE, check whether that isolation level is needed; under READ COMMITTED an ordinary update takes intent exclusive locks, not SIX. Reduce escalation: index the predicate so the transaction touches fewer rows, or work in smaller batches. Run competing copies of the same job one after another, or split them by key range.",
+  "what_to_do": "Look at the waiting statement first. If it carries a TABLOCK hint, or reads with TABLOCK or HOLDLOCK and then updates, drop the hint or split the read from the write. If it runs under REPEATABLE READ or SERIALIZABLE, check whether that isolation level is needed; under READ COMMITTED an ordinary update takes intent exclusive locks, not SIX. Reduce escalation: index the predicate so the transaction touches fewer rows, or work in smaller batches. Run competing copies of the same job one after another, or split them by key range.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-six/"
  },
  {
@@ -1492,7 +1492,7 @@
   "verdict_question": "Is It a Problem?",
   "matters": true,
   "when_to_ignore": "",
-  "what_to_do": "For tempdb, follow the tempdb guidance: several equally sized data files, as many as logical processors up to eight to start with, adding more in fours if contention continues. For last-page insert contention on SQL Server 2019 and later, consider OPTIMIZE_FOR_SEQUENTIAL_KEY = ON on the index, or a key that does not always land on the last page. For a hot lookup page, reduce how often it changes while it is being read, or cache it in the application.",
+  "what_to_do": "For tempdb, follow the tempdb guidance: several equally sized data files, as many as logical processors up to eight to start with, adding more in fours if contention continues. Get TempDB Configuration shows the files you have now. For last-page insert contention on SQL Server 2019 and later, consider OPTIMIZE_FOR_SEQUENTIAL_KEY = ON on the index, or a key that does not always land on the last page. For a hot lookup page, reduce how often it changes while it is being read, or cache it in the application.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-sh/"
  },
  {
