@@ -26,8 +26,8 @@ Six is a ceiling, not a target. Past roughly half a dozen, an agent starts picki
 and a wrong pick is worse than no server at all — so anything else this could expose is a Resource
 or a Prompt instead. A test enforces the cap.
 
-Covering **92 errors**, **268 wait types**, **7 SQL Server versions** with all **498 published
-builds** behind them, **251 scripts** (202 SQL, 49 PowerShell) and **1560 answered questions**.
+Covering **92 errors**, **268 wait types**, **7 SQL Server versions** with all **506 published
+builds** behind them, **251 scripts** (202 SQL, 49 PowerShell) and **1562 answered questions**.
 
 ### Also included
 
@@ -138,7 +138,7 @@ That half matters more than it sounds, because an unidentified build is precisel
 model stops looking things up and starts filling in from memory — and a confidently wrong
 CU number is worse than no answer.
 
-So each version now carries its **full servicing ladder**: all 498 published builds across
+So each version now carries its **full servicing ladder**: all 506 published builds across
 2012–2025, every CU, GDR, Service Pack and RTM, with the KB and the release date, parsed
 from Microsoft's own build tables. The same question now answers itself:
 

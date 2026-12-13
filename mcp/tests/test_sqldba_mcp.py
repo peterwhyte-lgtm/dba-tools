@@ -150,12 +150,12 @@ class TestBuildTrains(unittest.TestCase):
         self.assertIn('CU28', out)
 
     def test_gdr_train_detected_by_series(self):
-        out = tools.check_build('16.0.1220.3')
+        out = tools.check_build('16.0.1230.4')
         self.assertIn('GDR', out)
         self.assertIn('UP TO DATE', out)
 
     def test_exact_match_is_up_to_date(self):
-        self.assertIn('UP TO DATE', tools.check_build('16.0.4325.4'))
+        self.assertIn('UP TO DATE', tools.check_build('16.0.4335.5'))
 
     def test_out_of_support_is_stated_loudly(self):
         out = tools.check_build('13.0.5888.11')
@@ -222,8 +222,8 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
         return tools.check_build(build)
 
     def test_final_cu_is_not_called_up_to_date_when_gdr_moved_on(self):
-        for build, expect_higher in (('15.0.4430.1', '15.0.4510.2'),
-                                     ('14.0.3456.2', '14.0.3570.2'),
+        for build, expect_higher in (('15.0.4430.1', '15.0.4520.7'),
+                                     ('14.0.3456.2', '14.0.3580.5'),
                                      ('12.0.6329.1', '12.0.6449.1')):
             with self.subTest(build=build):
                 out = self._lines(build)
@@ -234,11 +234,11 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
         """The dangerous middle: above the last CU, below the newest security build."""
         out = self._lines('15.0.4470.0')
         self.assertIn('NOT the highest build on this series', out)
-        self.assertIn('15.0.4510.2', out)
+        self.assertIn('15.0.4520.7', out)
 
     def test_a_genuinely_current_build_still_gets_a_clean_verdict(self):
         """The fix must not cry wolf on servers that really are fully patched."""
-        for build in ('15.0.4510.2', '14.0.3570.2', '16.0.4325.4', '16.0.1220.3'):
+        for build in ('15.0.4520.7', '14.0.3580.5', '16.0.4335.5', '16.0.1230.4'):
             with self.subTest(build=build):
                 out = self._lines(build)
                 self.assertIn('UP TO DATE on this train', out)
@@ -249,15 +249,35 @@ class TestPatchLevelNeverFalselyReassures(unittest.TestCase):
 
         This is the original reason series matter, and it must survive the fix.
         """
-        out = self._lines('16.0.1220.3')
+        out = self._lines('16.0.1230.4')
         self.assertIn('GDR', out)
         self.assertNotIn('16.0.4325.4', out)
+        self.assertNotIn('16.0.4335.5', out)
+
+    def test_the_previous_latest_is_now_one_behind(self):
+        """November's top builds stop reading as current once December's ship."""
+        for build, newer in (('15.0.4510.2', '15.0.4520.7'), ('14.0.3570.2', '14.0.3580.5'),
+                             ('16.0.4325.4', '16.0.4335.5'), ('16.0.1220.3', '16.0.1230.4')):
+            with self.subTest(build=build):
+                out = self._lines(build)
+                self.assertNotIn('UP TO DATE on this train', out)
+                self.assertIn(newer, out)
 
     def test_the_reason_given_matches_the_direction_of_the_gap(self):
-        """2022 is behind a newer CU, not a GDR - the explanation must not say GDR."""
+        """2022 still ships CUs, so a gap there is never explained as 'after the final CU'.
+
+        Until December 2026 the higher 2022 build was a newer CU. Since then a security
+        build (CU28 + GDR) sits above the newest CU, so the reason names the GDR, but the
+        final-CU wording stays reserved for the versions whose CU train has ended.
+        """
         out = self._lines('16.0.4315.2')
-        self.assertIn('newer cumulative update', out)
+        self.assertIn('BEHIND', out)
+        self.assertIn('16.0.4325.4', out)
         self.assertNotIn('After the final CU', out)
+        current_cu = self._lines('16.0.4325.4')
+        self.assertIn('on top of the latest CU', current_cu)
+        self.assertNotIn('After the final CU', current_cu)
+        self.assertIn('After the final CU', self._lines('15.0.4430.1'))
 
     def test_still_behind_is_still_reported_as_behind(self):
         out = self._lines('16.0.4200.0')

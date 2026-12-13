@@ -19,21 +19,29 @@
     "date": "2026-11-12"
    },
    "latest_cu_gdr": {
-    "name": "CU10 + GDR",
-    "build": "17.0.5045.3",
-    "kb": "KB5129299",
-    "kb_url": "https://support.microsoft.com/help/5129299",
-    "date": "2026-11-10"
+    "name": "CU11 + GDR",
+    "build": "17.0.5075.4",
+    "kb": "KB5133577",
+    "kb_url": "https://support.microsoft.com/help/5133577",
+    "date": "2026-12-08"
    },
    "latest_gdr": {
     "name": "GDR (RTM security train)",
-    "build": "17.0.1155.3",
-    "kb": "KB5132748",
-    "kb_url": "https://support.microsoft.com/help/5132748",
-    "date": "2026-11-10"
+    "build": "17.0.1165.4",
+    "kb": "KB5136058",
+    "kb_url": "https://support.microsoft.com/help/5136058",
+    "date": "2026-12-08"
    },
    "latest_sp": null,
    "updates": [
+    {
+     "name": "CU11 + GDR",
+     "build": "17.0.5075.4",
+     "train": "GDR",
+     "kb": "KB5133577",
+     "kb_url": "https://support.microsoft.com/help/5133577",
+     "date": "2026-12-08"
+    },
     {
      "name": "CU11",
      "build": "17.0.5065.9",
@@ -180,6 +188,14 @@
     },
     {
      "name": "GDR",
+     "build": "17.0.1165.4",
+     "train": "GDR",
+     "kb": "KB5136058",
+     "kb_url": "https://support.microsoft.com/help/5136058",
+     "date": "2026-12-08"
+    },
+    {
+     "name": "GDR",
      "build": "17.0.1155.3",
      "train": "GDR",
      "kb": "KB5132748",
@@ -277,21 +293,29 @@
     "date": "2026-11-12"
    },
    "latest_cu_gdr": {
-    "name": "CU27 + GDR",
-    "build": "16.0.4315.2",
-    "kb": "KB5129300",
-    "kb_url": "https://support.microsoft.com/help/5129300",
-    "date": "2026-11-10"
+    "name": "CU28 + GDR",
+    "build": "16.0.4335.5",
+    "kb": "KB5133578",
+    "kb_url": "https://support.microsoft.com/help/5133578",
+    "date": "2026-12-08"
    },
    "latest_gdr": {
     "name": "GDR (RTM security train)",
-    "build": "16.0.1220.3",
-    "kb": "KB5132747",
-    "kb_url": "https://support.microsoft.com/help/5132747",
-    "date": "2026-11-10"
+    "build": "16.0.1230.4",
+    "kb": "KB5136059",
+    "kb_url": "https://support.microsoft.com/help/5136059",
+    "date": "2026-12-08"
    },
    "latest_sp": null,
    "updates": [
+    {
+     "name": "CU28 + GDR",
+     "build": "16.0.4335.5",
+     "train": "GDR",
+     "kb": "KB5133578",
+     "kb_url": "https://support.microsoft.com/help/5133578",
+     "date": "2026-12-08"
+    },
     {
      "name": "CU28",
      "build": "16.0.4325.4",
@@ -670,6 +694,14 @@
     },
     {
      "name": "GDR",
+     "build": "16.0.1230.4",
+     "train": "GDR",
+     "kb": "KB5136059",
+     "kb_url": "https://support.microsoft.com/help/5136059",
+     "date": "2026-12-08"
+    },
+    {
+     "name": "GDR",
      "build": "16.0.1220.3",
      "train": "GDR",
      "kb": "KB5132747",
@@ -864,20 +896,28 @@
    },
    "latest_cu_gdr": {
     "name": "CU32 + GDR",
-    "build": "15.0.4510.2",
-    "kb": "KB5132745",
-    "kb_url": "https://support.microsoft.com/help/5132745",
-    "date": "2026-11-10"
+    "build": "15.0.4520.7",
+    "kb": "KB5136060",
+    "kb_url": "https://support.microsoft.com/help/5136060",
+    "date": "2026-12-08"
    },
    "latest_gdr": {
     "name": "GDR (RTM security train)",
-    "build": "15.0.2210.4",
-    "kb": "KB5132751",
-    "kb_url": "https://support.microsoft.com/help/5132751",
-    "date": "2026-11-10"
+    "build": "15.0.2220.5",
+    "kb": "KB5136061",
+    "kb_url": "https://support.microsoft.com/help/5136061",
+    "date": "2026-12-08"
    },
    "latest_sp": null,
    "updates": [
+    {
+     "name": "CU32 + GDR",
+     "build": "15.0.4520.7",
+     "train": "GDR",
+     "kb": "KB5136060",
+     "kb_url": "https://support.microsoft.com/help/5136060",
+     "date": "2026-12-08"
+    },
     {
      "name": "CU32 + GDR",
      "build": "15.0.4510.2",
@@ -1296,6 +1336,14 @@
     },
     {
      "name": "GDR",
+     "build": "15.0.2220.5",
+     "train": "GDR",
+     "kb": "KB5136061",
+     "kb_url": "https://support.microsoft.com/help/5136061",
+     "date": "2026-12-08"
+    },
+    {
+     "name": "GDR",
      "build": "15.0.2210.4",
      "train": "GDR",
      "kb": "KB5132751",
@@ -1498,20 +1546,28 @@
    },
    "latest_cu_gdr": {
     "name": "CU31 + GDR",
-    "build": "14.0.3570.2",
-    "kb": "KB5132746",
-    "kb_url": "https://support.microsoft.com/help/5132746",
-    "date": "2026-11-10"
+    "build": "14.0.3580.5",
+    "kb": "KB5136062",
+    "kb_url": "https://support.microsoft.com/help/5136062",
+    "date": "2026-12-08"
    },
    "latest_gdr": {
     "name": "GDR (RTM security train)",
-    "build": "14.0.2150.2",
-    "kb": "KB5132749",
-    "kb_url": "https://support.microsoft.com/help/5132749",
-    "date": "2026-11-10"
+    "build": "14.0.2160.6",
+    "kb": "KB5136063",
+    "kb_url": "https://support.microsoft.com/help/5136063",
+    "date": "2026-12-08"
    },
    "latest_sp": null,
    "updates": [
+    {
+     "name": "CU31 + GDR",
+     "build": "14.0.3580.5",
+     "train": "GDR",
+     "kb": "KB5136062",
+     "kb_url": "https://support.microsoft.com/help/5136062",
+     "date": "2026-12-08"
+    },
     {
      "name": "CU31 + GDR",
      "build": "14.0.3570.2",
@@ -1943,6 +1999,14 @@
      "kb": "KB4038634",
      "kb_url": "https://support.microsoft.com/help/4038634",
      "date": "2017-10-24"
+    },
+    {
+     "name": "GDR",
+     "build": "14.0.2160.6",
+     "train": "GDR",
+     "kb": "KB5136063",
+     "kb_url": "https://support.microsoft.com/help/5136063",
+     "date": "2026-12-08"
     },
     {
      "name": "GDR",
@@ -4297,5 +4361,5 @@
    "url": "https://sqldba.blog/sql-server-builds-complete-version-list-and-support-lifecycle/"
   }
  ],
- "data_checked": "2026-11-17"
+ "data_checked": "2026-12-13"
 }

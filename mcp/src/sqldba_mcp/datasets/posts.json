@@ -21,7 +21,7 @@
  },
  {
   "title": "Backing Up a SQL Server Database with Encryption",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A native encrypted backup needs three things: a database master key, a certificate in master, and a backed-up copy of that certificate and its private key.",
   "url": "https://sqldba.blog/backing-up-a-sql-server-database-with-encryption/"
  },
  {
@@ -41,12 +41,12 @@
  },
  {
   "title": "Check SQL Server Connection Encryption and Protocol",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Query sys.dm_exec_connections: encrypt_option is TRUE or FALSE for what is actually on the wire, net_transport is the protocol, and auth_scheme is SQL, NTLM or KERBEROS.",
   "url": "https://sqldba.blog/check-sql-server-connection-encryption-and-protocol/"
  },
  {
   "title": "Check When SQL Server Was Last Restarted",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Knowing when SQL Server last restarted is one of the simplest checks a DBA can perform, and one of the most useful.",
   "url": "https://sqldba.blog/check-when-sql-server-was-last-restarted/"
  },
  {
@@ -56,7 +56,7 @@
  },
  {
   "title": "Creating SQL Logins on an Availability Group (AG) Environment",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "In an Availability Group, the databases fail over.",
   "url": "https://sqldba.blog/creating-sql-logins-on-an-availability-group-ag-environment/"
  },
  {
@@ -66,77 +66,77 @@
  },
  {
   "title": "Database Cannot Be Opened \u2013 It Is in the Middle of a Restore",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "You get Msg 927, Database 'name' cannot be opened.",
   "url": "https://sqldba.blog/database-cannot-be-opened-it-is-in-the-middle-of-a-restore/"
  },
  {
   "title": "DBA Scripts: Backups and Recovery",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Backup and recovery is the one area of SQL Server administration where \"probably fine\" isn't good enough, a backup you haven't verified restores is a belief, not a backup.",
   "url": "https://sqldba.blog/dba-scripts-backups-and-recovery/"
  },
  {
   "title": "DBA Scripts: Blocking and Locking",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "\"The database is slow\" and \"the database is blocked\" look identical from the outside, timeouts, a frozen application, users complaining, and the fix is completely different depending on which one it actually is.",
   "url": "https://sqldba.blog/dba-scripts-blocking-and-locking/"
  },
  {
   "title": "DBA Scripts: SQL Server Change Management",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Change window open and you need the checklist or the rollback criteria now?",
   "url": "https://sqldba.blog/dba-scripts-change-management/"
  },
  {
   "title": "DBA Scripts: Check AG Replica Role and Synchronization State",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A failover just happened or the AG dashboard has gone red, and you need to know which replica is primary now and whether every secondary is connected and in sync.",
   "url": "https://sqldba.blog/dba-scripts-check-ag-replica-role-and-synchronization-state/"
  },
  {
   "title": "DBA Scripts: Check Always On Availability Group Latency",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A readable secondary is serving stale data, commits on the primary have slowed, or a failover is about to depend on a replica you have not checked.",
   "url": "https://sqldba.blog/dba-scripts-check-always-on-availability-group-latency/"
  },
  {
   "title": "DBA Scripts: Collect Blocking and Deadlock Events",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When someone reports that the app was slow ten minutes ago, the blocking has usually cleared and the evidence has gone with it.",
   "url": "https://sqldba.blog/dba-scripts-collect-blocking-and-deadlock-events/"
  },
  {
   "title": "DBA Scripts: Collect TempDB Space, VLF Count and Database Growth Baselines",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "TempDB filled overnight, or a database grew and nobody knows when: questions only history can answer.",
   "url": "https://sqldba.blog/dba-scripts-collect-capacity-and-temp-db-baselines/"
  },
  {
   "title": "DBA Scripts: Collect AG Health, Index Fragmentation, Query Store and Error Log Baselines",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When something breaks, the first question is what it looked like before: when did the AG secondary disconnect, when did that query start burning CPU, how long has that login been failing.",
   "url": "https://sqldba.blog/dba-scripts-collect-health-and-configuration-baselines/"
  },
  {
   "title": "DBA Scripts: Collect Performance Baselines (Wait Stats, Perfmon, Storage I/O)",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Something was slow between two and three this afternoon, and you want to know what the server was waiting on and whether the disks were struggling.",
   "url": "https://sqldba.blog/dba-scripts-collect-performance-baselines/"
  },
  {
   "title": "DBA Scripts: Collectors and Baseline Infrastructure",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Every other pillar on this site answers a question the moment you ask it: what's blocking right now, what are the current wait stats, how much free space is on disk today.",
   "url": "https://sqldba.blog/dba-scripts-collectors-and-baseline-infrastructure/"
  },
  {
   "title": "DBA Scripts: The Complete Guide",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The DBA Scripts series covers backups, blocking, indexes, SQL Agent, query performance, extended events tracing, server inventory, and security, organized into eight areas of the job.",
   "url": "https://sqldba.blog/dba-scripts-complete-guide/"
  },
  {
   "title": "DBA Scripts: Create Decommission Audit Session",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script creates an Extended Events session that records every batch, RPC call and login (successful or failed) against one database, or the whole instance if you leave the filter blank.",
   "url": "https://sqldba.blog/dba-scripts-create-decommission-audit-session/"
  },
  {
   "title": "DBA Scripts: Create Login Activity Session",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script creates a lightweight Extended Events session that records every login to the server, successful or failed, with the hostname, application and account behind it.",
   "url": "https://sqldba.blog/dba-scripts-create-login-activity-session/"
  },
  {
   "title": "DBA Scripts: Create SP Execution Session",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script creates an Extended Events session that records stored procedure calls: procedure name, duration, login and calling host.",
   "url": "https://sqldba.blog/dba-scripts-create-sp-execution-session/"
  },
  {
@@ -146,167 +146,167 @@
  },
  {
   "title": "DBA Scripts: Extended Events Tracing",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Extended Events is SQL Server\u2019s low-overhead tracing engine.",
   "url": "https://sqldba.blog/dba-scripts-extended-events-tracing/"
  },
  {
   "title": "DBA Scripts: Fix Orphaned Users",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Restored a database onto another server and the application now gets Cannot open database \u201c\u2026\u201d requested by the login.",
   "url": "https://sqldba.blog/dba-scripts-fix-orphaned-users/"
  },
  {
   "title": "DBA Scripts: Generate Agent Job Script",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script generates the T-SQL to recreate every SQL Agent job from one instance on another.",
   "url": "https://sqldba.blog/dba-scripts-generate-agent-job-script/"
  },
  {
   "title": "DBA Scripts: Generate Backup and Restore Scripts",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "These 4 scripts generate the BACKUP and RESTORE T-SQL for every online user database on an instance, ready to review and run.",
   "url": "https://sqldba.blog/dba-scripts-generate-backup-and-restore-scripts/"
  },
  {
   "title": "DBA Scripts: Generate Backup Jobs",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "If you're already running Ola Hallengren's maintenance solution, this won't replace it, but the approach here might still be useful: a small, readable T-SQL generator that builds a backup job framework as plain sp_add_job / sp_add_jobstep DDL you can review line by line before you ever run it.",
   "url": "https://sqldba.blog/dba-scripts-generate-backup-jobs/"
  },
  {
   "title": "DBA Scripts: Generate Collector Alerts",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Your collectors fill tables every few minutes and nobody reads them.",
   "url": "https://sqldba.blog/dba-scripts-generate-collector-alerts/"
  },
  {
   "title": "DBA Scripts: Generate Database Integrity and Housekeeping Jobs",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "No DBCC CHECKDB has run in weeks, msdb keeps growing, or the error log is one enormous file: this generator writes the three SQL Agent jobs that cover all of it, as plain sp_add_job DDL you read before anything touches msdb.",
   "url": "https://sqldba.blog/dba-scripts-generate-database-integrity-and-housekeeping-jobs/"
  },
  {
   "title": "DBA Scripts: Generate Index Maintenance Jobs",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "If you're already running Ola Hallengren's maintenance solution, this won't replace it, but the approach here might still be useful: a small, readable T-SQL generator that builds an index maintenance job framework as plain sp_add_job / sp_add_jobstep DDL you can review line by line before you ever...",
   "url": "https://sqldba.blog/dba-scripts-generate-index-maintenance-jobs/"
  },
  {
   "title": "DBA Scripts: Generate Linked Server Script",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "If linked server queries fail on the new server after a migration, with Msg 7416 Access to the remote server is denied because no login-mapping exists or Msg 18456 for the remote login, the linked servers came across without their login mappings or passwords.",
   "url": "https://sqldba.blog/dba-scripts-generate-linked-server-script/"
  },
  {
   "title": "DBA Scripts: Generate Login Script",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The databases are restored on the new server and every database user comes back orphaned, or the application's login is refused.",
   "url": "https://sqldba.blog/dba-scripts-generate-login-script/"
  },
  {
   "title": "DBA Scripts: Generate Restore With Move Script",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Restoring onto a server whose drives do not match the source means naming a WITH MOVE clause for every database file.",
   "url": "https://sqldba.blog/dba-scripts-generate-restore-with-move-script/"
  },
  {
   "title": "DBA Scripts: Generate Test Databases",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When you're validating migrations, failover, or automation at scale, you need realistic volume: hundreds or thousands of databases to stress-test backups, restores, log shipping, and copy operations.",
   "url": "https://sqldba.blog/dba-scripts-generate-test-databases/"
  },
  {
   "title": "DBA Scripts: Generate User Mapping Script",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The databases are moving to a new server and the users, custom roles, role memberships and database owner have to match the source, including after a restore, which hands each database to whoever ran the RESTORE.",
   "url": "https://sqldba.blog/dba-scripts-generate-user-mapping-script/"
  },
  {
   "title": "DBA Scripts: Get Active Connections by Database",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Taking a database offline, whether for a decommission, a restore, or a maintenance operation that needs exclusive access, starts with the same question: is anyone actually using it right now?",
   "url": "https://sqldba.blog/dba-scripts-get-active-connections-by-database/"
  },
  {
   "title": "DBA Scripts: Get Active Sessions and Requests",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This post covers 3 scripts that show what is connected to a SQL Server instance and what is executing on it right now.",
   "url": "https://sqldba.blog/dba-scripts-get-active-sessions-and-requests/"
  },
  {
   "title": "DBA Scripts: Get Active XE Sessions",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This post covers 2 scripts that show which Extended Events sessions are running on a SQL Server instance, where each one writes its files, and what it costs the server.",
   "url": "https://sqldba.blog/dba-scripts-get-active-xe-sessions/"
  },
  {
   "title": "DBA Scripts: Get AG Failover Readiness and Readable Secondary Usage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A failover is coming, planned or not, and you need to know what it costs before anyone presses the button.",
   "url": "https://sqldba.blog/dba-scripts-get-ag-failover-readiness-and-readable-secondary-usage/"
  },
  {
   "title": "DBA Scripts: Get Agent Alerts and Operators",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Server can raise a severity 19-25 error, the fatal, \u201csomething is genuinely broken\u201d tier, corruption, out-of-resource conditions, hardware faults, and if there\u2019s no alert configured for that severity, nothing happens.",
   "url": "https://sqldba.blog/dba-scripts-get-agent-alerts-and-operators/"
  },
  {
   "title": "DBA Scripts: Get Audit Specifications, DDL Triggers, and Proxy Credentials",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A schema change or a new login fails on an inherited server and nothing in your own code explains it, an auditor asks what this instance records, or a SQL Agent job step reaches places its owner cannot.",
   "url": "https://sqldba.blog/dba-scripts-get-audit-triggers-and-proxy-credentials/"
  },
  {
   "title": "DBA Scripts: Get Autogrowth History",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Autogrowth is a safety net, not a capacity plan.",
   "url": "https://sqldba.blog/dba-scripts-get-autogrowth-history/"
  },
  {
   "title": "DBA Scripts: Get Backup Chain Integrity",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script walks the LSN (Log Sequence Number) chain from each database\u2019s last full backup through every log backup since, flags any gap or damaged backup set, and calls out databases with no full backup on record at all.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-chain-integrity/"
  },
  {
   "title": "DBA Scripts: Get Backup Coverage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script checks every user database against msdb\u2019s backup history and returns one status flag per database, worst first, so gaps and stale backups are visible at a glance instead of buried in a column of dates.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-coverage/"
  },
  {
   "title": "DBA Scripts: Get Backup Encryption Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An auditor asks whether the backups are encrypted, and the honest answer needs two checks.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-encryption-status/"
  },
  {
   "title": "DBA Scripts: Get Backup Restore Duration Estimate",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The window opens at 22:00 and you need to know whether the backup fits inside it.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-restore-duration-estimate/"
  },
  {
   "title": "DBA Scripts: Get Backup Restore Progress",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script shows every backup or restore running on the instance right now, with its percent complete, running time, estimated time remaining and estimated finish time.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-restore-progress/"
  },
  {
   "title": "DBA Scripts: Get Backup Size Trend",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The backup drive is filling faster than planned, or a full backup suddenly ran long, and you need to know which database grew and when.",
   "url": "https://sqldba.blog/dba-scripts-get-backup-size-trend/"
  },
  {
   "title": "DBA Scripts: Get Blocking Chains",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script is the full tree of a blocking incident: who waits on whom, from the head blocker down to the last waiting session.",
   "url": "https://sqldba.blog/dba-scripts-get-blocking-chains/"
  },
  {
   "title": "DBA Scripts: Get Blocking Summary",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Applications are timing out, users say everything has stopped, and the server looks fine: CPU is low and nothing is crashing.",
   "url": "https://sqldba.blog/dba-scripts-get-blocking-sessions/"
  },
  {
   "title": "DBA Scripts: Get CDC and Change Tracking",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Change Data Capture and Change Tracking answer a similar question, \"what changed and when,\" for two different audiences: ETL and replication consumers for CDC, application sync and conflict detection for Change Tracking.",
   "url": "https://sqldba.blog/dba-scripts-get-cdc-and-change-tracking/"
  },
  {
   "title": "DBA Scripts: Get Certificates, Keys, and TDE Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A certificate is about to expire, a TDE restore has failed with Msg 33111, or someone needs to know which databases are encrypted.",
   "url": "https://sqldba.blog/dba-scripts-get-certificates-keys-and-tde-status/"
  },
  {
   "title": "DBA Scripts: Get Collation Conflicts and Cross-Database Dependencies",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Two checks to run before you migrate, rename or retire a database.",
   "url": "https://sqldba.blog/dba-scripts-get-collation-conflicts-and-cross-database-dependencies/"
  },
  {
   "title": "DBA Scripts: Get Compression Candidates",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The data drive is filling or the backups are getting big, and compression is often the cheapest space you can get back.",
   "url": "https://sqldba.blog/dba-scripts-get-compression-candidates/"
  },
  {
   "title": "DBA Scripts: Get CPU Topology and OS Configuration Checks",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This post covers 2 scripts that show how SQL Server is scheduling work across the CPUs it can see, and whether a few OS settings you cannot see in Task Manager are helping or hurting: Lock Pages in Memory, NUMA layout, Instant File Initialization and scheduler affinity.",
   "url": "https://sqldba.blog/dba-scripts-get-cpu-topology-and-os-config/"
  },
  {
@@ -316,77 +316,77 @@
  },
  {
   "title": "DBA Scripts: Get Database Backup History",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Most backup checks answer one question: what's the latest backup.",
   "url": "https://sqldba.blog/dba-scripts-get-database-backup-history/"
  },
  {
   "title": "DBA Scripts: Get Database Free Space Summary",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A write has just failed and the drive it lives on still shows free space.",
   "url": "https://sqldba.blog/dba-scripts-get-database-free-space-summary/"
  },
  {
   "title": "DBA Scripts: Get Database Growth Risk and Forecast",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This post covers 2 scripts for database file growth on a SQL Server instance.",
   "url": "https://sqldba.blog/dba-scripts-get-database-growth-risk-and-forecast/"
  },
  {
   "title": "DBA Scripts: Get Database Health",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A health check starts with the basics: is every database online, is the recovery model what it should be, and is anything stuck waiting for a log backup it is not getting.",
   "url": "https://sqldba.blog/dba-scripts-get-database-health/"
  },
  {
   "title": "DBA Scripts: Get Database Inventory",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script lists every user database on the instance in one result set: state, recovery model, log reuse wait, compatibility level, read-only and auto-close flags, create date, user access and collation.",
   "url": "https://sqldba.blog/dba-scripts-get-database-inventory/"
  },
  {
   "title": "DBA Scripts: Get Database IO Usage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When a SQL Server is struggling and the usual suspects (CPU, memory, blocking) come back clean, the next question is always the same: which database is hammering the disks?",
   "url": "https://sqldba.blog/dba-scripts-get-database-io-usage/"
  },
  {
   "title": "DBA Scripts: Get Database Mail and xp_cmdshell Configuration",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An audit or a pen test report asks whether xp_cmdshell is on, or alert emails stopped arriving and you need to know whether Database Mail is even switched on.",
   "url": "https://sqldba.blog/dba-scripts-get-database-mail-and-xp-cmd-shell/"
  },
  {
   "title": "DBA Scripts: Get Database Sizes and Free Space",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Database size checks are one of the first things I review when assessing a SQL Server environment.",
   "url": "https://sqldba.blog/dba-scripts-get-database-sizes-and-free-space/"
  },
  {
   "title": "DBA Scripts: Get Database Snapshot Inventory",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script lists every database snapshot on the instance with its source database, age, and the real size of its sparse file on disk.",
   "url": "https://sqldba.blog/dba-scripts-get-database-snapshot-inventory/"
  },
  {
   "title": "DBA Scripts: Get Database Summary",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The gaps that matter (a database nobody\u2019s backed up, a log backup that quietly stopped running, auto-shrink left on from a migration years ago) hide in that skipped check.",
   "url": "https://sqldba.blog/dba-scripts-get-database-summary/"
  },
  {
   "title": "DBA Scripts: Get Deadlock Summary",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The application logged Msg 1205 and you need to know which 2 statements collided, on what, and which one lost.",
   "url": "https://sqldba.blog/dba-scripts-get-deadlock-summary/"
  },
  {
   "title": "DBA Scripts: Get Disk Space on SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Run Get-DiskSpace when a SQL Server volume is filling and you have SQL access but no RDP.",
   "url": "https://sqldba.blog/dba-scripts-get-disk-space/"
  },
  {
   "title": "DBA Scripts: Get Duplicate Indexes",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Indexes accumulate the same way clutter does: one developer adds an index to fix a slow query, a colleague adds a near-identical one three months later because the first one wasn\u2019t obvious from the name, and nobody ever goes back to check whether both are pulling their weight.",
   "url": "https://sqldba.blog/dba-scripts-get-duplicate-indexes/"
  },
  {
   "title": "DBA Scripts: Get Edition Feature Usage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Edition downgrades, Enterprise to Standard, Standard to Web, look simple until you discover a feature that only Enterprise supports has quietly been in use the whole time.",
   "url": "https://sqldba.blog/dba-scripts-get-edition-feature-usage/"
  },
  {
   "title": "DBA Scripts: Get Error Log Patterns",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The SQL Server error log is where the instance tells you what\u2019s wrong, but on a busy server it\u2019s also where hundreds of routine startup, backup, and checkpoint messages bury the handful of lines that actually matter.",
   "url": "https://sqldba.blog/dba-scripts-get-error-log-patterns/"
  },
  {
@@ -396,12 +396,12 @@
  },
  {
   "title": "DBA Scripts: Get Filegroup Space",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Database Free Space Summary tells you a database has plenty of room overall.",
   "url": "https://sqldba.blog/dba-scripts-get-filegroup-space/"
  },
  {
   "title": "DBA Scripts: Get Heaps",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A heap is a table with no clustered index.",
   "url": "https://sqldba.blog/dba-scripts-get-heaps/"
  },
  {
@@ -411,72 +411,72 @@
  },
  {
   "title": "DBA Scripts: Get Implicit Conversions",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An indexed lookup is scanning when it should seek, or CPU is climbing with no single query to blame, and the application sends its strings as nvarchar.",
   "url": "https://sqldba.blog/dba-scripts-get-implicit-conversions/"
  },
  {
   "title": "DBA Scripts: Get Index Design Issues",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Writes to a table are slow, or you have inherited a database and want to know where the index design has drifted.",
   "url": "https://sqldba.blog/dba-scripts-get-index-design-issues/"
  },
  {
   "title": "DBA Scripts: Get Index Fragmentation Across Databases",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Reports and range scans have slowed over weeks, or you have just inherited a server and need to know whether anyone has been maintaining its indexes.",
   "url": "https://sqldba.blog/dba-scripts-get-index-fragmentation-across-databases/"
  },
  {
   "title": "DBA Scripts: Get Index Fragmentation",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Queries are reading more pages than they should, or a maintenance window is coming up and you want to know which indexes need it.",
   "url": "https://sqldba.blog/dba-scripts-get-index-fragmentation/"
  },
  {
   "title": "DBA Scripts: Get Index Usage Stats",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script shows how every index in every user database is used: seeks, scans, lookups and updates, each classified into a usage pattern, with nothing filtered out.",
   "url": "https://sqldba.blog/dba-scripts-get-index-usage-stats/"
  },
  {
   "title": "DBA Scripts: Get Instance Configuration Score",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Get Instance Configuration Snapshot gives you every raw sp_configure setting; useful, but it doesn't tell you which of those hundred-plus rows actually matter.",
   "url": "https://sqldba.blog/dba-scripts-get-instance-configuration-score/"
  },
  {
   "title": "DBA Scripts: Get Instance Configuration Snapshot",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script captures every sp_configure setting in one result set: configured and running value, valid range, description, and a flag for anything changed but not yet in effect.",
   "url": "https://sqldba.blog/dba-scripts-get-instance-configuration-snapshot/"
  },
  {
   "title": "DBA Scripts: Get Job Schedules and Duration Trends",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "SQL Agent Job Failure Summary tells you what broke.",
   "url": "https://sqldba.blog/dba-scripts-get-job-schedules-and-duration-trends/"
  },
  {
   "title": "DBA Scripts: Get Last DBCC CHECKDB",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script shows when each user database last completed a successful DBCC CHECKDB, in one query, with a status of OK, STALE or NEVER_RUN.",
   "url": "https://sqldba.blog/dba-scripts-get-last-dbcc-checkdb/"
  },
  {
   "title": "DBA Scripts: Get Last Node Blip",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "On a Failover Cluster Instance (FCI), every node blip, planned or not, causes SQL Server to restart on whichever node picks it up.",
   "url": "https://sqldba.blog/dba-scripts-get-last-node-blip/"
  },
  {
   "title": "DBA Scripts: Get Last Restore History",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script shows the last restore of every database on the instance: when it happened, which backup it came from and how old that backup was, who ran it, and whether it finished WITH RECOVERY.",
   "url": "https://sqldba.blog/dba-scripts-get-last-restore-history/"
  },
  {
   "title": "DBA Scripts: Get Linked Servers",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Four linked server scripts, four questions.",
   "url": "https://sqldba.blog/dba-scripts-get-linked-servers/"
  },
  {
   "title": "DBA Scripts: Get Lock Escalation, Contention Analysis, and Blocking Chains with Plan",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "These 3 scripts answer the questions a DBA asks when locking is hurting a SQL Server: who is blocking whom right now and what query is doing it, what kind of contention the instance has paid for since the last restart, and which tables keep escalating to table locks.",
   "url": "https://sqldba.blog/dba-scripts-get-lock-contention-and-blocking-plans/"
  },
  {
   "title": "DBA Scripts: Get Log Reuse Waits",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A transaction log that won\u2019t truncate and keeps growing, or a log backup job that suddenly can\u2019t keep up, always comes back to the same underlying question: what is this database\u2019s log actually waiting on before it can reuse space?",
   "url": "https://sqldba.blog/dba-scripts-get-log-reuse-waits/"
  },
  {
@@ -486,7 +486,7 @@
  },
  {
   "title": "DBA Scripts: Get Login and Job Inventory",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A migration plan or a login-script generator needs a clean list to work from, not a full security or health audit.",
   "url": "https://sqldba.blog/dba-scripts-get-login-and-job-inventory/"
  },
  {
@@ -496,112 +496,117 @@
  },
  {
   "title": "DBA Scripts: Get Login Security Audit",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An audit is coming, or someone has just asked which SQL logins are unsafe, and you need the answer before the meeting.",
   "url": "https://sqldba.blog/dba-scripts-get-login-security-audit/"
  },
  {
   "title": "DBA Scripts: Get Long-Running Queries",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When users report the application is slow, the first question is always the same: what is actually running right now?",
   "url": "https://sqldba.blog/dba-scripts-get-long-running-queries/"
  },
  {
   "title": "DBA Scripts: Get Maintenance Job Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A maintenance job that\u2019s silently failing is one of the more dangerous states a SQL Server instance can be in, because everything looks normal from the outside.",
   "url": "https://sqldba.blog/dba-scripts-get-maintenance-job-status/"
  },
  {
   "title": "DBA Scripts: Get MAXDOP Configuration",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Max Degree of Parallelism is one of the first things worth checking on any server, and one of the most commonly wrong.",
   "url": "https://sqldba.blog/dba-scripts-get-maxdop-configuration/"
  },
  {
   "title": "DBA Scripts: Get Memory Configuration and Usage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Max Server Memory is the single most important memory setting on any SQL Server instance, and it's astonishing how often it's left unconfigured.",
   "url": "https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/"
  },
  {
   "title": "DBA Scripts: Get Migration Login Audit and Post-Migration Validation",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "You are about to move logins to a new server, or you just did and something cannot log in.",
   "url": "https://sqldba.blog/dba-scripts-get-migration-login-audit-and-post-migration-validation/"
  },
  {
   "title": "DBA Scripts: Get Migration Risk Assessment",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Every migration has a list of things that will cause a problem if nobody checks for them first: a database in an Availability Group that needs coordinated removal, a linked server dependency that won\u2019t resolve on the target, an owner SID that doesn\u2019t exist anywhere anymore.",
   "url": "https://sqldba.blog/dba-scripts-get-migration-risk-assessment/"
  },
  {
   "title": "DBA Scripts: Get Mirroring Endpoint Health and Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Database Mirroring has been deprecated since SQL Server 2012, and plenty of instances still run it.",
   "url": "https://sqldba.blog/dba-scripts-get-mirroring-endpoint-health-and-status/"
  },
  {
   "title": "DBA Scripts: Get Missing Indexes",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Every time SQL Server builds an execution plan that could have been improved with a better index, it makes a note of it.",
   "url": "https://sqldba.blog/dba-scripts-get-missing-indexes/"
  },
  {
   "title": "DBA Scripts: Get Open Transactions",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An open transaction that never commits or rolls back is one of the quietest ways SQL Server gets into trouble: it holds locks other sessions wait on, it stops the transaction log from truncating, and none of that shows up as an error anywhere, it just sits there until someone notices the symptoms...",
   "url": "https://sqldba.blog/dba-scripts-get-open-transactions/"
  },
  {
   "title": "DBA Scripts: Get Orphaned Users",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An orphaned user is a database user that no longer maps to a login on the server.",
   "url": "https://sqldba.blog/dba-scripts-get-orphaned-users/"
  },
  {
   "title": "DBA Scripts: Get OS and Hardware Info",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Before you can reason about performance, capacity, or whether a setting makes sense, you need the basics: how much CPU and memory the box actually has, what OS it\u2019s running, and how long SQL Server has been up.",
   "url": "https://sqldba.blog/dba-scripts-get-os-and-hardware-info/"
  },
  {
   "title": "DBA Scripts: Get Patch Level",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Version and Edition answers what one instance is running.",
   "url": "https://sqldba.blog/dba-scripts-get-patch-level/"
  },
  {
   "title": "DBA Scripts: Get Permissions and Role Membership",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Sysadmin Members answers the highest-stakes question: who has unrestricted access.",
   "url": "https://sqldba.blog/dba-scripts-get-permissions-and-role-membership/"
  },
  {
+  "title": "DBA Scripts: Get Query Memory Grants",
+  "lead": "A script that lists every query holding or waiting for a memory grant, with requested, granted and used memory, for RESOURCE_SEMAPHORE incidents.",
+  "url": "https://sqldba.blog/dba-scripts-get-query-memory-grants/"
+ },
+ {
   "title": "DBA Scripts: Get Query Performance Deep-Dive",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The query usually runs fine and sometimes takes forever, or the server is slow and Top CPU Queries names nothing that explains it.",
   "url": "https://sqldba.blog/dba-scripts-get-query-performance-deep-dive/"
  },
  {
   "title": "DBA Scripts: Get Query Store Regressions and Forced Plans",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A query that was fine yesterday is slow today, or a plan you forced has stopped protecting it.",
   "url": "https://sqldba.blog/dba-scripts-get-query-store-regressions-and-forced-plans/"
  },
  {
   "title": "DBA Scripts: Get Query Store Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Query Store keeps a per-database history of every query\u2019s plans and runtime stats, and it fails quietly: it is either not turned on, or it filled up and switched itself to READ_ONLY, which stops recording while looking like it still works.",
   "url": "https://sqldba.blog/dba-scripts-get-query-store-status/"
  },
  {
   "title": "DBA Scripts: Get Query Store Top Queries",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Query Store is SQL Server\u2019s built-in flight recorder for query performance: every query\u2019s plan, runtime stats, and history, retained and queryable without any extra tracing setup.",
   "url": "https://sqldba.blog/dba-scripts-get-query-store-top-queries/"
  },
  {
   "title": "DBA Scripts: Get Recent Error Log Entries",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script reads the last 24 hours of the SQL Server error log and filters out the routine noise (backups, log backups, clean integrity checks), so what is left is the entries worth reading.",
   "url": "https://sqldba.blog/dba-scripts-get-recent-error-log-entries/"
  },
  {
   "title": "DBA Scripts: Get Recovery Model Audit",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A database\u2019s recovery model is a promise about what kind of restore is possible, FULL and BULK_LOGGED promise point-in-time recovery, backed by log backups; SIMPLE promises none, and truncates the log on its own.",
   "url": "https://sqldba.blog/dba-scripts-get-recovery-model-audit/"
  },
  {
   "title": "DBA Scripts: Get Replication Agent Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Subscribers are showing stale data, or the publisher\u2019s log will not truncate, and the publications all read active.",
   "url": "https://sqldba.blog/dba-scripts-get-replication-agent-status/"
  },
  {
   "title": "DBA Scripts: Get Replication Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A subscriber is showing stale data, or you need to know what this server replicates and to where before you change anything: run this on the Distributor and it lists every transactional and snapshot subscription with its status decoded, in one result.",
   "url": "https://sqldba.blog/dba-scripts-get-replication-status/"
  },
  {
@@ -616,17 +621,17 @@
  },
  {
   "title": "DBA Scripts: Get Schema Change History",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A query that worked yesterday now errors, a report comes back empty, a job that always succeeded fails, and everyone says nothing changed.",
   "url": "https://sqldba.blog/dba-scripts-get-schema-change-history/"
  },
  {
   "title": "DBA Scripts: Get Service Broker Health and Database Mail Queue",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The usual way in: an Agent job failed and nobody got the email, or an application that talks over Service Broker has gone quiet and its queue is backing up.",
   "url": "https://sqldba.blog/dba-scripts-get-service-broker-health-and-database-mail-queue/"
  },
  {
   "title": "DBA Scripts: Get Services Information",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Server instance is really a handful of Windows services working together, and it is surprisingly common for one of them to be quietly misconfigured: the Agent set to Manual startup, a service running under an account nobody can account for, Full-Text left Disabled.",
   "url": "https://sqldba.blog/dba-scripts-get-services-information/"
  },
  {
@@ -646,222 +651,222 @@
  },
  {
   "title": "DBA Scripts: Get SQL Agent Job Failure Summary",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A job has failed and the notification, if you got one at all, says \u201cThe job failed\u201d and nothing else.",
   "url": "https://sqldba.blog/dba-scripts-get-sql-agent-job-failure-summary/"
  },
  {
   "title": "DBA Scripts: Get SQL Agent Job Overview",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script lists every SQL Agent job on the instance in one result set: whether it is enabled, who owns it, and how its last run went.",
   "url": "https://sqldba.blog/dba-scripts-get-sql-agent-job-overview/"
  },
  {
   "title": "DBA Scripts: Get SQL Server Database File Details",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A disk alert has fired, or a log file has grown again, and you need to know which file it is, where it lives and whether anything stops it growing.",
   "url": "https://sqldba.blog/dba-scripts-get-sql-server-database-file-details/"
  },
  {
   "title": "DBA Scripts: Get Statistics Health",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A query that used to be fast and quietly isn\u2019t anymore, with no code change, is very often a statistics problem.",
   "url": "https://sqldba.blog/dba-scripts-get-statistics-health/"
  },
  {
   "title": "DBA Scripts: Get Suspect Pages and Integrity Checks",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An 823 or 824 just landed in the error log, or DBCC CHECKDB is due and you want to know whether anything is already recorded against this server.",
   "url": "https://sqldba.blog/dba-scripts-get-suspect-pages-and-integrity-checks/"
  },
  {
   "title": "DBA Scripts: Get Sysadmin Members",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The sysadmin fixed server role gives unrestricted access to a SQL Server instance: any operation, all data, every security setting.",
   "url": "https://sqldba.blog/dba-scripts-get-sysadmin-members/"
  },
  {
   "title": "DBA Scripts: Get Table Sizes",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Walk onto a new SQL Server instance and the first honest question is usually \"where's all the space going.\" Not at the database level, sys.master_files answers that in seconds, but at the table level, inside a database that's grown for years without anyone tracking which objects are actually...",
   "url": "https://sqldba.blog/dba-scripts-get-table-sizes/"
  },
  {
   "title": "DBA Scripts: Get TempDB Configuration",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "TempDB is shared by every database on the instance, and it\u2019s usually the first thing to show contention under load, long before any user database does.",
   "url": "https://sqldba.blog/dba-scripts-get-temp-db-configuration/"
  },
  {
   "title": "DBA Scripts: Get Temp DB Hotspots",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "TempDB is filling, or many sessions have slowed down at once, and the first question is who is using it right now.",
   "url": "https://sqldba.blog/dba-scripts-get-temp-db-hotspots/"
  },
  {
   "title": "DBA Scripts: Get TempDB Usage and File Balance",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "These 2 scripts show how full TempDB is right now, and whether its files are set up the way Microsoft recommends.",
   "url": "https://sqldba.blog/dba-scripts-get-temp-db-usage-and-file-balance/"
  },
  {
   "title": "DBA Scripts: Get Top CPU Queries",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "When a SQL Server instance is running hot, the first job is finding the statement behind it.",
   "url": "https://sqldba.blog/dba-scripts-get-top-cpu-queries/"
  },
  {
   "title": "DBA Scripts: Get Trace Flags and Resource Governor Configuration",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Trace flags and Resource Governor both change how the whole instance behaves, and neither shows up in sp_configure.",
   "url": "https://sqldba.blog/dba-scripts-get-trace-flags-and-resource-governor/"
  },
  {
   "title": "DBA Scripts: Get Transaction Log Size and Usage",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A transaction log that fills stops every write in the database with error 9002, and disk monitoring will not warn you first, because a log can fill up inside a file that never grew.",
   "url": "https://sqldba.blog/dba-scripts-get-transaction-log-size-and-usage/"
  },
  {
   "title": "DBA Scripts: Get Unused Indexes",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Every non-clustered index has to be maintained by SQL Server on every INSERT, UPDATE, and DELETE against the table.",
   "url": "https://sqldba.blog/dba-scripts-get-unused-indexes/"
  },
  {
   "title": "DBA Scripts: Get User Permissions Audit",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Off-boarding someone, or asked why one login can read a database it should not?",
   "url": "https://sqldba.blog/dba-scripts-get-user-permissions-audit/"
  },
  {
   "title": "DBA Scripts: Get Version and Edition",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Version and edition are two of the most basic facts about a SQL Server instance, and two of the easiest to get wrong when you're relying on memory or an out-of-date wiki page.",
   "url": "https://sqldba.blog/dba-scripts-get-version-and-edition/"
  },
  {
   "title": "DBA Scripts: Get Version Upgrade Readiness",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Migration Risk Assessment covers per-database risk findings when moving to different hardware or infrastructure.",
   "url": "https://sqldba.blog/dba-scripts-get-version-upgrade-readiness/"
  },
  {
   "title": "DBA Scripts: Get VLF Counts",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script reports the virtual log file (VLF) count of every database\u2019s transaction log, highest first, with a status band.",
   "url": "https://sqldba.blog/dba-scripts-get-vlf-counts/"
  },
  {
   "title": "DBA Scripts: Get Wait Statistics",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Every time a SQL Server session has to wait for something, a lock, a page from disk, a CPU slice, a memory grant, the engine records what it waited on and for how long.",
   "url": "https://sqldba.blog/dba-scripts-get-wait-statistics/"
  },
  {
   "title": "DBA Scripts: Get Worker Threads and Active Sessions",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script returns one row: the maximum worker threads, how many are in use and what percentage that is, with the user session and active request counts alongside.",
   "url": "https://sqldba.blog/dba-scripts-get-worker-threads-and-active-sessions/"
  },
  {
   "title": "DBA Scripts: Get XE Session Activity",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script reads an Extended Events session\u2019s file target and summarises it: one row per unique caller (login, hostname, application, database), with an occurrence count and first-seen and last-seen times.",
   "url": "https://sqldba.blog/dba-scripts-get-xe-session-activity/"
  },
  {
   "title": "DBA Scripts: High Availability",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "High availability isn't one technology, SQL Server ships several: Always On Availability Groups (the current, supported approach), Database Mirroring (deprecated since 2012 but still running in plenty of environments), Failover Cluster Instances, Log Shipping, and Replication (which trades...",
   "url": "https://sqldba.blog/dba-scripts-high-availability/"
  },
  {
   "title": "DBA Scripts: Index Maintenance",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Index problems rarely announce themselves.",
   "url": "https://sqldba.blog/dba-scripts-index-maintenance/"
  },
  {
   "title": "DBA Scripts: Install and Configure SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Unattended Install, Then Sensible Defaults Applied on Top Two scripts covering the doing half of a SQL Server install: install-sql.ps1 drives setup.exe with validated, logged parameters instead of clicking through the GUI, and configure-sql.ps1 applies the recommended sp_configure settings...",
   "url": "https://sqldba.blog/dba-scripts-install-and-configure-sql-server/"
  },
  {
   "title": "DBA Scripts: Install and Update SSMS via PowerShell",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "This script does two jobs: it installs an up-to-date SSMS on a machine that has none, and it updates an existing SSMS install to the latest release.",
   "url": "https://sqldba.blog/dba-scripts-install-and-update-ssms-via-powershell/"
  },
  {
   "title": "DBA Scripts: SQL Server Installation and Patching",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Scripts covering a SQL Server instance's whole install-to-patch lifecycle: confirm a machine is ready, install unattended, apply sensible defaults, validate the result, keep it patched, and remove it cleanly when it's done, for both the SQL Server engine and SSMS.",
   "url": "https://sqldba.blog/dba-scripts-installation-and-patching/"
  },
  {
   "title": "DBA Scripts: Maintenance and Automation",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Agent job that silently stopped running is one of the quietest failure modes in SQL Server, nothing errors, nothing alerts, the work it used to do just stops happening until someone notices the symptom weeks later.",
   "url": "https://sqldba.blog/dba-scripts-maintenance-and-automation/"
  },
  {
   "title": "DBA Scripts: SQL Server Maintenance Job Framework",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "If you're already running Ola Hallengren's maintenance solution, this framework won't replace it, but the approach might still be useful: 3 small, readable T-SQL generator scripts that build the same category of scheduled job framework, full and log backups, backup cleanup, DBCC CHECKDB, index and...",
   "url": "https://sqldba.blog/dba-scripts-maintenance-job-framework/"
  },
  {
   "title": "DBA Scripts: Migration and Deployment",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Server migration fails in two places: before it starts, when nobody checked whether the workload even fits the target, and after it finishes, when logins don't match, users are orphaned, and the first Monday morning proves the move wasn't as done as it looked on Friday.",
   "url": "https://sqldba.blog/dba-scripts-migration-and-deployment/"
  },
  {
   "title": "DBA Scripts: SQL Server Migration Script Generators",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Moving a SQL Server workload to a new instance means recreating five things by hand, unless you script them: logins (with the same SIDs, or every restored database ends up with orphaned users), SQL Agent jobs, database user and role mappings, linked servers, and the actual RESTORE...",
   "url": "https://sqldba.blog/dba-scripts-migration-script-generators/"
  },
  {
   "title": "DBA Scripts: Patch SQL Server and Check Status",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Patching is the job that never finishes: a new Cumulative Update lands, every instance needs it, and \"are we current?\" needs an answer on demand.",
   "url": "https://sqldba.blog/dba-scripts-patch-sql-server/"
  },
  {
   "title": "DBA Scripts: Performance and Troubleshooting",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Something is slow \u00b7 the investigation You are past the point of guessing.",
   "url": "https://sqldba.blog/dba-scripts-performance-and-troubleshooting/"
  },
  {
   "title": "DBA Scripts: Pre-Install and Post-Install Checks for SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "You are standing up a new SQL Server instance, or you have inherited one and want to know what state it is really in.",
   "url": "https://sqldba.blog/dba-scripts-pre-install-and-post-install-checks/"
  },
  {
   "title": "DBA Scripts: Query and Performance Tuning",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "\"The database is slow\" almost never means the whole database, it means one query, one plan, one statistic that went stale at the wrong moment.",
   "url": "https://sqldba.blog/dba-scripts-query-and-performance-tuning/"
  },
  {
   "title": "DBA Scripts: Remove XE Session",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "This script lists every Extended Events session a DBA created on the instance, running or stopped, and generates the exact STOP and DROP command for each one.",
   "url": "https://sqldba.blog/dba-scripts-remove-xe-session/"
  },
  {
   "title": "DBA Scripts: Run a Full SQL Server Health Check",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Inherited a server, or sure something is wrong but not what?",
   "url": "https://sqldba.blog/dba-scripts-run-a-full-sql-server-health-check/"
  },
  {
   "title": "DBA Scripts: Security",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Security on an inherited SQL Server instance breaks down into four genuinely different questions, and a single \"run a security scan\" checklist tends to blur them together.",
   "url": "https://sqldba.blog/dba-scripts-security/"
  },
  {
   "title": "DBA Scripts: Server and Configuration",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Both pillars here answer one underlying question: before performance, before security, before anything else, what is this SQL Server instance, and how did it come to be configured the way it is.",
   "url": "https://sqldba.blog/dba-scripts-server-and-configuration/"
  },
  {
   "title": "DBA Scripts: Server Inventory",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An unfamiliar server \u00b7 the first pass This is the step everything else is read against.",
   "url": "https://sqldba.blog/dba-scripts-server-inventory/"
  },
  {
   "title": "DBA Scripts: SQL Agent and Jobs",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Agent job that silently stopped running is one of the quietest failure modes in SQL Server.",
   "url": "https://sqldba.blog/dba-scripts-sql-agent-and-jobs/"
  },
  {
   "title": "DBA Scripts: Storage and Capacity",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A SQL Server running out of room fails in several different ways depending on exactly which resource ran out.",
   "url": "https://sqldba.blog/dba-scripts-storage-and-capacity/"
  },
  {
   "title": "DBA Scripts: Uninstall SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Removing an Instance Cleanly, and Knowing What Happened Afterward uninstall-sql.ps1 detects installed instances, confirms the target explicitly, and runs setup.exe /ACTION=Uninstall, with an option to remove data directories afterward.",
   "url": "https://sqldba.blog/dba-scripts-uninstall-sql-server/"
  },
  {
   "title": "DBA Scripts: Uninstall SSMS via PowerShell",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "This PowerShell script removes SQL Server Management Studio (SSMS) from a machine cleanly, including when the normal uninstaller fails.",
   "url": "https://sqldba.blog/dba-scripts-uninstall-ssms-via-powershell/"
  },
  {
   "title": "Deleting Rows in Batches in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A DELETE that removes hundreds of thousands of rows in one go is the one that fills the transaction log, locks the whole table and leaves everything else waiting.",
   "url": "https://sqldba.blog/deleting-rows-in-batches-in-sql-server/"
  },
  {
@@ -896,7 +901,7 @@
  },
  {
   "title": "Enabling TCP Connections in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A remote client cannot connect and the instance is running.",
   "url": "https://sqldba.blog/enabling-tcp-connections-in-sql-server/"
  },
  {
@@ -911,27 +916,27 @@
  },
  {
   "title": "Get Current Date & Time in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "SQL Server has no NOW() or TODAY() function.",
   "url": "https://sqldba.blog/get-current-date-time-in-sql-server/"
  },
  {
   "title": "Get Database File Names and Paths in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "\u26a1 Run the query, then read the growth column first.",
   "url": "https://sqldba.blog/get-database-file-names-and-paths-in-sql-server/"
  },
  {
   "title": "DBA Scripts: Get Last Database Backup Times",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Checking the last backup times is one of the first things worth doing when you sit down at a SQL Server instance, whether it\u2019s one you\u2019ve owned for years or one you inherited an hour ago.",
   "url": "https://sqldba.blog/get-last-database-backup-times-in-sql-server/"
  },
  {
   "title": "Get Last Database Restore Date and Time in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A database holds data nobody expected, a refresh is said to have run last night, or an audit wants to know when production was last overwritten.",
   "url": "https://sqldba.blog/get-last-database-restore-date-and-time-in-sql-server/"
  },
  {
   "title": "GitHub Copilot in SSMS: Setup, and What a DBA Should Let It Do",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "GitHub Copilot has been generally available in SSMS since 22.4.1.",
   "url": "https://sqldba.blog/github-copilot-in-ssms/"
  },
  {
@@ -946,7 +951,7 @@
  },
  {
   "title": "Grant VIEW SERVER STATE in SQL Server",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "VIEW SERVER STATE is the read-only permission behind the DMVs: sessions, requests, waits and plans.",
   "url": "https://sqldba.blog/grant-view-server-state-in-sql-server/"
  },
  {
@@ -976,47 +981,47 @@
  },
  {
   "title": "How to Check Blocking SPIDs in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Blocking is one of the most common causes of performance issues in SQL Server.",
   "url": "https://sqldba.blog/how-to-check-blocking-spids-in-sql-server/"
  },
  {
   "title": "How to Check if Query Store Is Enabled in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A query slowed down after an upgrade, a restore or a plan change, and the first thing you need from Query Store is its history.",
   "url": "https://sqldba.blog/how-to-check-if-query-store-is-enabled-in-sql-server/"
  },
  {
   "title": "How to Check Listening Ports on Windows",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An application cannot connect, and before you look at firewalls, DNS or logins you need one fact: is SQL Server listening on this machine, and on which port?",
   "url": "https://sqldba.blog/how-to-check-listening-ports-on-windows/"
  },
  {
   "title": "How to Check SQL Server Version",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "You need the exact version and build of a SQL Server instance: support is asking for it, a cumulative update is being planned, or an audit wants it in writing.",
   "url": "https://sqldba.blog/how-to-check-sql-server-version/"
  },
  {
   "title": "How to Delete Duplicate Rows in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A table has rows that should exist once and now exist two or three times: a load ran twice, an import fired again, and nothing on the table stopped it.",
   "url": "https://sqldba.blog/how-to-delete-duplicate-rows-in-sql-server/"
  },
  {
   "title": "How to Enable Change Data Capture (CDC) in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Change Data Capture (CDC) allows SQL Server to track inserts, updates, and deletes on selected tables by reading the transaction log and storing changes in system tables.",
   "url": "https://sqldba.blog/how-to-enable-change-data-capture-cdc-in-sql-server/"
  },
  {
   "title": "Dark Mode and Themes in SSMS",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "Dark mode is what DBAs were hoping for in SQL Server Management Studio for a long time.",
   "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
  },
  {
   "title": "How to Get the SQL Server IP Address",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "The IP address and port SQL Server answered on are local_net_address and local_tcp_port in sys.dm_exec_connections.",
   "url": "https://sqldba.blog/how-to-get-the-sql-server-ip-address/"
  },
  {
   "title": "How to Increase Maximum Characters Displayed in SSMS",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "Open Tools \u2192 Options, search for \u201cresults to text\u201d, and raise Maximum number of characters displayed in each column, then open a new query window.",
   "url": "https://sqldba.blog/how-to-increase-maximum-characters-displayed-in-ssms/"
  },
  {
@@ -1031,7 +1036,7 @@
  },
  {
   "title": "How to Open PowerShell as Administrator on Windows",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Running PowerShell as Administrator is required for many system-level tasks such as configuring Windows, installing software, or running administrative scripts.",
   "url": "https://sqldba.blog/how-to-open-powershell-as-administrator-on-windows/"
  },
  {
@@ -1041,7 +1046,7 @@
  },
  {
   "title": "How to Restore a Database in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "You have a.bak and a database to bring back, or a copy to stand up on another server.",
   "url": "https://sqldba.blog/how-to-restore-a-database-in-sql-server/"
  },
  {
@@ -1051,7 +1056,7 @@
  },
  {
   "title": "How to Show Line Numbers in SSMS",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "\u26a1 Tools \u2192 Options, search for \u201cline numbers\u201d, and tick Line numbers.",
   "url": "https://sqldba.blog/how-to-show-line-numbers-in-ssms/"
  },
  {
@@ -1061,7 +1066,7 @@
  },
  {
   "title": "Install and Update SQL Server Management Studio (SSMS)",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "SQL Server Management Studio (SSMS) is the free management tool for SQL Server and Azure SQL.",
   "url": "https://sqldba.blog/install-and-update-sql-server-management-studio-ssms/"
  },
  {
@@ -1116,7 +1121,7 @@
  },
  {
   "title": "Open SSMS as a Different Domain User",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "\u26a1 Shift + right-click SSMS \u2192 Run as different user, or runas /netonly /user:DOMAIN\\user \"path\\to\\Ssms.exe\".",
   "url": "https://sqldba.blog/open-ssms-as-a-different-domain-user/"
  },
  {
@@ -1181,7 +1186,7 @@
  },
  {
   "title": "How to Shrink SQL Server Database Files in Chunks",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "A data file that\u2019s grown far past what the database actually needs, after a one-off bulk load, an archive cleanup, a migration that left behind a much bigger footprint than the data now occupies, eventually needs to come back down.",
   "url": "https://sqldba.blog/shrink-database-files-in-chunks/"
  },
  {
@@ -1306,7 +1311,7 @@
  },
  {
   "title": "Compatibility Levels: What Actually Changes When You Bump It",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "\"Bump the compatibility level after a migration\" is standard advice, and Version Upgrade Readiness already tells you which databases are behind.",
   "url": "https://sqldba.blog/sql-server-compatibility-level-what-actually-changes/"
  },
  {
@@ -1366,7 +1371,7 @@
  },
  {
   "title": "DBCC CHECKDB Found Corruption: What to Actually Do Next",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "DBCC CHECKDB has reported consistency errors, or a query has failed with error 824.",
   "url": "https://sqldba.blog/sql-server-dbcc-checkdb-corruption-found/"
  },
  {
@@ -1376,7 +1381,7 @@
  },
  {
   "title": "SQL Server Default Ports",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Something cannot connect, or the firewall team wants a port number before they will open anything.",
   "url": "https://sqldba.blog/sql-server-default-ports/"
  },
  {
@@ -1391,7 +1396,7 @@
  },
  {
   "title": "SQL Server Edition Change Runbook: Upgrade and Downgrade",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Changing SQL Server edition is two completely different jobs depending on which way you are going.",
   "url": "https://sqldba.blog/sql-server-edition-change-runbook/"
  },
  {
@@ -1411,7 +1416,7 @@
  },
  {
   "title": "SQL Server Error Severities Explained",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "You have an error in front of you and need to know how worried to be.",
   "url": "https://sqldba.blog/sql-server-error-severities-explained/"
  },
  {
@@ -1476,12 +1481,12 @@
  },
  {
   "title": "SQL Server Isolation Levels (and When to Reach for RCSI)",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "SQL Server has 5 isolation levels, and every database starts on READ COMMITTED with locking reads.",
   "url": "https://sqldba.blog/sql-server-isolation-levels-and-read-committed-snapshot-isolation/"
  },
  {
   "title": "Kerberos vs NTLM in SQL Server: Best Practices",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "There are 2 ways in: a linked server failing as NT AUTHORITY\\ANONYMOUS LOGON, and the discovery that an estate everyone assumed was on Kerberos is running on NTLM.",
   "url": "https://sqldba.blog/sql-server-kerberos-vs-ntlm/"
  },
  {
@@ -1551,12 +1556,12 @@
  },
  {
   "title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Migrating a highly available instance is not one job, it is two different jobs that people frequently confuse.",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
  {
   "title": "SQL Server Migration Runbook: Standalone Instance",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Moving a standalone SQL Server instance to new hardware is the most common migration there is, and the one most often done from memory.",
   "url": "https://sqldba.blog/sql-server-migration-runbook-standalone/"
  },
  {
@@ -1581,12 +1586,12 @@
  },
  {
   "title": "Parameter Sniffing in SQL Server: A Measured Example, Not Just the Theory",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Parameter sniffing is SQL Server compiling a plan for the first parameter value it sees, then reusing that plan for every later value.",
   "url": "https://sqldba.blog/sql-server-parameter-sniffing/"
  },
  {
   "title": "A Connection Was Successfully Established, But Then an Error Occurred During Login",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "The connection reached the server\u2019s port and then died before the login was ever read, so the password is not the problem and there will be no 18456 in the error log.",
   "url": "https://sqldba.blog/sql-server-pre-login-handshake-error/"
  },
  {
@@ -1616,7 +1621,7 @@
  },
  {
   "title": "Troubleshoot RESOURCE_SEMAPHORE Waits in SQL Server (Memory Grant Pressure)",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "RESOURCE_SEMAPHORE means a query is waiting for a memory grant: the workspace memory SQL Server reserves for sorts and hashes before the query is allowed to start.",
   "url": "https://sqldba.blog/sql-server-resource-semaphore-wait-troubleshooting/"
  },
  {
@@ -1676,7 +1681,7 @@
  },
  {
   "title": "SSPI Handshake Failed in SQL Server (Error 17806)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "Windows authentication reached SQL Server and Windows refused the account before any login was checked.",
   "url": "https://sqldba.blog/sql-server-sspi-handshake-failed/"
  },
  {
@@ -1696,7 +1701,7 @@
  },
  {
   "title": "SQL Server: The Database Is in Single User Mode (Fix)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "You try to connect to a database and get: Database 'zz_single' is already open and can only have one user at a time.",
   "url": "https://sqldba.blog/sql-server-the-database-is-in-single-user-mode-fix/"
  },
  {
@@ -1721,12 +1726,12 @@
  },
  {
   "title": "SQL Server Version Upgrade Runbook: Side-by-Side and In-Place",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "There are two ways to upgrade a SQL Server version, and the choice is really a choice about what your rollback looks like.",
   "url": "https://sqldba.blog/sql-server-version-upgrade-runbook/"
  },
  {
   "title": "AM_INDBUILD_ALLOCATION and AM_SCHEMAMGR_UNSHARED_CACHE Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two Access Methods waits share this page.",
   "url": "https://sqldba.blog/sql-server-wait-am-waits/"
  },
  {
@@ -1736,7 +1741,7 @@
  },
  {
   "title": "ASYNC_IO_COMPLETION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 ASYNC_IO_COMPLETION is SQL Server waiting for large background I/O that does not go through the buffer pool, most often a backup reading data files, a checkpoint, or file creation.",
   "url": "https://sqldba.blog/sql-server-wait-async-io-completion/"
  },
  {
@@ -1751,7 +1756,7 @@
  },
  {
   "title": "BAD_PAGE_PROCESS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 BAD_PAGE_PROCESS is the background logger that records suspect pages, pacing itself after 823 and 824 errors.",
   "url": "https://sqldba.blog/sql-server-wait-bad-page-process/"
  },
  {
@@ -1771,7 +1776,7 @@
  },
  {
   "title": "BROKER_INIT and Service Broker Startup Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Service Broker has a group of internal waits around startup, shutdown and its endpoints, and this page covers them together.",
   "url": "https://sqldba.blog/sql-server-wait-broker-internal-waits/"
  },
  {
@@ -1826,7 +1831,7 @@
  },
  {
   "title": "ASSEMBLY_LOAD and CLR Assembly Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Four waits cover CLR assemblies loading and CLR tasks starting, and this page covers them together: ASSEMBLY_LOAD: Microsoft describes it as exclusive access to assembly loading.",
   "url": "https://sqldba.blog/sql-server-wait-clr-assembly-waits/"
  },
  {
@@ -1851,7 +1856,7 @@
  },
  {
   "title": "CMEMTHREAD Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 CMEMTHREAD is a task waiting for a thread-safe memory object, because many tasks are allocating from the same one at once.",
   "url": "https://sqldba.blog/sql-server-wait-cmemthread/"
  },
  {
@@ -1876,7 +1881,7 @@
  },
  {
   "title": "CXSYNC_PORT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CXSYNC_PORT is parallel plan threads waiting to open, close or synchronise the exchange ports that pass rows between them.",
   "url": "https://sqldba.blog/sql-server-wait-cxsync-port/"
  },
  {
@@ -1971,17 +1976,17 @@
  },
  {
   "title": "FCB_REPLICA_READ and FCB_REPLICA_WRITE Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two waits synchronise I/O against database snapshot sparse files, and this page covers both.",
   "url": "https://sqldba.blog/sql-server-wait-fcb-replica-waits/"
  },
  {
   "title": "FGCB_ADD_REMOVE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 FGCB_ADD_REMOVE is not a wait type: it is a latch class, and its waits show up as LATCH_EX and LATCH_SH.",
   "url": "https://sqldba.blog/sql-server-wait-fgcb-add-remove/"
  },
  {
   "title": "FFT_NSO_DB_LIST and FFT_RECOVERY Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two FileTable waits share this page.",
   "url": "https://sqldba.blog/sql-server-wait-filetable-waits/"
  },
  {
@@ -1991,7 +1996,7 @@
  },
  {
   "title": "FT_IFTSHC_MUTEX and FT_IFTS_RWLOCK Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two internal full-text waits share this page: FT_IFTSHC_MUTEX: Microsoft describes it as full-text waiting on an FDHost control operation, documented for information only.",
   "url": "https://sqldba.blog/sql-server-wait-ft-internal-waits/"
  },
  {
@@ -2011,7 +2016,7 @@
  },
  {
   "title": "HADR_DATABASE_FLOW_CONTROL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 HADR_DATABASE_FLOW_CONTROL is an Availability Group primary pausing sends for a database because too many messages to a secondary are still unacknowledged.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-database-flow-control/"
  },
  {
@@ -2026,7 +2031,7 @@
  },
  {
   "title": "HADR_ARCONTROLLER and HADR_FILESTREAM_IOMGR Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two small Availability Group internals share this page.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-internal-waits/"
  },
  {
@@ -2036,7 +2041,7 @@
  },
  {
   "title": "HADR_LOGPROGRESS_SYNC Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 HADR_LOGPROGRESS_SYNC is contention on the structure that releases synchronous commits on an Availability Group primary.",
   "url": "https://sqldba.blog/sql-server-wait-hadr-logprogress-sync/"
  },
  {
@@ -2106,7 +2111,7 @@
  },
  {
   "title": "IO_QUEUE_LIMIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 IO_QUEUE_LIMIT is commonly reported as I/O being throttled, most often by Azure SQL Database resource governance.",
   "url": "https://sqldba.blog/sql-server-wait-io-queue-limit/"
  },
  {
@@ -2121,7 +2126,7 @@
  },
  {
   "title": "LATCH_EX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LATCH_EX is a wait for an exclusive latch on an internal structure that is not a data page, and the wait name does not say which structure.",
   "url": "https://sqldba.blog/sql-server-wait-latch-ex/"
  },
  {
@@ -2136,7 +2141,7 @@
  },
  {
   "title": "LATCH_SH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LATCH_SH is a thread waiting to read an internal structure that is not a data page, because another thread holds it exclusively.",
   "url": "https://sqldba.blog/sql-server-wait-latch-sh/"
  },
  {
@@ -2151,17 +2156,17 @@
  },
  {
   "title": "LCK_M_IS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LCK_M_IS is a reader that cannot even mark its intent on a table, because someone holds a table-wide lock that blocks it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-is/"
  },
  {
   "title": "LCK_M_IX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_IX is a writer that cannot mark its intent on a table, because another session holds a table-wide shared or exclusive lock.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-ix/"
  },
  {
   "title": "LCK_M LOW_PRIORITY and ABORT_BLOCKERS Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 The _LOW_PRIORITY and _ABORT_BLOCKERS lock waits come from WAIT_AT_LOW_PRIORITY on online index rebuilds and partition switches.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-low-priority-abort-blockers/"
  },
  {
@@ -2171,7 +2176,7 @@
  },
  {
   "title": "LCK_M_RS_S Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LCK_M_RS_S is a serializable reader waiting to lock a key and the range before it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-rs-s/"
  },
  {
@@ -2181,27 +2186,27 @@
  },
  {
   "title": "LCK_M_RX_X Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_RX_X is a serializable transaction waiting to update or delete a key while also locking the gap before it, so nobody can insert into that range.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-rx-x/"
  },
  {
   "title": "LCK_M_SCH_M Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LCK_M_SCH_M is DDL waiting for a schema modification lock, and while it waits, new queries on the same table queue up behind it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-sch-m/"
  },
  {
   "title": "LCK_M_SCH_S Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_SCH_S means queries cannot even start on a table, because DDL holds or is queued for a schema modification lock on it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-sch-s/"
  },
  {
   "title": "LCK_M_SIX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "LCK_M_SIX is a transaction waiting for a table-wide lock that lets it read the whole table while changing some of it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-six/"
  },
  {
   "title": "LOGBUFFER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LOGBUFFER is a session waiting for space in the log buffer to store a log record, because buffers are not being flushed to disk fast enough.",
   "url": "https://sqldba.blog/sql-server-wait-logbuffer/"
  },
  {
@@ -2216,7 +2221,7 @@
  },
  {
   "title": "LOGMGR_RESERVE_APPEND Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 LOGMGR_RESERVE_APPEND means a transaction log ran out of room: a session needed to write a log record, the log could not grow, and it is waiting to see whether truncation frees space.",
   "url": "https://sqldba.blog/sql-server-wait-logmgr-reserve-append/"
  },
  {
@@ -2226,7 +2231,7 @@
  },
  {
   "title": "LOGPOOL Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "The LOGPOOL_* waits belong to one structure, and this page covers them together: LOGPOOL_CACHESIZE, LOGPOOL_CONSUMER, LOGPOOL_CONSUMERSET, LOGPOOL_FREEPOOLS and LOGPOOL_REPLACEMENTSET.",
   "url": "https://sqldba.blog/sql-server-wait-logpool-waits/"
  },
  {
@@ -2246,12 +2251,12 @@
  },
  {
   "title": "MSQL_XP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 MSQL_XP is SQL Server waiting for an extended stored procedure, external DLL code, to finish.",
   "url": "https://sqldba.blog/sql-server-wait-msql-xp/"
  },
  {
   "title": "OLEDB Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 OLEDB is the time SQL Server spends in calls to its OLE DB provider, for linked servers and also for internal work.",
   "url": "https://sqldba.blog/sql-server-wait-oledb/"
  },
  {
@@ -2276,7 +2281,7 @@
  },
  {
   "title": "PAGEIOLATCH_UP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PAGEIOLATCH_UP is a thread waiting for a page, usually an allocation page, to come in from disk so it can change it.",
   "url": "https://sqldba.blog/sql-server-wait-pageiolatch-up/"
  },
  {
@@ -2296,12 +2301,12 @@
  },
  {
   "title": "PAGELATCH_SH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGELATCH_SH is a thread waiting to read a page that is already in memory, because another thread has it latched for a change.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-sh/"
  },
  {
   "title": "PAGELATCH_UP Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PAGELATCH_UP is a thread waiting to update a page in memory, and that page is usually an allocation page: PFS, GAM or SGAM.",
   "url": "https://sqldba.blog/sql-server-wait-pagelatch-up/"
  },
  {
@@ -2316,7 +2321,7 @@
  },
  {
   "title": "PARALLEL_REDO_FLOW_CONTROL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PARALLEL_REDO_FLOW_CONTROL is the main redo thread on a secondary unable to hand out more log, because the redo workers are not keeping up.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-flow-control/"
  },
  {
@@ -2331,7 +2336,7 @@
  },
  {
   "title": "PARALLEL_REDO_TRAN_TURN Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PARALLEL_REDO_TRAN_TURN is a redo thread on a readable secondary waiting for another redo thread to finish a log record that has to be applied first.",
   "url": "https://sqldba.blog/sql-server-wait-parallel-redo-tran-turn/"
  },
  {
@@ -2351,17 +2356,17 @@
  },
  {
   "title": "PREEMPTIVE_COM Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Are They a Problem? They are the time spent inside external providers.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-com-waits/"
  },
  {
   "title": "PREEMPTIVE_DTC Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 The PREEMPTIVE_DTC_* waits are SQL Server waiting on the Distributed Transaction Coordinator (MSDTC) to begin, enlist in, commit or abort a distributed transaction.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-dtc-waits/"
  },
  {
   "title": "PREEMPTIVE_HADR_LEASE_MECHANISM Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PREEMPTIVE_HADR_LEASE_MECHANISM belongs to the Availability Group lease, the health check between SQL Server and the cluster.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-hadr-lease-mechanism/"
  },
  {
@@ -2371,17 +2376,17 @@
  },
  {
   "title": "PREEMPTIVE_OS Group Lookup Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "These waits are SQL Server asking Windows, and usually a domain controller, which groups an account belongs to.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-ad-lookup-waits/"
  },
  {
   "title": "PREEMPTIVE_OS_AUTHENTICATIONOPS Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PREEMPTIVE_OS_AUTHENTICATIONOPS is SQL Server waiting on Windows for authentication work, which for domain accounts usually means a domain controller.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-authenticationops/"
  },
  {
   "title": "PREEMPTIVE_OS Cluster Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Two preemptive waits track Windows Server Failover Clustering calls, and this page covers both: PREEMPTIVE_OS_CLUSTEROPS: documented as internal use only; it is the generic wait for Windows failover cluster functions.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-cluster-waits/"
  },
  {
@@ -2391,7 +2396,7 @@
  },
  {
   "title": "PREEMPTIVE_OS Crypto Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "The cryptography preemptive waits track Windows crypto calls, and this page covers the family: PREEMPTIVE_OS_BCRYPTIMPORTKEY, CRYPTACQUIRECONTEXT, CRYPTIMPORTKEY, CRYPTOPS, NCRYPTIMPORTKEY, VERIFYSIGNATURE and VERIFYTRUST.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-crypto-waits/"
  },
  {
@@ -2401,7 +2406,7 @@
  },
  {
   "title": "PREEMPTIVE_OS File Operation Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Many PREEMPTIVE_OS_* waits each track one Windows file call, and this page covers them together: PREEMPTIVE_OS_CLOSEHANDLE, COPYFILE, CREATEDIRECTORY, DELETEFILE, FINDFILE, GETCOMPRESSEDFILESIZE, GETFILEATTRIBUTES, GETFILESIZE, GETFINALFILEPATHBYHANDLE, GETLONGPATHNAME...",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-file-waits/"
  },
  {
@@ -2426,7 +2431,7 @@
  },
  {
   "title": "PREEMPTIVE_OS Library Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Three preemptive waits track Windows DLL handling, and this page covers them together: PREEMPTIVE_OS_LOADLIBRARY, the Windows LoadLibrary function; PREEMPTIVE_OS_FREELIBRARY, FreeLibrary; and PREEMPTIVE_OS_LIBRARYOPS, the generic wait for other DLL functions.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-library-waits/"
  },
  {
@@ -2436,17 +2441,17 @@
  },
  {
   "title": "PREEMPTIVE_OS_LOOKUPACCOUNTSID Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PREEMPTIVE_OS_LOOKUPACCOUNTSID is SQL Server asking Windows to turn a SID into an account name, which for domain accounts can mean a round trip to a domain controller.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-lookupaccountsid/"
  },
  {
   "title": "Miscellaneous PREEMPTIVE_OS Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "The remaining single-call preemptive waits do not warrant a page each, so this page covers them together.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-misc-waits/"
  },
  {
   "title": "PREEMPTIVE_OS Network Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 These waits are SQL Server calling Windows networking functions, and the one that matters is PREEMPTIVE_OS_GETADDRINFO: a DNS name lookup.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-network-waits/"
  },
  {
@@ -2456,7 +2461,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_QUERYREGISTRY Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PREEMPTIVE_OS_QUERYREGISTRY is SQL Server reading the Windows registry.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-queryregistry/"
  },
  {
@@ -2466,7 +2471,7 @@
  },
  {
   "title": "PREEMPTIVE_OS Security Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Windows authentication and authorisation go through many security functions, and SQL Server has a preemptive wait for each.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-security-waits/"
  },
  {
@@ -2476,7 +2481,7 @@
  },
  {
   "title": "PREEMPTIVE_OS_WRITEFILEGATHER Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 PREEMPTIVE_OS_WRITEFILEGATHER is SQL Server waiting for Windows to write zeros into new file space, and the operation that grew the file waits with it.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-os-writefilegather/"
  },
  {
@@ -2491,7 +2496,7 @@
  },
  {
   "title": "PREEMPTIVE_XE Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "The PREEMPTIVE_XE_* waits are Extended Events calling outside SQL Server's scheduler, and this page covers the set: PREEMPTIVE_XE_SESSIONCOMMIT, TARGETINIT, TARGETFINALIZE, GETTARGETSTATE, CALLBACKEXECUTE, DISPATCHER, ENGINEINIT and TIMERRUN.",
   "url": "https://sqldba.blog/sql-server-wait-preemptive-xe-waits/"
  },
  {
@@ -2541,7 +2546,7 @@
  },
  {
   "title": "QDS_LOADDB Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 QDS_LOADDB is Query Store loading its data for a database as that database starts, after a restart, failover or recovery.",
   "url": "https://sqldba.blog/sql-server-wait-qds-loaddb/"
  },
  {
@@ -2601,7 +2606,7 @@
  },
  {
   "title": "RESOURCE_GOVERNOR_IDLE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 RESOURCE_GOVERNOR_IDLE is a query being held idle on purpose, because Resource Governor has a hard CPU cap on its pool.",
   "url": "https://sqldba.blog/sql-server-wait-resource-governor-idle/"
  },
  {
@@ -2611,12 +2616,12 @@
  },
  {
   "title": "RESOURCE_SEMAPHORE_QUERY_COMPILE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 RESOURCE_SEMAPHORE_QUERY_COMPILE is a query stuck before execution, waiting for a slot to keep compiling because too many memory-hungry compilations are running at once.",
   "url": "https://sqldba.blog/sql-server-wait-resource-semaphore-query-compile/"
  },
  {
   "title": "RESOURCE_SEMAPHORE_SMALL_QUERY Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 RESOURCE_SEMAPHORE_SMALL_QUERY is a small query waiting for a memory grant, documented for SQL Server 2008 R2 only.",
   "url": "https://sqldba.blog/sql-server-wait-resource-semaphore-small-query/"
  },
  {
@@ -2646,12 +2651,12 @@
  },
  {
   "title": "SLEEP_BPOOL_STEAL and Buffer Pool Memory Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Three sleep waits share one theme, no free memory right now, so pause and try again, and this page covers them together: SLEEP_BPOOL_STEAL: not listed in sys.dm_os_wait_stats at all, so Microsoft documents nothing about it.",
   "url": "https://sqldba.blog/sql-server-wait-sleep-bpool-memory-waits/"
  },
  {
   "title": "SLEEP_DBSTARTUP and Startup Sleep Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Several sleep waits mark phases of instance startup, and this page covers the three most often asked about: SLEEP_DBSTARTUP: Microsoft describes it as occurring during database startup while waiting for all databases to recover.",
   "url": "https://sqldba.blog/sql-server-wait-sleep-startup-waits/"
  },
  {
@@ -2716,7 +2721,7 @@
  },
  {
   "title": "SQLTRACE File Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Four waits cover SQL Trace writing to and reading from trace files, and this page takes them together: SQLTRACE_FILE_BUFFER: synchronization on trace buffers during a file trace, meaning a wait for exclusive access to a trace buffer before writing it to the file.",
   "url": "https://sqldba.blog/sql-server-wait-sqltrace-file-waits/"
  },
  {
@@ -2726,72 +2731,72 @@
  },
  {
   "title": "ASYNC_NETWORK_IO Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "ASYNC_NETWORK_IO appears when SQL Server has finished producing rows and is waiting for the client application to read them from the network buffer.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-async-network-io/"
  },
  {
   "title": "BACKUPIO and BACKUPBUFFER Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "BACKUPIO and BACKUPBUFFER appear when backup operations are waiting on I/O: BACKUPIO: backup I/O, mostly waiting for writes to the backup destination (disk, network share, VDI device, tape) to complete.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-backupio/"
  },
  {
   "title": "CXPACKET and CXCONSUMER Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "CXPACKET and CXCONSUMER appear whenever SQL Server runs a query in parallel.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-cxpacket-cxconsumer/"
  },
  {
   "title": "HADR_SYNC_COMMIT Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "HADR_SYNC_COMMIT appears exclusively on Always On Availability Group primary replicas configured with at least one synchronous commit secondary.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-hadr-sync-commit/"
  },
  {
   "title": "IO_COMPLETION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "IO_COMPLETION covers I/O waits that happen outside the normal buffer pool page path.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-io-completion/"
  },
  {
   "title": "LCK_M_X, LCK_M_S, and LCK_M_U Wait Types in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 An LCK_M_* wait is a session stuck behind a lock another session holds, and one open transaction is usually behind the whole pile-up.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-lock-waits/"
  },
  {
   "title": "PAGEIOLATCH_EX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGEIOLATCH_EX means a session is waiting for a data page to be read from disk into memory so that it can change it.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-pageiolatch-ex/"
  },
  {
   "title": "PAGEIOLATCH_SH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGEIOLATCH_SH appears when a query needs a data page that is not in the buffer pool, so SQL Server must read it from disk.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-pageiolatch-sh/"
  },
  {
   "title": "PAGELATCH_EX Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "PAGELATCH_EX (and its sibling PAGELATCH_UP ) is a latch wait on a page that is already in memory.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-pagelatch-ex-temp-db-contention/"
  },
  {
   "title": "RESOURCE_SEMAPHORE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Queries sit waiting before they even start, CPU is quiet, and RESOURCE_SEMAPHORE is near the top of the waits.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-resource-semaphore/"
  },
  {
   "title": "SOS_SCHEDULER_YIELD Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "SQL Server uses a cooperative scheduling model.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-sos-scheduler-yield/"
  },
  {
   "title": "THREADPOOL Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "THREADPOOL is one of the most serious wait types in SQL Server.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-threadpool/"
  },
  {
   "title": "WRITELOG Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "Every committed transaction in SQL Server must wait for its log records to be written to disk before the commit is acknowledged.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-writelog/"
  },
  {
   "title": "SQL Server Wait Types Library",
-  "lead": "\u23f3 The complete SQL Server Wait Types Library, every wait type explained, with a verdict on whether it is worth investigating or normally just noise.",
+  "lead": "Something on the server is slow and you need to know what it is waiting on.",
   "url": "https://sqldba.blog/sql-server-wait-statistics/"
  },
  {
@@ -2811,7 +2816,7 @@
  },
  {
   "title": "TRACEWRITE Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 TRACEWRITE is the SQL Trace rowset provider, the one Profiler uses, waiting for trace buffers.",
   "url": "https://sqldba.blog/sql-server-wait-tracewrite/"
  },
  {
@@ -2826,7 +2831,7 @@
  },
  {
   "title": "WAIT_ON_SYNC_STATISTICS_REFRESH Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 WAIT_ON_SYNC_STATISTICS_REFRESH is a query stopped before it can compile, waiting for an automatic statistics update to finish.",
   "url": "https://sqldba.blog/sql-server-wait-wait-on-sync-statistics-refresh/"
  },
  {
@@ -2871,7 +2876,7 @@
  },
  {
   "title": "WRITE_COMPLETION Wait Type in SQL Server",
-  "lead": "\u23f3 Part of the SQL Server Wait Types Library, every wait type explained.",
+  "lead": "\u26a1 WRITE_COMPLETION is a thread waiting for a synchronous write, and the most common cause is writing pages into a database snapshot, including the hidden one DBCC CHECKDB creates.",
   "url": "https://sqldba.blog/sql-server-wait-write-completion/"
  },
  {
@@ -2916,7 +2921,7 @@
  },
  {
   "title": "sqlcmd Examples for SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "No SSMS on the box, or SSMS will not connect, and you need to run a query or a script file from a shell right now.",
   "url": "https://sqldba.blog/sqlcmd-examples-for-sql-server/"
  },
  {
@@ -2926,7 +2931,7 @@
  },
  {
   "title": "SSMS Certificate Chain Not Trusted Error (Trust Server Certificate Fix)",
-  "lead": "\ud83d\udea8 Part of the SQL Server Errors series, the exact messages and what actually causes them.",
+  "lead": "You upgraded SSMS, sqlcmd or an application driver, and a connection that worked yesterday now fails with this: A connection was successfully established with the server, but then an error occurred during the login process.",
   "url": "https://sqldba.blog/ssms-certificate-chain-not-trusted-error-trust-server-certificate-fix/"
  },
  {
@@ -2941,12 +2946,12 @@
  },
  {
   "title": "SSMS Query Shortcuts: Run sp_whoisactive on a Hotkey",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "Press Ctrl+1 in a query window and SSMS runs sp_who.",
   "url": "https://sqldba.blog/ssms-query-shortcuts/"
  },
  {
   "title": "SSMS Results Grid: Export to Excel, JSON and Markdown",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "Getting query results out of SSMS used to mean copy, paste into a spreadsheet, then fix the columns the paste mangled.",
   "url": "https://sqldba.blog/ssms-results-grid-export/"
  },
  {
@@ -2981,7 +2986,7 @@
  },
  {
   "title": "Testing Remote Server Port Connectivity with PowerShell",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "An application cannot connect to SQL Server, and before anyone goes near a configuration file there is one question to settle: is the port reachable from this server, or is something in the path blocking it?",
   "url": "https://sqldba.blog/testing-remote-server-port-connectivity-with-powershell/"
  },
  {
@@ -2991,7 +2996,7 @@
  },
  {
   "title": "Troubleshooting Database Mirroring Issues in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Database Mirroring is deprecated, but you will still see it in many production environments.",
   "url": "https://sqldba.blog/troubleshooting-database-mirroring-issues-in-sql-server/"
  },
  {
@@ -3001,17 +3006,17 @@
  },
  {
   "title": "Understanding SQL Server AG Latency (AAG Latency Explained)",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "As a production SQL Server DBA, one of the fastest health checks I run on an Always On Availability Group is a latency check.",
   "url": "https://sqldba.blog/understanding-sql-server-ag-latency-aag-latency-explained/"
  },
  {
   "title": "Understanding WHERE 1=1 and WHERE 1=2 in SQL Queries",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "\u26a1 Neither changes the plan or the speed of a query.",
   "url": "https://sqldba.blog/understanding-where-1-1-and-where-1-2-in-sql/"
  },
  {
   "title": "Use Git in SSMS to Version Control Your DBA Scripts",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "Every DBA has a scripts folder.",
   "url": "https://sqldba.blog/use-git-in-ssms/"
  },
  {
@@ -3031,12 +3036,12 @@
  },
  {
   "title": "What WITH (NOLOCK) Actually Does in SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Almost every SQL Server developer has copied WITH (NOLOCK) onto the end of a query at some point, usually because someone said it \"makes queries faster\" or \"avoids blocking.\" Both of those things are technically true.",
   "url": "https://sqldba.blog/what-with-nolock-actually-does-in-sql-server/"
  },
  {
   "title": "What\u2019s New in SSMS 22 for DBAs",
-  "lead": "\ud83d\udee0\ufe0f Part of the SSMS Complete Guide, installing, configuring and fixing SQL Server Management Studio.",
+  "lead": "SQL Server Management Studio 22 is the current line, it sits on the Visual Studio 2026 shell, and it has been shipping updates roughly monthly.",
   "url": "https://sqldba.blog/whats-new-in-ssms-22-for-dbas/"
  },
  {
@@ -3056,12 +3061,12 @@
  },
  {
   "title": "Windows Server OS Upgrade Runbook for SQL Server",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "Upgrading the operating system underneath SQL Server is usually driven by someone else: a support deadline, a security policy, a hardware refresh.",
   "url": "https://sqldba.blog/windows-server-os-upgrade-runbook-for-sql-server/"
  },
  {
   "title": "Working with SQL Server Database Master Keys",
-  "lead": "\ud83d\udd27 Part of the DBA-Tools Project, copy/paste SQL Server scripts and health checks.",
+  "lead": "SQL Server uses an encryption hierarchy to protect secrets such as credentials, asymmetric keys and certificates.",
   "url": "https://sqldba.blog/working-with-sql-server-database-master-keys/"
  }
 ]

@@ -76,8 +76,8 @@ function Get-FreeGB([string]$path) {
 $latest = @{
     17 = @{ Label = 'SQL Server 2025 CU11'; Build = '17.0.5065.9'; KB = 'KB5129223'; KbUrl = 'https://support.microsoft.com/help/5129223'; Url = ''; FileName = 'SQLServer2025-KB5129223-x64.exe' }
     16 = @{ Label = 'SQL Server 2022 CU28'; Build = '16.0.4325.4'; KB = 'KB5125472'; KbUrl = 'https://support.microsoft.com/help/5125472'; Url = ''; FileName = 'SQLServer2022-KB5125472-x64.exe' }
-    15 = @{ Label = 'SQL Server 2019 CU32 + GDR'; Build = '15.0.4510.2'; KB = 'KB5132745'; KbUrl = 'https://support.microsoft.com/help/5132745'; Url = ''; FileName = 'SQLServer2019-KB5132745-x64.exe' }
-    14 = @{ Label = 'SQL Server 2017 CU31 + GDR'; Build = '14.0.3570.2'; KB = 'KB5132746'; KbUrl = 'https://support.microsoft.com/help/5132746'; Url = ''; FileName = 'SQLServer2017-KB5132746-x64.exe' }
+    15 = @{ Label = 'SQL Server 2019 CU32 + GDR'; Build = '15.0.4520.7'; KB = 'KB5136060'; KbUrl = 'https://support.microsoft.com/help/5136060'; Url = ''; FileName = 'SQLServer2019-KB5136060-x64.exe' }
+    14 = @{ Label = 'SQL Server 2017 CU31 + GDR'; Build = '14.0.3580.5'; KB = 'KB5136062'; KbUrl = 'https://support.microsoft.com/help/5136062'; Url = ''; FileName = 'SQLServer2017-KB5136062-x64.exe' }
 }
 # -- END GENERATED LATEST-CU TABLE ------------------------------------------------
 

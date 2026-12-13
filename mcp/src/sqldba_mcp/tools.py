@@ -312,6 +312,34 @@ def _higher_in_series(build: tuple[int, ...], version: dict) -> tuple[str, dict]
     return candidates[0][1], candidates[0][2]
 
 
+def _on_cu_line(update: dict) -> bool:
+    """True when a security update sits on top of a CU rather than on the baseline.
+
+    The ladder tags both security lines `GDR`: the baseline one (RTM or a service pack plus
+    security fixes only, 16.0.1xxx on 2022) and the one layered on a CU (`CU28 + GDR`,
+    16.0.4xxx). They are different servicing lines. A server takes one or the other, never
+    both, and Microsoft ships a build on each line for every security release.
+    """
+    name = (update.get('name') or '').upper()
+    return 'CU' in name or 'QFE' in name or 'AZURE CONNECT PACK' in name
+
+
+def _missed_on_line(version: dict, build: tuple[int, ...], exact: dict) -> tuple[list[dict], str]:
+    """Updates above this build on the box's OWN servicing line, and what to call that line.
+
+    Counting every `GDR`-tagged build above a baseline-GDR box swept in the whole CU + GDR
+    line, whose build numbers are all higher: 16.0.1220.3, one security release behind, was
+    told it was 21 GDR updates behind. So a security build is only measured against the
+    line it is on. The CU train is unaffected - it has one line.
+    """
+    train = exact['train']
+    missed = data.newer_on_train(version, build, train)
+    if train != 'GDR':
+        return missed, train
+    on_cu = _on_cu_line(exact)
+    return ([u for u in missed if _on_cu_line(u) == on_cu], 'CU + GDR' if on_cu else 'GDR')
+
+
 def _freshness_note() -> str:
     """When this build data was generated, and a warning once it is old.
 
@@ -465,22 +493,30 @@ def check_build(build: str) -> str:
             # vaguely. Only when the build was identified exactly: counting from a build
             # whose train is a guess would put a specific-sounding number on an assumption.
             if exact and exact.get('train'):
-                missed = data.newer_on_train(version, parsed, exact['train'])
+                missed, line = _missed_on_line(version, parsed, exact)
                 if missed:
                     oldest = missed[-1]
                     lines.append('That is **%d %s update(s) behind** on this train, the '
                                  'earliest of which shipped %s.'
-                                 % (len(missed), exact['train'], oldest.get('date')))
+                                 % (len(missed), line, oldest.get('date')))
             if train.get('kb_url'):
                 lines.append('Download: %s (%s)' % (train['kb_url'], train.get('kb')))
 
         # Being current on your train is not the same as being current. See _higher_in_series.
         if higher:
             hlabel, ht = higher
-            why = ('After the final CU, later security fixes ship as GDR on top of it, so '
-                   'a server sitting past the last CU can still be missing them.'
-                   if 'GDR' in hlabel else
-                   'A newer cumulative update has shipped since that build.')
+            # "After the final CU" is only true where the CU train has ended (2019, 2017).
+            # On a version still shipping CUs (2022, 2025) a security build can also sit
+            # above the newest CU until the next CU absorbs it, and the reason must say so.
+            cu_ended = 'final' in ((version.get('latest_cu') or {}).get('name') or '').lower()
+            if 'GDR' not in hlabel:
+                why = 'A newer cumulative update has shipped since that build.'
+            elif cu_ended:
+                why = ('After the final CU, later security fixes ship as GDR on top of it, so '
+                       'a server sitting past the last CU can still be missing them.')
+            else:
+                why = ('A security update (GDR) has shipped on top of the latest CU, so a '
+                       'server on that CU can still be missing it.')
             lines.append('**Higher build on this series:** %s is **%s** (released %s). %s '
                          'Confirm which line you are on before treating this server as '
                          'patched.' % (hlabel, ht['build'], ht.get('date'), why))

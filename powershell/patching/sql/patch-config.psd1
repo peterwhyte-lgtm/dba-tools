@@ -34,37 +34,41 @@
         SQL2016 = @{
             MajorVersion  = 13
             CU            = 'SP3AZ'
-            KB            = 'KB5089270'
-            TargetVersion = '13.0.7085.1'
-            Url           = 'https://download.microsoft.com/download/f9014a03-feca-41c1-bc64-fb801e0e9799/SQLServer2016-KB5089270-x64.exe'
-            FileName      = 'SQLServer2016-KB5089270-x64.exe'
+            KB            = 'KB5102339'
+            TargetVersion = '13.0.7095.1'
+            # July 2026 security update for the SP3 Azure Connect Feature Pack, the final
+            # regular 2016 update (extended support ended 2026-07-14). Direct exe URL not
+            # recorded here; download via https://support.microsoft.com/help/5102339 (or
+            # the Update Catalog) into the patch folder.
+            Url           = ''
+            FileName      = 'SQLServer2016-KB5102339-x64.exe'
         }
 
         SQL2017 = @{
             MajorVersion  = 14
             CU            = 'CU31GDR'
-            KB            = 'KB5132746'
-            TargetVersion = '14.0.3570.2'
+            KB            = 'KB5136062'
+            TargetVersion = '14.0.3580.5'
             # CU31 (14.0.3456.2, KB5016884) is the final 2017 CU; this target is the
-            # November 2026 security update on top of it. KB5050533 (14.0.3490.10) is the
+            # December 2026 security update on top of it. KB5050533 (14.0.3490.10) is the
             # Azure Connect Pack, a separate line, not CU31. Direct exe URL not recorded
-            # here; download via https://support.microsoft.com/help/5132746 (or the
+            # here; download via https://support.microsoft.com/help/5136062 (or the
             # Update Catalog) into the patch folder.
             Url           = ''
-            FileName      = 'SQLServer2017-KB5132746-x64.exe'
+            FileName      = 'SQLServer2017-KB5136062-x64.exe'
         }
 
         SQL2019 = @{
             MajorVersion  = 15
             CU            = 'CU32GDR'
-            KB            = 'KB5132745'
-            TargetVersion = '15.0.4510.2'
+            KB            = 'KB5136060'
+            TargetVersion = '15.0.4520.7'
             # CU32 (15.0.4430.1, KB5054833) is the final 2019 CU; this target is the
-            # November 2026 security update on top of it. Direct exe URL not recorded
-            # here; download via https://support.microsoft.com/help/5132745 (or the
+            # December 2026 security update on top of it. Direct exe URL not recorded
+            # here; download via https://support.microsoft.com/help/5136060 (or the
             # Update Catalog) into the patch folder.
             Url           = ''
-            FileName      = 'SQLServer2019-KB5132745-x64.exe'
+            FileName      = 'SQLServer2019-KB5136060-x64.exe'
         }
 
         SQL2022 = @{

@@ -123,6 +123,33 @@ class TestIdentification(unittest.TestCase):
         out = tools.check_build('16.0.4260.1')
         self.assertNotRegex(out, r'update\(s\) behind')
 
+    def test_a_gdr_box_is_counted_on_its_own_servicing_line(self):
+        """A baseline-GDR box one security release behind is ONE update behind.
+
+        Both security lines carry the train tag GDR, and every CU + GDR build number is
+        higher than every baseline GDR one, so counting by tag alone told the box below it
+        was 21 updates behind. The expected build is read from the ladder, not typed, so a
+        monthly data refresh cannot make this test stale.
+        """
+        version = data.version_for_engine(16)
+        base = [u for u in data.ladder(version)
+                if u.get('train') == 'GDR' and 'CU' not in (u.get('name') or '').upper()]
+        self.assertGreater(len(base), 2)
+        self.assertEqual(base[0]['build'], version['latest_gdr']['build'])
+        out = tools.check_build(base[1]['build'])
+        self.assertIn('**1 GDR update(s) behind**', out)
+        out = tools.check_build(base[2]['build'])
+        self.assertIn('**2 GDR update(s) behind**', out)
+
+    def test_a_cu_gdr_box_is_not_counted_against_the_baseline_gdr_line(self):
+        """Same rule from the other side: CU + GDR builds are counted among themselves."""
+        version = data.version_for_engine(16)
+        line = [u for u in data.ladder(version)
+                if u.get('train') == 'GDR' and 'CU' in (u.get('name') or '').upper()]
+        self.assertGreater(len(line), 1)
+        out = tools.check_build(line[1]['build'])
+        self.assertIn('**1 CU + GDR update(s) behind**', out)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -2005,7 +2005,7 @@
  },
  {
   "question": "How do I know if a query has an implicit conversion problem?",
-  "answer": "Check the execution plan for a yellow warning triangle on the SELECT or scan operator; the tooltip names the conversion. Or run this script, which scans the plan cache directly for the same PlanAffectingConvert warning across every cached plan at once.",
+  "answer": "Check the execution plan for a yellow warning triangle on the SELECT or scan operator; the tooltip names the conversion. How CONVERT_IMPLICIT Turns a Seek Into a Scan walks through reading it in the plan. Or run this script, which scans the plan cache directly for the same PlanAffectingConvert warning across every cached plan at once.",
   "post_title": "DBA Scripts: Get Implicit Conversions",
   "url": "https://sqldba.blog/dba-scripts-get-implicit-conversions/"
  },
@@ -2611,7 +2611,7 @@
  },
  {
   "question": "How does sql_text work for a sleeping session?",
-  "answer": "A sleeping session has no request to read, so the script falls back to most_recent_sql_handle in sys.dm_exec_connections, the last batch the connection sent. It can still be NULL for a system session with no client connection, or when the plan cache has already dropped that text.",
+  "answer": "A sleeping session has no request to read, so the script falls back to most_recent_sql_handle in sys.dm_exec_connections, the last batch the connection sent. It can still be NULL for a system session with no client connection, or when the plan cache has already dropped that text. Get Session Input Buffer reads the last batch from sys.dm_exec_input_buffer for every user session.",
   "post_title": "DBA Scripts: Get Open Transactions",
   "url": "https://sqldba.blog/dba-scripts-get-open-transactions/"
  },
@@ -2665,7 +2665,7 @@
  },
  {
   "question": "Is the uptime the Windows server uptime?",
-  "answer": "No. It is how long SQL Server has been running, from its start time. A service restart resets it while the server stays up.",
+  "answer": "No. It is how long SQL Server has been running, from its start time. A service restart resets it while the server stays up. Check When SQL Server Was Last Restarted covers the start time on its own.",
   "post_title": "DBA Scripts: Get OS and Hardware Info",
   "url": "https://sqldba.blog/dba-scripts-get-os-and-hardware-info/"
  },
@@ -2722,6 +2722,24 @@
   "answer": "The catalog views behind these scripts only show what your login is allowed to see, and the shortfall is silent: no error, just fewer rows. If a permissions audit looks suspiciously clean, check what the account running it can see before you trust the result.",
   "post_title": "DBA Scripts: Get Permissions and Role Membership",
   "url": "https://sqldba.blog/dba-scripts-get-permissions-and-role-membership/"
+ },
+ {
+  "question": "Does a waiting query use any CPU?",
+  "answer": "No. It has not started. It sits in the queue until a grant is given or its wait times out, at which point it fails with error 8645.",
+  "post_title": "DBA Scripts: Get Query Memory Grants",
+  "url": "https://sqldba.blog/dba-scripts-get-query-memory-grants/"
+ },
+ {
+  "question": "Should I kill the queries that are waiting?",
+  "answer": "Rarely. They are the victims. Look at the granted rows holding the memory and decide about those. Killing a waiting query just makes the application send it again.",
+  "post_title": "DBA Scripts: Get Query Memory Grants",
+  "url": "https://sqldba.blog/dba-scripts-get-query-memory-grants/"
+ },
+ {
+  "question": "Why is a query waiting when the server has free memory?",
+  "answer": "A grant comes out of a fixed pool, not out of whatever the machine has free. The pool can be used up by queries that were granted far more than they needed while the operating system still has memory to spare. The semaphore_available_mb column shows the pool, not the machine.",
+  "post_title": "DBA Scripts: Get Query Memory Grants",
+  "url": "https://sqldba.blog/dba-scripts-get-query-memory-grants/"
  },
  {
   "question": "Does 0 rows from Get-MemoryGrantSpills mean memory grants are never a problem here?",
@@ -3145,7 +3163,7 @@
  },
  {
   "question": "How do I find SQL Server database file locations?",
-  "answer": "Querying sys.master_files provides the physical paths for all database files on an instance.",
+  "answer": "Querying sys.master_files provides the physical paths for all database files on an instance. Get Database File Names and Paths in SQL Server is the single query version of this check.",
   "post_title": "DBA Scripts: Get SQL Server Database File Details",
   "url": "https://sqldba.blog/dba-scripts-get-sql-server-database-file-details/"
  },
@@ -4632,12 +4650,6 @@
   "url": "https://sqldba.blog/how-to-back-up-a-database-in-sql-server/"
  },
  {
-  "question": "Can SQL Server Express compress backups?",
-  "answer": "No. Microsoft lists backup compression for Enterprise, Standard and Developer editions. Any edition can restore a compressed backup.",
-  "post_title": "How to Back Up a Database in SQL Server",
-  "url": "https://sqldba.blog/how-to-back-up-a-database-in-sql-server/"
- },
- {
   "question": "Does a full backup truncate the transaction log?",
   "answer": "No. In the FULL recovery model only a log backup lets the log be reused. If the log keeps growing, SQL Server Recovery Models Explained covers why.",
   "post_title": "How to Back Up a Database in SQL Server",
@@ -4652,12 +4664,6 @@
  {
   "question": "Should I encrypt backups?",
   "answer": "If the files leave the server, yes. It needs a certificate, and that certificate must be backed up too. See Backing Up a SQL Server Database with Encryption.",
-  "post_title": "How to Back Up a Database in SQL Server",
-  "url": "https://sqldba.blog/how-to-back-up-a-database-in-sql-server/"
- },
- {
-  "question": "What is a copy-only backup, and when do I need one?",
-  "answer": "A full backup that does not become the base for later differential backups, so your backup schedule carries on exactly as it was. Use COPY_ONLY for any one-off backup on a server that already has a schedule: refreshing a test copy, a safety net before a risky change, or a file to hand to a developer. More in Copy-Only Backups.",
   "post_title": "How to Back Up a Database in SQL Server",
   "url": "https://sqldba.blog/how-to-back-up-a-database-in-sql-server/"
  },
@@ -6463,7 +6469,7 @@
  },
  {
   "question": "Which statements raise 5030, and what do the states mean?",
-  "answer": "With one other session sitting in the database, ALTER DATABASE... MODIFY NAME raises 5030 with State 2 and ALTER DATABASE... COLLATE raises it with State 5, each after waiting about 20 seconds for the lock. SET SINGLE_USER does not raise it: without a termination clause it waits for the other session to leave, and WITH NO_WAIT fails with Msg 5070 instead. DROP DATABASE with a session inside fails with Msg 3702. Same cause every time, different message.",
+  "answer": "With one other session sitting in the database, ALTER DATABASE... MODIFY NAME raises 5030 with State 2 and ALTER DATABASE... COLLATE raises it with State 5, each after waiting about 20 seconds for the lock. SET SINGLE_USER does not raise it: without a termination clause it waits for the other session to leave, and WITH NO_WAIT fails with Msg 5070 instead. DROP DATABASE with a session inside fails with Msg 3702. SET ENABLE_BROKER waits with no error as well, covered in ALTER DATABASE SET ENABLE_BROKER Taking a Long Time. Same cause every time, different message.",
   "post_title": "The Database Could Not Be Exclusively Locked to Perform the Operation (Error 5030)",
   "url": "https://sqldba.blog/sql-server-database-could-not-be-exclusively-locked-5030/"
  },
@@ -8233,7 +8239,7 @@
  },
  {
   "question": "Is \u201cCannot generate SSPI context\u201d the same problem?",
-  "answer": "No. That one fails on the client before the server judges anything, so the error log has no 17806 for it. On the lab machine, which has no domain, connecting with Windows authentication by IP address gave it every time: tcp:127.0.0.1 failed with The message supplied for verification is out of sequence and the machine\u2019s own IP with No credentials are available in the security package, each followed by Cannot generate SSPI context, and neither wrote a line to the error log. The host name connected with NTLM. Connect by name, then work through the MS Docs guide. SSMS 22 words the same attempt differently: by 127.0.0.1 it reported The target principal name is incorrect. Cannot generate SSPI context.",
+  "answer": "No. That one fails on the client before the server judges anything, so the error log has no 17806 for it. Here, on a machine with no domain, connecting with Windows authentication by IP address gave it every time: tcp:127.0.0.1 failed with The message supplied for verification is out of sequence and the machine\u2019s own IP with No credentials are available in the security package, each followed by Cannot generate SSPI context, and neither wrote a line to the error log. The host name connected with NTLM. Connect by name, then work through the MS Docs guide. SSMS 22 words the same attempt differently: by 127.0.0.1 it reported The target principal name is incorrect. Cannot generate SSPI context.",
   "post_title": "SSPI Handshake Failed in SQL Server (Error 17806)",
   "url": "https://sqldba.blog/sql-server-sspi-handshake-failed/"
  },
@@ -8548,6 +8554,12 @@
   "answer": "Lock requests on an object queue in order. A new query needs a schema stability lock, which is compatible with the locks already granted but not with the SCH-M request waiting ahead of it, so it queues behind the DDL. Those queued queries show up as LCK_M_SCH_S.",
   "post_title": "LCK_M_SCH_M Wait Type in SQL Server",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-sch-m/"
+ },
+ {
+  "question": "Does NOLOCK avoid LCK_M_SCH_S?",
+  "answer": "No. A NOLOCK query skips shared row and page locks, but it still takes a Sch-S lock on the table, so it queues behind DDL with everything else. What WITH (NOLOCK) Actually Does covers the rest of what the hint changes.",
+  "post_title": "LCK_M_SCH_S Wait Type in SQL Server",
+  "url": "https://sqldba.blog/sql-server-wait-lck-m-sch-s/"
  },
  {
   "question": "Does read committed snapshot or snapshot isolation avoid LCK_M_SCH_S?",
