@@ -34,7 +34,6 @@ WHERE log_date >= DATEADD(HOUR, -24, GETDATE())
   AND log_text NOT LIKE '%Database backed up%'
   AND log_text NOT LIKE '%I/O was resumed on database%'
   AND log_text NOT LIKE '%I/O is frozen on database%'
-  AND log_text NOT LIKE '%CHECKDB%'
 ORDER BY log_date DESC;
 
 DROP TABLE #error_log;
