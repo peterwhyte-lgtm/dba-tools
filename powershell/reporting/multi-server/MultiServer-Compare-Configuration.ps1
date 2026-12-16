@@ -47,7 +47,10 @@ SELECT
     name                                                AS setting_name,
     CAST(value_in_use AS NVARCHAR(100))                 AS running_value,
     CAST(value       AS NVARCHAR(100))                  AS configured_value,
-    CASE WHEN value <> value_in_use THEN 'PENDING_RESTART' ELSE 'OK' END AS restart_state
+    /* min server memory set to 0 always reports 16 in use: the default, not a pending change */
+    CASE WHEN value <> value_in_use
+          AND NOT (name = N'min server memory (MB)' AND CAST(value AS BIGINT) = 0)
+         THEN 'PENDING_RESTART' ELSE 'OK' END AS restart_state
 FROM sys.configurations
 ORDER BY name;
 "@
