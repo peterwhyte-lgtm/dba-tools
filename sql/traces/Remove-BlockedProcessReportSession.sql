@@ -37,7 +37,9 @@ DECLARE @Pending NVARCHAR(1000) = N'';
 SELECT @Pending = @Pending + name + N'; '
 FROM sys.configurations
 WHERE CAST(value AS BIGINT) <> CAST(value_in_use AS BIGINT)
-  AND is_dynamic = 1;
+  AND is_dynamic = 1
+  /* min server memory set to 0 always reports 16 in use: the default, not a pending change */
+  AND NOT (name = N'min server memory (MB)' AND CAST(value AS BIGINT) = 0);
 
 IF @Pending <> N''
 BEGIN
