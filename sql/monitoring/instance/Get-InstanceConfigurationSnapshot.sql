@@ -17,6 +17,9 @@ SELECT
     minimum,
     maximum,
     description,
-    CASE WHEN value <> value_in_use THEN 1 ELSE 0 END AS pending_restart
+    /* min server memory set to 0 always reports 16 in use: the default, not a pending change */
+    CASE WHEN value <> value_in_use
+          AND NOT (name = N'min server memory (MB)' AND CAST(value AS BIGINT) = 0)
+         THEN 1 ELSE 0 END AS pending_restart
 FROM sys.configurations
 ORDER BY name;
