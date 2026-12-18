@@ -20,8 +20,8 @@ Also delete data and log directories after uninstall. Prompts for each path.
 Show what would run without executing.
 
 .EXAMPLE
-.\admin\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe
-.\admin\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe -InstanceName SQL2022 -RemoveDataDirs
+.\powershell\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe
+.\powershell\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe -InstanceName SQL2022 -RemoveDataDirs
 
 .NOTES
 RiskLevel   : HIGH IMPACT - removes a SQL Server instance and can delete its data directories
@@ -159,6 +159,11 @@ if ($RemoveDataDirs -and $dataDirs.Count -gt 0) {
     Write-DbaLog 'Removing data directories...' 'Yellow'
     foreach ($dir in $dataDirs) {
         if (Test-Path $dir) {
+            $removeAnswer = Read-Host "Delete data directory '$dir'? (y/N)"
+            if ($removeAnswer -notmatch '^(?i:y|yes)$') {
+                Write-DbaLog "  Skipped: $dir" 'Yellow'
+                continue
+            }
             try {
                 Remove-Item -Path $dir -Recurse -Force
                 Write-DbaLog "  Removed: $dir" 'Green'
