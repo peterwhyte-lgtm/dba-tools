@@ -21,16 +21,16 @@ DECLARE @physical_memory_mb       BIGINT  = (SELECT physical_memory_kb / 1024 FR
 DECLARE @recommended_max_mem      BIGINT  = @physical_memory_mb - CASE WHEN @physical_memory_mb > 16384 THEN 4096 WHEN @physical_memory_mb > 4096 THEN 2048 ELSE 1024 END;
 DECLARE @recommended_maxdop       INT     = CASE WHEN @cpu_count <= 8 THEN @cpu_count ELSE 8 END;
 DECLARE @sa_enabled               INT     = (SELECT CAST(is_disabled AS INT) FROM sys.server_principals WHERE name = 'sa');
-DECLARE @db_without_backup_7d     INT     = (SELECT COUNT(*) FROM sys.databases d WHERE d.name NOT IN ('master','model','msdb','tempdb') AND d.state = 0 AND NOT EXISTS (SELECT 1 FROM msdb.dbo.backupset bs WHERE bs.database_name = d.name AND bs.type = 'D' AND bs.backup_finish_date >= DATEADD(DAY, -7, GETDATE())));
-DECLARE @db_without_checkdb_7d    INT     = (SELECT COUNT(*) FROM sys.databases d WHERE d.name NOT IN ('master','model','tempdb') AND d.state = 0 AND NOT EXISTS (SELECT 1 FROM msdb.dbo.suspect_pages WHERE 1=0) AND DATABASEPROPERTYEX(d.name, 'LastGoodCheckDbTime') < DATEADD(DAY, -7, GETDATE()));
+DECLARE @db_without_backup_7d     INT     = (SELECT COUNT(*) FROM sys.databases d WHERE d.database_id <> 2 AND d.state = 0 AND NOT EXISTS (SELECT 1 FROM msdb.dbo.backupset bs WHERE bs.database_name = d.name AND bs.type = 'D' AND bs.backup_finish_date >= DATEADD(DAY, -7, GETDATE())));
+DECLARE @db_without_checkdb_7d    INT     = (SELECT COUNT(*) FROM sys.databases d WHERE d.database_id <> 2 AND d.state = 0 AND NOT EXISTS (SELECT 1 FROM msdb.dbo.suspect_pages WHERE 1=0) AND DATABASEPROPERTYEX(d.name, 'LastGoodCheckDbTime') < DATEADD(DAY, -7, GETDATE()));
 DECLARE @autoshrink_count         INT     = (SELECT COUNT(*) FROM sys.databases WHERE is_auto_shrink_on = 1 AND name NOT IN ('master','model','msdb','tempdb'));
 DECLARE @autoclose_count          INT     = (SELECT COUNT(*) FROM sys.databases WHERE is_auto_close_on = 1 AND name NOT IN ('master','model','msdb','tempdb'));
 DECLARE @pct_growth_db_count      INT     = (SELECT COUNT(DISTINCT database_id) FROM sys.master_files WHERE is_percent_growth = 1 AND type = 0 AND database_id > 4);
-DECLARE @non_checksum_db_count    INT     = (SELECT COUNT(*) FROM sys.databases WHERE page_verify_option_desc <> 'CHECKSUM' AND name NOT IN ('master','model','msdb','tempdb') AND state = 0);
+DECLARE @non_checksum_db_count    INT     = (SELECT COUNT(*) FROM sys.databases WHERE page_verify_option_desc <> 'CHECKSUM' AND database_id <> 2 AND state = 0);
 DECLARE @offline_db_count         INT     = (SELECT COUNT(*) FROM sys.databases WHERE state <> 0 AND name NOT IN ('master','model','msdb','tempdb'));
 DECLARE @compat_behind_count      INT     = (SELECT COUNT(*) FROM sys.databases d WHERE d.state = 0 AND d.name NOT IN ('master','model','msdb','tempdb') AND d.compatibility_level < (SELECT CASE CAST(SERVERPROPERTY('ProductMajorVersion') AS INT) WHEN 17 THEN 170 WHEN 16 THEN 160 WHEN 15 THEN 150 WHEN 14 THEN 140 WHEN 13 THEN 130 WHEN 12 THEN 120 WHEN 11 THEN 110 ELSE NULL END)); -- ELSE NULL: unknown newer version counts 0 behind rather than flagging every database
 DECLARE @linked_server_count      INT     = (SELECT COUNT(*) FROM sys.servers WHERE is_linked = 1);
-DECLARE @user_db_count            INT     = (SELECT COUNT(*) FROM sys.databases WHERE name NOT IN ('master','model','msdb','tempdb') AND state = 0);
+DECLARE @user_db_count            INT     = (SELECT COUNT(*) FROM sys.databases WHERE database_id <> 2 AND state = 0);
 
 SELECT
     sort_order,

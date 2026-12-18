@@ -66,7 +66,7 @@ LEFT JOIN FullBackup AS fb
 LEFT JOIN LogBackup AS lb
     ON lb.database_name = d.name
 WHERE d.state_desc = 'ONLINE'
-  AND d.database_id > 4
+  AND d.database_id <> 2
 GROUP BY
     d.name,
     d.recovery_model_desc,

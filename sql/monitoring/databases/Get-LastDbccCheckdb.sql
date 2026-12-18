@@ -32,5 +32,5 @@ CROSS APPLY (
         CAST(DATABASEPROPERTYEX(d.name, 'LastGoodCheckDbTime') AS DATETIME),
         '19000101') AS last_good_checkdb
 ) AS x
-WHERE d.database_id > 4
+WHERE d.database_id <> 2
 ORDER BY last_good_checkdb ASC;
