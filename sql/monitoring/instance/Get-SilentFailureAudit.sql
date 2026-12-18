@@ -141,6 +141,7 @@ SELECT 'CRITICAL', 'Backups', d.name,
 FROM sys.databases d
 WHERE d.recovery_model_desc IN (N'FULL', N'BULK_LOGGED')
   AND d.database_id <> 2
+  AND d.name <> N'model'   -- model is FULL by default as a template; nobody log-backs it up
   AND d.state_desc = N'ONLINE'
   /* is_copy_only = 0 is load-bearing: a copy-only log backup does not truncate the log, so
      one taken once, ever, would satisfy this NOT EXISTS and delete the finding entirely. */
