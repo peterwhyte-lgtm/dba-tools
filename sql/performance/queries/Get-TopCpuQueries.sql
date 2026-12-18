@@ -13,7 +13,7 @@ SET NOCOUNT ON;
 SELECT TOP (20)
     DB_NAME(st.dbid) AS database_name,
     OBJECT_NAME(st.objectid, st.dbid) AS object_name,
-    qs.query_hash,
+    CONVERT(VARCHAR(18), qs.query_hash, 1) AS query_hash,   -- binary(8) as 0x text, so CSV and the web UI show the hash
     qs.execution_count,
     qs.total_worker_time / 1000 AS total_cpu_ms,
     qs.total_worker_time / NULLIF(qs.execution_count, 0) / 1000 AS avg_cpu_ms,
