@@ -105,9 +105,9 @@ combined AS (
             THEN 'CRITICAL - ' + CAST(lg.chain_gaps AS VARCHAR) +
                  ' gap(s) in log chain since last full; PITR impossible for those windows (gap starts ' +
                  CONVERT(VARCHAR(20), lg.first_gap_at, 120) + ')'
-            WHEN d.recovery_model_desc = 'FULL' AND ll.last_log_backup_finish IS NULL
+            WHEN d.recovery_model_desc = 'FULL' AND d.name <> N'model' AND ll.last_log_backup_finish IS NULL
             THEN 'WARN - FULL recovery model but no log backups since last full'
-            WHEN d.recovery_model_desc = 'FULL'
+            WHEN d.recovery_model_desc = 'FULL' AND d.name <> N'model'
                  AND DATEDIFF(MINUTE, ll.last_log_backup_finish, GETDATE()) > 60
             THEN 'WARN - last log backup is ' +
                  CAST(DATEDIFF(MINUTE, ll.last_log_backup_finish, GETDATE()) AS VARCHAR) +
