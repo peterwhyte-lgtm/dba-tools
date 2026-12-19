@@ -73,7 +73,7 @@ FROM (
     SELECT 4, 'Backup', 'All databases have recent full backup', 'CRITICAL',
         CASE WHEN @db_without_backup_7d > 0 THEN 'FAIL' ELSE 'PASS' END,
         CASE WHEN @db_without_backup_7d > 0 THEN CAST(@db_without_backup_7d AS VARCHAR) + ' database(s) have no full backup in the last 7 days - see Get-BackupCoverage.sql'
-             ELSE 'All ' + CAST(@user_db_count AS VARCHAR) + ' user database(s) have a full backup within 7 days' END,
+             ELSE 'All ' + CAST(@user_db_count AS VARCHAR) + ' databases (tempdb aside) have a full backup within 7 days' END,
         CASE WHEN @db_without_backup_7d > 0 THEN 'Run Get-BackupCoverage.sql to identify affected databases; ensure backup jobs are scheduled and running' ELSE 'No action required' END
 
     UNION ALL
