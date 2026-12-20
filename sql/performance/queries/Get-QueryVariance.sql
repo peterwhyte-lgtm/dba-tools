@@ -27,7 +27,7 @@ SELECT TOP 30
     qs.min_worker_time / 1000 AS min_cpu_ms,
     DB_NAME(COALESCE(qt.dbid, pa.dbid)) AS database_name,
     OBJECT_NAME(qt.objectid, qt.dbid) AS object_name,
-    qs.query_hash,
+    CONVERT(VARCHAR(18), qs.query_hash, 1) AS query_hash,
     LEFT(LTRIM(qt.text), 200) AS query_snippet,
     qs.creation_time AS plan_cached_at
 FROM sys.dm_exec_query_stats qs

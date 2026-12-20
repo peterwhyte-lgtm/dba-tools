@@ -42,8 +42,10 @@ SELECT
     io.total_bytes_read / 1024 / 1024 AS total_mb_read,
     io.total_bytes_written / 1024 / 1024 AS total_mb_written,
     io.total_read_stall_ms,
+    CAST(1.0 * io.total_read_stall_ms / NULLIF(io.total_reads, 0) AS DECIMAL(10,2)) AS read_latency_ms,
     CAST(100.0 * io.total_read_stall_ms / NULLIF(t.grand_total_read_stall_ms, 0) AS DECIMAL(6,2)) AS pct_total_read_stall,
     io.total_write_stall_ms,
+    CAST(1.0 * io.total_write_stall_ms / NULLIF(io.total_writes, 0) AS DECIMAL(10,2)) AS write_latency_ms,
     CAST(100.0 * io.total_write_stall_ms / NULLIF(t.grand_total_write_stall_ms, 0) AS DECIMAL(6,2)) AS pct_total_write_stall
 FROM io_stats io
 CROSS JOIN totals t
