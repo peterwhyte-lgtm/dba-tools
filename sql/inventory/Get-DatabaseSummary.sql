@@ -80,7 +80,7 @@ SELECT
                    ELSE CAST(CAST((s.data_mb - du.used_mb) / 1024 AS DECIMAL(18,1)) AS VARCHAR(20)) + ' GB' END
               + ' (' + CAST(CAST(100 * (s.data_mb - du.used_mb) / s.data_mb AS DECIMAL(5,0)) AS VARCHAR(10)) + '%)'
     END AS data_free,
-    CASE WHEN lu.log_used_pct IS NULL THEN 'n/a' ELSE CAST(lu.log_used_pct AS VARCHAR(10)) + '%' END AS log_used,
+    CASE WHEN lu.log_used_pct IS NULL OR d.state_desc <> 'ONLINE' THEN 'n/a' ELSE CAST(lu.log_used_pct AS VARCHAR(10)) + '%' END AS log_used,
     CASE WHEN x.full_applies = 0 THEN 'n/a'
          WHEN b.last_full IS NULL THEN 'NO BACKUP'
          WHEN x.full_hours < 48 THEN CAST(x.full_hours AS VARCHAR(10)) + 'h ago'
@@ -91,12 +91,12 @@ SELECT
          WHEN x.log_hours < 48 THEN CAST(x.log_hours AS VARCHAR(10)) + 'h ago'
          ELSE CAST(x.log_hours / 24 AS VARCHAR(10)) + 'd ago'
     END AS last_log_backup,
-    CASE WHEN d.database_id = 2 OR x.last_checkdb IS NULL THEN 'n/a'
+    CASE WHEN d.database_id = 2 OR x.last_checkdb IS NULL OR d.state_desc <> 'ONLINE' THEN 'n/a'
          WHEN x.last_checkdb < '1901-01-01' THEN 'NEVER'
          WHEN x.checkdb_days < 2 THEN CAST(DATEDIFF(HOUR, x.last_checkdb, GETDATE()) AS VARCHAR(10)) + 'h ago'
          ELSE CAST(x.checkdb_days AS VARCHAR(10)) + 'd ago'
     END AS last_checkdb,
-    ISNULL(ag.ag_name + ' (' + ag.role_desc + ')', '') AS availability_group,
+    ISNULL(ag.ag_name + ' (' + ag.role_desc + ')', 'none') AS availability_group,
     CASE WHEN d.database_id IN (1, 2) THEN 'n/a' WHEN d.is_query_store_on = 1 THEN 'ON' ELSE 'off' END AS query_store,
     CASE d.is_encrypted WHEN 1 THEN 'ON' ELSE 'off' END AS tde,
     CASE d.is_read_committed_snapshot_on WHEN 1 THEN 'ON' ELSE 'off' END AS rcsi,
