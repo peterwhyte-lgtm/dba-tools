@@ -45,7 +45,7 @@ LEFT JOIN sys.dm_database_encryption_keys dek
 LEFT JOIN msdb.dbo.backupset bs
     ON bs.database_name = d.name
    AND bs.backup_finish_date >= DATEADD(DAY, -30, GETDATE())
-WHERE d.database_id > 4
+WHERE d.database_id <> 2
   AND d.state_desc = 'ONLINE'
 GROUP BY
     d.name,

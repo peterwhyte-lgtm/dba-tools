@@ -20,7 +20,7 @@ last_full AS (
         MAX(bs.backup_set_id) AS backup_set_id
     FROM msdb.dbo.backupset AS bs
     WHERE bs.type = 'D'
-      AND bs.database_name NOT IN ('master','model','msdb','tempdb')
+      AND bs.database_name NOT IN ('tempdb')
     GROUP BY bs.database_name
 ),
 full_details AS (
@@ -75,7 +75,7 @@ last_log AS (
         MAX(bs.last_lsn) AS last_log_lsn
     FROM msdb.dbo.backupset AS bs
     WHERE bs.type = 'L'
-      AND bs.database_name NOT IN ('master','model','msdb','tempdb')
+      AND bs.database_name NOT IN ('tempdb')
     GROUP BY bs.database_name
 ),
 -- Combine everything before ordering (avoids alias-in-UNION ORDER BY restriction)
@@ -105,9 +105,9 @@ combined AS (
             THEN 'CRITICAL - ' + CAST(lg.chain_gaps AS VARCHAR) +
                  ' gap(s) in log chain since last full; PITR impossible for those windows (gap starts ' +
                  CONVERT(VARCHAR(20), lg.first_gap_at, 120) + ')'
-            WHEN d.recovery_model_desc = 'FULL' AND ll.last_log_backup_finish IS NULL
+            WHEN d.recovery_model_desc = 'FULL' AND d.name <> N'model' AND ll.last_log_backup_finish IS NULL
             THEN 'WARN - FULL recovery model but no log backups since last full'
-            WHEN d.recovery_model_desc = 'FULL'
+            WHEN d.recovery_model_desc = 'FULL' AND d.name <> N'model'
                  AND DATEDIFF(MINUTE, ll.last_log_backup_finish, GETDATE()) > 60
             THEN 'WARN - last log backup is ' +
                  CAST(DATEDIFF(MINUTE, ll.last_log_backup_finish, GETDATE()) AS VARCHAR) +
@@ -138,7 +138,7 @@ combined AS (
         END,
         NULL
     FROM sys.databases AS d
-    WHERE d.database_id > 4
+    WHERE d.database_id <> 2
       AND d.source_database_id IS NULL -- a database snapshot cannot be backed up
       AND d.name NOT IN (SELECT database_name FROM full_details)
 )

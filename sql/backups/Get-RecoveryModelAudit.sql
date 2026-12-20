@@ -44,9 +44,9 @@ SELECT
         -- FULL / BULK_LOGGED: the log only truncates when a log backup runs.
         WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND fb.last_full_backup IS NULL
             THEN 'CRITICAL: no full backup, log backup chain cannot start'
-        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND lb.last_log_backup IS NULL
+        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND d.name <> N'model' AND lb.last_log_backup IS NULL
             THEN 'CRITICAL: ' + d.recovery_model_desc + ' recovery with no log backups, log will grow until the disk fills'
-        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED')
+        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND d.name <> N'model'
              AND DATEDIFF(HOUR, lb.last_log_backup, GETDATE()) > @LogBackupStaleHours
             THEN 'WARNING: log backups are stale (>' + CAST(@LogBackupStaleHours AS VARCHAR(10)) + 'h)'
         WHEN fb.last_full_backup IS NULL
@@ -66,7 +66,7 @@ LEFT JOIN FullBackup AS fb
 LEFT JOIN LogBackup AS lb
     ON lb.database_name = d.name
 WHERE d.state_desc = 'ONLINE'
-  AND d.database_id > 4
+  AND d.database_id <> 2
 GROUP BY
     d.name,
     d.recovery_model_desc,
@@ -74,7 +74,7 @@ GROUP BY
     lb.last_log_backup
 ORDER BY
     CASE
-        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND lb.last_log_backup IS NULL THEN 0
+        WHEN d.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND d.name <> N'model' AND lb.last_log_backup IS NULL THEN 0
         WHEN fb.last_full_backup IS NULL THEN 1
         ELSE 2
     END,

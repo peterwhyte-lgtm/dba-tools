@@ -48,7 +48,7 @@ coverage AS (
     LEFT JOIN latest_backups AS lb
         ON d.name = lb.database_name
        AND lb.rn  = 1
-    WHERE d.database_id > 4
+    WHERE d.database_id <> 2
       AND d.state_desc = 'ONLINE'
     GROUP BY d.name, d.recovery_model_desc
 ),
@@ -58,9 +58,9 @@ ranked AS (
     SELECT c.*,
         CASE
             WHEN c.last_full_backup IS NULL                             THEN 1
-            WHEN c.recovery_model_desc IN ('FULL', 'BULK_LOGGED')
+            WHEN c.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND c.database_name <> N'model'
              AND c.last_log_backup IS NULL                              THEN 2
-            WHEN c.recovery_model_desc IN ('FULL', 'BULK_LOGGED')
+            WHEN c.recovery_model_desc IN ('FULL', 'BULK_LOGGED') AND c.database_name <> N'model'
              AND c.log_backup_age_hours > @LogBackupStaleHours          THEN 3
             WHEN c.full_backup_age_hours > @FullBackupStaleHours        THEN 4
             ELSE 5

@@ -89,7 +89,7 @@ SELECT 'CRITICAL', 'Integrity', d.name,
        N'ALTER DATABASE ' + QUOTENAME(d.name) + N' SET PAGE_VERIFY CHECKSUM;'
 FROM sys.databases d
 WHERE d.page_verify_option <> 2
-  AND d.database_id > 4
+  AND d.database_id <> 2
   AND d.state_desc = N'ONLINE';
 
 -- Auto-shrink: fragments indexes continuously, and reports nothing.
@@ -140,7 +140,8 @@ SELECT 'CRITICAL', 'Backups', d.name,
        N'Take a log backup and schedule them, or switch the database to SIMPLE if point-in-time recovery is not required.'
 FROM sys.databases d
 WHERE d.recovery_model_desc IN (N'FULL', N'BULK_LOGGED')
-  AND d.database_id > 4
+  AND d.database_id <> 2
+  AND d.name <> N'model'   -- model is FULL by default as a template; nobody log-backs it up
   AND d.state_desc = N'ONLINE'
   /* is_copy_only = 0 is load-bearing: a copy-only log backup does not truncate the log, so
      one taken once, ever, would satisfy this NOT EXISTS and delete the finding entirely. */
@@ -267,7 +268,7 @@ DECLARE @lkg  datetime;
 
 DECLARE dbcc_cur CURSOR LOCAL FAST_FORWARD FOR
     SELECT name FROM sys.databases
-    WHERE database_id > 4 AND state_desc = N'ONLINE'
+    WHERE database_id <> 2 AND state_desc = N'ONLINE'
     ORDER BY name;
 
 OPEN dbcc_cur;
