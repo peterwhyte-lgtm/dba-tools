@@ -91,7 +91,7 @@ Run directly in SSMS / Azure Data Studio, or via `.\run.ps1 <ScriptName>`.
 |--------|---------|
 | `Get-DatabaseInventory` | Inventory user databases for migration readiness: compatibility level, recovery model, state. |
 | `Get-DatabaseSnapshotInventory` | Every database snapshot with its source, age and the real size of its sparse file on disk. |
-| `Get-DatabaseSummary` | One row per database: state, recovery model, log reuse wait, file sizes, backup currency |
+| `Get-DatabaseSummary` | One row per database: issues, size, last backups and the settings worth a glance. |
 | `Get-JobInventory` | Inventory SQL Agent jobs with owner for migration dependency checks. |
 | `Get-LinkedServerAndJobInventory` | Inventory logins, linked servers, and SQL Agent jobs for pre-migration reviews. |
 | `Get-LinkedServerInventory` | Inventory linked servers for migration and connectivity dependency mapping. |

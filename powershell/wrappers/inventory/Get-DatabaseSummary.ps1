@@ -6,8 +6,8 @@ Runs the database summary query for the current SQL Server instance.
 ScriptType   : runner
 TargetScope  : single server
 RiskLevel    : SAFE
-Purpose      : One-row-per-database view — state, recovery model, sizes, backup
-               currency, and flag column. Call as: .\run.ps1 DatabaseSummary
+Purpose      : One row per database: issues, size, last backups and the settings
+               worth a glance. Call as: .\run.ps1 DatabaseSummary
 #>
 
 param(
