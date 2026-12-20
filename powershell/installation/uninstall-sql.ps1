@@ -13,6 +13,11 @@ Full path to SQL Server setup.exe for the version being removed.
 .PARAMETER InstanceName
 Instance to remove. If not specified, lists available instances and prompts.
 
+.PARAMETER Features
+Setup features to remove, passed to setup.exe /FEATURES (required by Setup for an uninstall).
+Default SQLENGINE removes the Database Engine for the instance. Use the feature list from
+setup.exe /ACTION=Uninstall /HELP to remove more, e.g. SQLENGINE,REPLICATION,FULLTEXT.
+
 .PARAMETER RemoveDataDirs
 Also delete data and log directories after uninstall. Prompts for each path.
 
@@ -20,8 +25,8 @@ Also delete data and log directories after uninstall. Prompts for each path.
 Show what would run without executing.
 
 .EXAMPLE
-.\admin\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe
-.\admin\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe -InstanceName SQL2022 -RemoveDataDirs
+.\powershell\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe
+.\powershell\installation\uninstall-sql.ps1 -SetupPath D:\SQL2022\setup.exe -InstanceName SQL2022 -RemoveDataDirs
 
 .NOTES
 RiskLevel   : HIGH IMPACT - removes a SQL Server instance and can delete its data directories
@@ -29,6 +34,7 @@ RiskLevel   : HIGH IMPACT - removes a SQL Server instance and can delete its dat
 param(
     [string]$SetupPath,
     [string]$InstanceName,
+    [string]$Features = 'SQLENGINE',
     [switch]$RemoveDataDirs,
     [switch]$WhatIf
 )
@@ -115,6 +121,7 @@ if ($RemoveDataDirs) {
 # ── Confirm ───────────────────────────────────────────────────────────────────
 Write-DbaLog ''
 Write-DbaLog "TARGET  : $InstanceName" 'Red'
+Write-DbaLog "FEATURES: $Features" 'Red'
 Write-DbaLog "SETUP   : $SetupPath" 'Red'
 if ($RemoveDataDirs -and $dataDirs.Count -gt 0) {
     Write-DbaLog "DATA DIRS WILL BE DELETED AFTER UNINSTALL" 'Red'
@@ -133,7 +140,7 @@ if ($confirm -ne $InstanceName) {
 }
 
 # ── Run uninstall ─────────────────────────────────────────────────────────────
-$uninstallArgs = @('/Q', '/ACTION=Uninstall', "/INSTANCENAME=$InstanceName", '/IACCEPTSQLSERVERLICENSETERMS')
+$uninstallArgs = @('/Q', '/ACTION=Uninstall', "/FEATURES=$Features", "/INSTANCENAME=$InstanceName", '/IACCEPTSQLSERVERLICENSETERMS')
 
 Write-DbaLog 'Running SQL Server setup.exe /ACTION=Uninstall...' 'Cyan'
 $proc = Start-Process -FilePath $SetupPath -ArgumentList $uninstallArgs `
@@ -159,6 +166,11 @@ if ($RemoveDataDirs -and $dataDirs.Count -gt 0) {
     Write-DbaLog 'Removing data directories...' 'Yellow'
     foreach ($dir in $dataDirs) {
         if (Test-Path $dir) {
+            $removeAnswer = Read-Host "Delete data directory '$dir'? (y/N)"
+            if ($removeAnswer -notmatch '^(?i:y|yes)$') {
+                Write-DbaLog "  Skipped: $dir" 'Yellow'
+                continue
+            }
             try {
                 Remove-Item -Path $dir -Recurse -Force
                 Write-DbaLog "  Removed: $dir" 'Green'
