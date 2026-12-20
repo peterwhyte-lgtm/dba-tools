@@ -25,6 +25,7 @@ These rules apply across the repo:
   an unavoidable precondition (e.g. traces need an existing output directory), say so in a script
   comment and/or terminal output — tell the user to create it or amend the parameter.
 - Default to `.` / localhost unless a server is explicitly supplied.
+- **Supported versions: SQL Server 2016 and later** (Peter, 2026-12-19). Scripts may use 2016+ features without a guard. Where a short note can tell a 2012/2014 reader how to get the same answer (an older DMV, a missing column), add it in the script notes or the post; never a second script.
 - Preserve the intent of the script; do not change logic unless needed for safety, correctness, or readability.
 - Prefer deterministic, readable, production-safe logic over clever shortcuts.
 - Document purpose, permissions, expected output, and when **not** to use a script.
