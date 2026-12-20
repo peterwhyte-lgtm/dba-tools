@@ -1096,7 +1096,7 @@ const CHART_HINTS={
   // Vertical bar — per-database comparisons
   'Get-DatabaseSizesAndFreeSpace':   {type:'bar',h:false, prefer:['data_size_mb','log_size_mb','free_space_mb']},
   'Get-DatabaseFreeSpaceSummary':    {type:'bar',h:true,  prefer:['TotalAllocMB','TotalUsedMB','TotalFreeMB']},
-  'Get-DatabaseIoUsage':             {type:'bar',h:false, prefer:['reads_mb','writes_mb','read_latency_ms','write_latency_ms']},
+  'Get-DatabaseIoUsage':             {type:'bar',h:false, prefer:['total_mb_read','total_mb_written','read_latency_ms','write_latency_ms']},
   'Get-TransactionLogSizeAndUsage':  {type:'bar',h:false, prefer:['log_size_mb','log_used_mb']},
   'Get-BackupCoverage':              {type:'bar',h:false, prefer:['full_backup_age_hours','diff_backup_age_hours']},
   'Get-LastDatabaseBackupTimes':     {type:'bar',h:false, prefer:['full_backup_age_hours','log_backup_age_hours']},
@@ -2060,10 +2060,10 @@ function fxChip(el){
         foreach ($fld in ($instFields | Where-Object { $svrInfo.Count -gt 0 -and $svrInfo[0].PSObject.Properties[$_] })) {
             $html += "<div class='info-card'><div class='info-label'>$($fld -replace '_',' ')</div><div class='info-val'>$(Html-Escape $svrInfo[0].$fld)</div></div>"
         }
-        $hwFields = @('os_version','cpu_count','physical_memory_mb','sqlserver_start_time')
+        $hwFields = @('os_release','logical_cpu_count','physical_memory_gb','sql_start_time')
         foreach ($fld in ($hwFields | Where-Object { $osHw.Count -gt 0 -and $osHw[0].PSObject.Properties[$_] })) {
             $raw  = $osHw[0].$fld
-            $disp = if ($fld -like '*_mb') { Fmt-Mb $raw } else { $raw -replace '\.\d{3,}$','' }
+            $disp = if ($fld -like '*_mb') { Fmt-Mb $raw } elseif ($fld -like '*_gb') { "$raw GB" } else { $raw -replace '\.\d{3,}$','' }
             $html += "<div class='info-card'><div class='info-label'>$($fld -replace '_',' ')</div><div class='info-val'>$(Html-Escape $disp)</div></div>"
         }
         $html += "</div></details>"
@@ -2139,7 +2139,7 @@ function fxChip(el){
     # ── vital signs bar ────────────────────────────────────────────────────────
     $vSessions = $sessions.Count
     $vBlocked  = $blkSess.Count
-    $vRunning  = @($sessions | Where-Object { $_.status -eq 'running' }).Count
+    $vRunning  = @($sessions | Where-Object { $_.request_status -eq 'running' }).Count
     $sessCls   = if ($vBlocked -gt 0) { 'v-crit' } elseif ($vRunning -gt 0) { 'v-ok' } else { 'v-blue' }
     $sessSub   = "$vBlocked blocked · $vRunning running"
 
@@ -2220,7 +2220,7 @@ function fxChip(el){
     # ── active sessions ─────────────────────────────────────────────────────────
     if ($sessions.Count -gt 0) {
         $blkCount = $blkSess.Count
-        $runCount = @($sessions | Where-Object { $_.status -eq 'running' }).Count
+        $runCount = @($sessions | Where-Object { $_.request_status -eq 'running' }).Count
         $html += "<hr class='section-sep'><details class='rv-section' open><summary>Active Sessions ($($sessions.Count))</summary>"
         $html += "<div class='info-card-grid'>"
         $html += "<div class='info-card'><div class='info-label'>Total connected</div><div class='info-val'>$($sessions.Count)</div></div>"
@@ -2228,7 +2228,7 @@ function fxChip(el){
         $html += "<div class='info-card'><div class='info-label'>Running requests</div><div class='info-val'>$runCount</div></div>"
         $html += "<div class='info-card'><div class='info-label'>Open transactions</div><div class='info-val'>$($openTxSess.Count)</div></div>"
         $html += "</div>"
-        $cols = @('session_id','login_name','database_name','status','blocking_session_id','open_transaction_count','command','wait_type')
+        $cols = @('session_id','login_name','database_name','session_status','request_status','blocking_session_id','open_transaction_count','wait_type')
         $avail = @($cols | Where-Object { $sessions[0].PSObject.Properties[$_] })
         if ($avail.Count -gt 0) {
             $html += "<div class='table-wrap'><table><thead><tr>"
@@ -2311,7 +2311,7 @@ function fxChip(el){
             $wCls = if ($concern -and $pct -gt 10) { 'sv sv-orange' } elseif ($concern) { 'sv sv-blue' } else { '' }
             $wDisp = if ($wCls) { "<span class='$wCls'>$(Html-Escape $w.wait_type)</span>" } else { Html-Escape $w.wait_type }
             $bar = "<span class='mini-bar-track'><span class='mini-bar-fill $(if ($pct -gt 10 -and $concern) { 'bar-warn' } elseif ($pct -gt 30) { 'bar-crit' } else { 'bar-ok' })' style='width:$([Math]::Min($pct*2,100))%'></span></span>"
-            $html += "<tr><td>$wDisp</td><td>$($w.total_wait_ms)</td><td>$($w.avg_wait_ms)</td><td>$($w.waiting_tasks_count)</td><td>$([Math]::Round($pct,1))% $bar</td></tr>"
+            $html += "<tr><td>$wDisp</td><td>$($w.wait_time_ms)</td><td>$($w.avg_wait_ms)</td><td>$($w.waiting_tasks_count)</td><td>$([Math]::Round($pct,1))% $bar</td></tr>"
         }
         $html += "</tbody></table></div></details>"
     }
