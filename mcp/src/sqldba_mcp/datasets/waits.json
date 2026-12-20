@@ -987,7 +987,7 @@
   "verdict_question": "Is This Wait Expected?",
   "matters": true,
   "when_to_ignore": "",
-  "what_to_do": "For sort spills (the most common cause): The root cause is almost always a missing index or stale statistics. A query that spills to disk is doing work it should not need to do. Identify the spilling queries from dm_exec_query_stats above Run their execution plans in SSMS with \"Include Actual Execution Plan\", look for Sort operators with a yellow warning triangle (\"Warnings: Operator used tempdb to spill data\") Check for missing indexes on the tables involved: Get Missing Indexes lists the candidates the optimiser already wanted, with example output and what each column means. Copy the T-SQL from that page and run it in SSMS, or run the Get-MissingIndexes wrapper from a clone of dba-tools. Update statistics on the involved tables If the query legitimately needs to sort large data sets (e.g. a reporting query), consider whether the result set can be reduced before sorting For tempdb I/O performance in general: Tempdb data files should be on fast storage, ideally the same SSD/NVMe tier as production data Multiple tempdb data files (one per logical processor, up to 8) reduce allocation contention, though they do not directly improve sort spill I/O For DBCC-driven IO_COMPLETION: Run DBCC CHECKDB during off-peak hours DBCC CHECKDB with PHYSICAL_ONLY is faster and generates less tempdb I/O (though it checks less)",
+  "what_to_do": "For sort spills (the most common cause): The root cause is almost always a missing index or stale statistics. A query that spills to disk is doing work it should not need to do. Identify the spilling queries from dm_exec_query_stats above Run their execution plans in SSMS with \"Include Actual Execution Plan\", look for Sort operators with a yellow warning triangle (\"Warnings: Operator used tempdb to spill data\") Check for missing indexes on the tables involved: Get Missing Indexes lists the candidates the optimiser already wanted, with example output and what each column means. Copy the T-SQL from that page and run it in SSMS, or run the Get-MissingIndexes wrapper from a clone of dba-tools. Update statistics on the involved tables If the query legitimately needs to sort large data sets (e.g. a reporting query), consider whether the result set can be reduced before sorting For tempdb I/O performance in general: Tempdb data files should be on fast storage, ideally the same SSD/NVMe tier as production data Multiple tempdb data files (one per logical processor, up to 8) reduce allocation contention, though they do not directly improve sort spill I/O For DBCC-driven IO_COMPLETION: Run DBCC CHECKDB during off-peak hours DBCC CHECKDB with PHYSICAL_ONLY is faster and lighter on the instance (though it checks less)",
   "url": "https://sqldba.blog/sql-server-wait-statistics-io-completion/"
  },
  {
@@ -1248,7 +1248,7 @@
    "LOGMGR_FLUSH"
   ],
   "title": "LOGMGR_FLUSH Wait Type in SQL Server",
-  "verdict": "Rarely on its own. It is not reported as a contention point; on our SQL Server 2025 lab it had about 1,800 waits averaging under a millisecond.",
+  "verdict": "Rarely on its own. It is not reported as a contention point; on our SQL Server 2025 lab its waits last a millisecond or two, a small fraction of the WRITELOG count.",
   "verdict_question": "Is It a Problem?",
   "matters": false,
   "when_to_ignore": "",

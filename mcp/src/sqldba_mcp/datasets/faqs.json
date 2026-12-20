@@ -37,7 +37,13 @@
  },
  {
   "question": "How big should each delete batch be?",
-  "answer": "Start at 5,000. SQL Server tries to escalate to a table lock at about 5,000 locks on one object, so staying under it keeps other sessions working on the rows you are keeping.",
+  "answer": "A few thousand rows. SQL Server tries to escalate to a table lock when one statement takes 5,000 locks on a table, so a batch of 2,000 to 4,000 stays under it and other sessions can keep working on the rows you are keeping. Go smaller on a busy table.",
+  "post_title": "Applying Data Retention Safely in SQL Server",
+  "url": "https://sqldba.blog/applying-data-retention-safely-in-sql-server/"
+ },
+ {
+  "question": "Is there a faster way than DELETE on a very large table?",
+  "answer": "If the table is partitioned on the retention date, yes. On SQL Server 2016 and later, TRUNCATE TABLE dbo.SalesOrder WITH (PARTITIONS (1)); empties a whole partition without logging each row, as long as the table and its indexes are aligned. On a table that is not partitioned, batched deletes are the safe route.",
   "post_title": "Applying Data Retention Safely in SQL Server",
   "url": "https://sqldba.blog/applying-data-retention-safely-in-sql-server/"
  },
@@ -199,7 +205,7 @@
  },
  {
   "question": "What permission does the query need?",
-  "answer": "Only with VIEW SERVER STATE permission, or VIEW SERVER PERFORMANCE STATE on SQL Server 2022 and later. Without it the query fails with a permission error.",
+  "answer": "VIEW SERVER STATE. On SQL Server 2022 and later the narrower VIEW SERVER PERFORMANCE STATE is enough. Without either, the query fails with a permission error.",
   "post_title": "Check SQL Server Connection Encryption and Protocol",
   "url": "https://sqldba.blog/check-sql-server-connection-encryption-and-protocol/"
  },
@@ -2520,8 +2526,14 @@
   "url": "https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/"
  },
  {
-  "question": "What permissions does it need?",
-  "answer": "It is read-only and needs VIEW SERVER STATE.",
+  "question": "What permissions do the scripts need?",
+  "answer": "Both are read-only and need VIEW SERVER STATE.",
+  "post_title": "DBA Scripts: Get Memory Configuration and Usage",
+  "url": "https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/"
+ },
+ {
+  "question": "Which database is using the most memory?",
+  "answer": "Run Get-MemoryConsumers, the second script on this page. Its Buffer pool database rows list the databases holding the most cached pages, with each one's share of the buffer pool.",
   "post_title": "DBA Scripts: Get Memory Configuration and Usage",
   "url": "https://sqldba.blog/dba-scripts-get-memory-configuration-and-usage/"
  },
@@ -2911,7 +2923,7 @@
  },
  {
   "question": "What permissions does it need?",
-  "answer": "Any login that can connect gets the status row with no error on a server without a distribution database, measured with a login holding nothing but CONNECT SQL. So that row is not proof the login could read replication metadata. Reading the distribution database needs access to it: MS Docs gives db_owner or replmonitor on the distribution database as the requirement for the replication monitoring procedures such as sp_replmonitorhelppublication. The same CONNECT SQL login running that procedure got: Msg 14260, Level 16, State 1 \"You do not have sufficient permission to run this command. Contact your system administrator.\"",
+  "answer": "On a server without a distribution database, a login with nothing but CONNECT SQL still gets the status row, with no error. So that row is not proof the login could read replication metadata. Reading the distribution database needs access to it: MS Docs gives db_owner or replmonitor on the distribution database as the requirement for the replication monitoring procedures such as sp_replmonitorhelppublication. Without that access the procedure fails with: Msg 14260, Level 16, State 1 \"You do not have sufficient permission to run this command. Contact your system administrator.\"",
   "post_title": "DBA Scripts: Get Replication Status",
   "url": "https://sqldba.blog/dba-scripts-get-replication-status/"
  },
@@ -4171,7 +4183,7 @@
  },
  {
   "question": "Do I need to rebuild indexes after a big delete?",
-  "answer": "Check page density, not just fragmentation. After the lab deletes, fragmentation was 0.1% or lower either way. Deleting the oldest rows from the front of the table left pages 99.4% full. Deleting half the rows spread through the table left them 49.8% full, 4,055 pages holding what about 2,000 could, and that is the case a rebuild or reorganise wins back. A fragmentation check alone will not show it: read avg_page_space_used_in_percent from sys.dm_db_index_physical_stats in SAMPLED or DETAILED mode.",
+  "answer": "Check page density, not just fragmentation. After these deletes, fragmentation was 0.1% or lower either way. Deleting the oldest rows from the front of the table left pages 99.4% full. Deleting half the rows spread through the table left them 49.8% full, 4,055 pages holding what about 2,000 could, and that is the case a rebuild or reorganise wins back. A fragmentation check alone will not show it: read avg_page_space_used_in_percent from sys.dm_db_index_physical_stats in SAMPLED or DETAILED mode.",
   "post_title": "Deleting Rows in Batches in SQL Server",
   "url": "https://sqldba.blog/deleting-rows-in-batches-in-sql-server/"
  },
@@ -4189,7 +4201,7 @@
  },
  {
   "question": "What batch size should I use for a large delete?",
-  "answer": "5,000 rows or fewer. That keeps each batch under the lock escalation point, and on the lab 5,000 and 4,000 row batches never escalated while a 10,000 row batch took a table lock. Go smaller if the table has several indexes or the log is tight.",
+  "answer": "4,000 rows is a safe default and 5,000 the ceiling. Escalation is counted in locks per table or index, not rows, so that keeps each batch under the escalation point, and here 5,000 and 4,000 row batches never escalated while a 10,000 row batch took a table lock. Go smaller if the table has several indexes or the log is tight.",
   "post_title": "Deleting Rows in Batches in SQL Server",
   "url": "https://sqldba.blog/deleting-rows-in-batches-in-sql-server/"
  },
@@ -4274,6 +4286,12 @@
  {
   "question": "Does IF EXISTS make the drop safe?",
   "answer": "No. It only suppresses the error when the object is absent. Foreign key references still block the drop with Msg 3726, permission failures still raise Msg 3701, and if the table does exist it is dropped along with its data exactly as it would be otherwise.",
+  "post_title": "DROP TABLE IF EXISTS in SQL Server",
+  "url": "https://sqldba.blog/drop-table-if-exists-in-sql-server/"
+ },
+ {
+  "question": "How do I drop a temp table if it exists?",
+  "answer": "Put DROP TABLE IF EXISTS #TempName; at the top of the script. That makes the script re-runnable in the same session, which is the most useful thing the feature does. On SQL Server 2014 or earlier, use the OBJECT_ID pattern from the Before SQL Server 2016 section above.",
   "post_title": "DROP TABLE IF EXISTS in SQL Server",
   "url": "https://sqldba.blog/drop-table-if-exists-in-sql-server/"
  },
@@ -4428,6 +4446,12 @@
   "url": "https://sqldba.blog/get-current-date-time-in-sql-server/"
  },
  {
+  "question": "Is there a NOW() or TODAY() in SQL Server?",
+  "answer": "No. NOW() and TODAY() raise Msg 195, because SQL Server does not have them. Use GETDATE() or SYSDATETIME() for the current date and time, and CAST(GETDATE() AS date) for today\u2019s date. SQL Server 2025 adds CURRENT_DATE.",
+  "post_title": "Get Current Date & Time in SQL Server",
+  "url": "https://sqldba.blog/get-current-date-time-in-sql-server/"
+ },
+ {
   "question": "What is the difference between GETDATE() and CURRENT_TIMESTAMP?",
   "answer": "None in the result. CURRENT_TIMESTAMP is the ANSI SQL name for the same datetime value.",
   "post_title": "Get Current Date & Time in SQL Server",
@@ -4488,8 +4512,14 @@
   "url": "https://sqldba.blog/get-last-database-restore-date-and-time-in-sql-server/"
  },
  {
-  "question": "The newest row is a RESTORE VERIFYONLY from the backup check job. How do I ignore it?",
-  "answer": "Filter on restore_type in the inner query, so the MAX is taken over real restores only: add WHERE restore_type <> 'V' before the GROUP BY, and the same filter to the outer msdb..restorehistory so the join cannot pick the verify row back up. Everything else ( D, I, L, and F or G for file and filegroup restores) is a real restore.",
+  "question": "Is the date when the restore started or when it finished?",
+  "answer": "When it started. Microsoft documents restore_date as the date and time of the start of the restore operation, and the table has no end time or duration column.",
+  "post_title": "Get Last Database Restore Date and Time in SQL Server",
+  "url": "https://sqldba.blog/get-last-database-restore-date-and-time-in-sql-server/"
+ },
+ {
+  "question": "The newest row is a log restore. How do I see the last full restore?",
+  "answer": "Filter on restore_type so the MAX is taken over full restores only: add WHERE restore_type = 'D' before the GROUP BY in the inner query, and the same filter to the outer msdb..restorehistory so the join cannot pick a different row back up. Use 'I' instead to find the last differential restore.",
   "post_title": "Get Last Database Restore Date and Time in SQL Server",
   "url": "https://sqldba.blog/get-last-database-restore-date-and-time-in-sql-server/"
  },
@@ -4699,19 +4729,19 @@
  },
  {
   "question": "Does turning Query Store off delete what it collected?",
-  "answer": "No. SET QUERY_STORE = OFF stops collection and keeps the data: on the lab the captured queries were still in sys.query_store_query while it was off and after it came back on. SET QUERY_STORE CLEAR is the statement that deletes it, and on the lab it took the same database to 0 queries.",
+  "answer": "No. SET QUERY_STORE = OFF stops collection and keeps the data: the captured queries are still in sys.query_store_query while it is off and after it comes back on. SET QUERY_STORE CLEAR is the statement that deletes it, and it takes the same database to 0 queries.",
   "post_title": "How to Check if Query Store Is Enabled in SQL Server",
   "url": "https://sqldba.blog/how-to-check-if-query-store-is-enabled-in-sql-server/"
  },
  {
   "question": "Query Store says READ_ONLY and nobody set that. What happened?",
-  "answer": "It switched itself, nearly always because it reached its size cap: readonly_reason in sys.database_query_store_options reads 65536 when MAX_STORAGE_SIZE_MB was hit ( MS Docs ). Give it room and put it back in one statement, ALTER DATABASE YourDatabase SET QUERY_STORE (MAX_STORAGE_SIZE_MB = 2048, OPERATION_MODE = READ_WRITE);, which read back READ_WRITE at 2048 MB on the lab. Pick a size that suits the database, and keep SIZE_BASED_CLEANUP_MODE = AUTO so it trims old data before it reaches the cap next time.",
+  "answer": "It switched itself, nearly always because it reached its size cap: readonly_reason in sys.database_query_store_options reads 65536 when MAX_STORAGE_SIZE_MB was hit ( MS Docs ). Give it room and put it back in one statement, ALTER DATABASE YourDatabase SET QUERY_STORE (MAX_STORAGE_SIZE_MB = 2048, OPERATION_MODE = READ_WRITE);, which reads back READ_WRITE at 2048 MB. Pick a size that suits the database, and keep SIZE_BASED_CLEANUP_MODE = AUTO so it trims old data before it reaches the cap next time.",
   "post_title": "How to Check if Query Store Is Enabled in SQL Server",
   "url": "https://sqldba.blog/how-to-check-if-query-store-is-enabled-in-sql-server/"
  },
  {
   "question": "Why is Query Store off on master and tempdb?",
-  "answer": "Because it cannot be turned on there. On the lab, ALTER DATABASE master SET QUERY_STORE = ON fails with Msg 12438, Cannot perform action because Query Store cannot be enabled on system database master, and tempdb gives the same error. A 0 for those two in sys.databases is expected, not a finding.",
+  "answer": "Because it cannot be turned on there. ALTER DATABASE master SET QUERY_STORE = ON fails with Msg 12438, Cannot perform action because Query Store cannot be enabled on system database master, and tempdb gives the same error. A 0 for those 2 in sys.databases is expected, not a finding.",
   "post_title": "How to Check if Query Store Is Enabled in SQL Server",
   "url": "https://sqldba.blog/how-to-check-if-query-store-is-enabled-in-sql-server/"
  },
@@ -4794,6 +4824,18 @@
   "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
  },
  {
+  "question": "How do I go back to the light theme?",
+  "answer": "Tools, Theme, Light. Or pick Use system setting and SSMS follows whatever Windows is set to, light or dark.",
+  "post_title": "Dark Mode and Themes in SSMS",
+  "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
+ },
+ {
+  "question": "Is there a dark theme in SSMS 20 or earlier?",
+  "answer": "Not a supported one. An old trick edited an SSMS config file to unhide a half-finished dark theme, and it left many panels light and was undone by updates. Install a current SSMS instead: it runs side by side with an older version, so nothing has to be removed first.",
+  "post_title": "Dark Mode and Themes in SSMS",
+  "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
+ },
+ {
   "question": "Why is one dialog still light?",
   "answer": "Microsoft is bringing dialogs into the theme a few at a time, and each SSMS update covers more of them. A light dialog is a known gap, not a broken install, and the SSMS 22 release notes list each batch of dialogs brought into the theme. Keeping SSMS updated closes them.",
   "post_title": "Dark Mode and Themes in SSMS",
@@ -4801,7 +4843,7 @@
  },
  {
   "question": "Why is the results grid still white?",
-  "answer": "It picks up the theme on the next start. Close and reopen SSMS and it comes up dark.",
+  "answer": "It picks up the theme on the next start. Close and reopen SSMS and it comes up dark. Before the restart: grid still white After the restart: grid dark",
   "post_title": "Dark Mode and Themes in SSMS",
   "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
  },
@@ -4861,7 +4903,7 @@
  },
  {
   "question": "How many tempdb data files should I have?",
-  "answer": "Setup's default is right for most servers: one data file per logical core, up to eight. Adding more than that is a response to measured allocation contention, not a starting point.",
+  "answer": "Setup's default is right for most servers: one data file per logical core, up to 8. Adding more than that is a response to measured allocation contention ( PAGELATCH_EX waits on tempdb pages ), not a starting point.",
   "post_title": "How to Move TempDB Files in SQL Server",
   "url": "https://sqldba.blog/how-to-move-tempdb-files-in-sql-server/"
  },
@@ -4906,6 +4948,12 @@
   "answer": "Yes. Databases, logins, permissions and job definitions are all unaffected. What breaks is anything that referenced the machine by name from outside: linked servers pointing at it, connection strings, DNS entries, and the Kerberos SPN.",
   "post_title": "How to Rename a Computer That Hosts SQL Server",
   "url": "https://sqldba.blog/how-to-rename-a-computer-that-hosts-sql-server/"
+ },
+ {
+  "question": "How far through is the restore?",
+  "answer": "A running restore reports its own progress. From another query window: SELECT session_id, command, percent_complete, estimated_completion_time / 60000 AS minutes_left FROM sys.dm_exec_requests WHERE command LIKE 'RESTORE%';. The estimate settles once it is a few percent in. Check Backup and Restore Progress is the full script, for backups too.",
+  "post_title": "How to Restore a Database in SQL Server",
+  "url": "https://sqldba.blog/how-to-restore-a-database-in-sql-server/"
  },
  {
   "question": "The data and log folders in the backup do not exist on this server.",
@@ -5050,6 +5098,54 @@
   "answer": "On a single machine, the Microsoft Store, because updates then look after themselves. On anything you build repeatedly, winget, because it is one line and it is already on the machine. Chocolatey and Scoop are worth it only if you already run one of them. On Windows Server 2022, the GitHub package.",
   "post_title": "Installing Windows Terminal on Windows",
   "url": "https://sqldba.blog/installing-windows-terminal-on-windows/"
+ },
+ {
+  "question": "Do I need to restart SQL Server after granting Perform Volume Maintenance Tasks?",
+  "answer": "Yes. The grant only takes effect when the service next starts, and Microsoft\u2019s own steps end with restarting the Database Engine service. Run the sys.dm_server_services check again afterwards to confirm it reads Y.",
+  "post_title": "Instant File Initialization: What It Actually Does and How to Enable It",
+  "url": "https://sqldba.blog/instant-file-initialization-what-it-does-and-how-to-enable-it/"
+ },
+ {
+  "question": "Does instant file initialization apply to the transaction log?",
+  "answer": "Before SQL Server 2022, never: every log growth is zero-filled. From SQL Server 2022, log autogrowth of 64 MB or less can skip it on every edition, without the privilege. Anything larger is still zeroed in full.",
+  "post_title": "Instant File Initialization: What It Actually Does and How to Enable It",
+  "url": "https://sqldba.blog/instant-file-initialization-what-it-does-and-how-to-enable-it/"
+ },
+ {
+  "question": "Does it work on a database with TDE?",
+  "answer": "Not for the data files. With TDE enabled, data file growth is zero-filled even when the privilege is granted. Log growths of 64 MB or less on SQL Server 2022 and later still skip the zero-fill.",
+  "post_title": "Instant File Initialization: What It Actually Does and How to Enable It",
+  "url": "https://sqldba.blog/instant-file-initialization-what-it-does-and-how-to-enable-it/"
+ },
+ {
+  "question": "Is instant file initialization a security risk?",
+  "answer": "A small one. The disk space is handed to SQL Server without being wiped, so content deleted from that disk earlier is still there until new data overwrites it. Microsoft documents that as potentially accessible by an unauthorised principal, and still recommends enabling IFI.",
+  "post_title": "Instant File Initialization: What It Actually Does and How to Enable It",
+  "url": "https://sqldba.blog/instant-file-initialization-what-it-does-and-how-to-enable-it/"
+ },
+ {
+  "question": "Do I need sysadmin to kill sessions?",
+  "answer": "No. KILL needs the ALTER ANY CONNECTION permission, which comes with sysadmin and processadmin and can also be granted on its own. Without it the statement fails with Msg 6102.",
+  "post_title": "Kill All User Sessions on a Database in SQL Server",
+  "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
+ },
+ {
+  "question": "How do I kill all connections to a database in one statement?",
+  "answer": "ALTER DATABASE [DATABASE123] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; disconnects every other session and rolls back their open transactions. The connection that ran it then holds the only slot, so do the work from that same window and finish with SET MULTI_USER.",
+  "post_title": "Kill All User Sessions on a Database in SQL Server",
+  "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
+ },
+ {
+  "question": "I killed a session and it is still showing. Is it stuck?",
+  "answer": "It is rolling back. KILL 57 WITH STATUSONLY reports how far through it is without changing anything, and killing it again does not speed it up. Get Rollback Progress lists every session in rollback with the estimated finish time.",
+  "post_title": "Kill All User Sessions on a Database in SQL Server",
+  "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
+ },
+ {
+  "question": "Why do the sessions come back as soon as I kill them?",
+  "answer": "KILL ends a session. It does not stop the application, service or Agent job behind it from reconnecting a second later. Stop whatever is reconnecting first, or use single user mode or SET OFFLINE so the database stays empty.",
+  "post_title": "Kill All User Sessions on a Database in SQL Server",
+  "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
  },
  {
   "question": "Do I grant it on every node of a cluster or availability group?",
@@ -5407,7 +5503,7 @@
  },
  {
   "question": "Does it apply to Ask mode as well as Agent mode?",
-  "answer": "Microsoft\u2019s execution context page says it covers both. On the lab, Ask mode did not run the query at all: it drafted it for me to run, with an example result of dbo. A script you run yourself from Ask mode runs in your own query window, as you, so the constitution does not apply to it. Read what you run.",
+  "answer": "Microsoft\u2019s execution context page says it covers both. Here, Ask mode did not run the query at all: it drafted it for me to run, with an example result of dbo. A script you run yourself from Ask mode runs in your own query window, as you, so the constitution does not apply to it. Read what you run.",
   "post_title": "Restrict What GitHub Copilot Can Run in SSMS (agentExecuteAsUser)",
   "url": "https://sqldba.blog/restrict-github-copilot-permissions-in-ssms/"
  },
@@ -5527,7 +5623,7 @@
  },
  {
   "question": "Does SQL Server check the database when I set it?",
-  "answer": "No, and this is the whole problem. ALTER LOGIN accepts a default database in which the login has no user at all, with no warning. The next connection attempt for that login then fails. The setting is recorded faithfully and validated only at login time.",
+  "answer": "No. ALTER LOGIN accepts a default database in which the login has no user at all, with no warning. The next connection attempt for that login then fails. The setting is only checked at login time.",
   "post_title": "Set the Default Database for a SQL Server Login",
   "url": "https://sqldba.blog/set-the-default-database-for-a-sql-server-login/"
  },
@@ -5539,13 +5635,13 @@
  },
  {
   "question": "Should I use sp_defaultdb?",
-  "answer": "No. It still ships and it still works, but it is deprecated and Microsoft has said so for years. ALTER LOGIN is the supported route, works for Windows and SQL logins alike, and is what every current script uses.",
+  "answer": "No. It still works, but it is deprecated and Microsoft says to use ALTER LOGIN instead. ALTER LOGIN is the supported route, works for Windows and SQL logins alike, and is what every current script uses.",
   "post_title": "Set the Default Database for a SQL Server Login",
   "url": "https://sqldba.blog/set-the-default-database-for-a-sql-server-login/"
  },
  {
   "question": "Why do my logins point at databases that no longer exist?",
-  "answer": "Because dropping a database does not tidy up the logins that referenced it. After the database is dropped, the login still has its name recorded as the default. That is a quiet landmine after any decommission, and the audit query above finds them in one pass.",
+  "answer": "Because dropping a database does not tidy up the logins that referenced it. After the database is dropped, the login still has its name recorded as the default. The audit query above finds them in one pass.",
   "post_title": "Set the Default Database for a SQL Server Login",
   "url": "https://sqldba.blog/set-the-default-database-for-a-sql-server-login/"
  },
@@ -5563,7 +5659,7 @@
  },
  {
   "question": "Is it safe to rely on sp_who2 if it is undocumented?",
-  "answer": "For interactive use, yes, it has been stable for decades. For anything automated or scripted, build on the documented DMVs ( sys.dm_exec_sessions, sys.dm_exec_requests ) instead. Undocumented means no compatibility promise.",
+  "answer": "For interactive use, yes, it has been stable for decades. For anything automated or scripted, build on the documented DMVs ( sys.dm_exec_sessions, sys.dm_exec_requests ) instead, as Get Active Sessions and Requests does. Undocumented means no compatibility promise.",
   "post_title": "sp_who vs sp_who2 vs sp_whoisactive in SQL Server",
   "url": "https://sqldba.blog/sp-who-vs-sp-who2-vs-sp-whoisactive/"
  },
@@ -5802,12 +5898,6 @@
   "url": "https://sqldba.blog/sql-server-alter-database-set-enable-broker-hanging/"
  },
  {
-  "question": "The command completed. Why is Database Mail still not sending?",
-  "answer": "Broker being enabled is a precondition, not the whole path. Check the mail queue itself and whether the Mail host is started, because a queue that stalled while broker was disabled does not always resume on its own. Service Broker Health and Database Mail Queue reads both in one pass.",
-  "post_title": "SQL Server: ALTER DATABASE SET ENABLE_BROKER Taking a Long Time (Fix)",
-  "url": "https://sqldba.blog/sql-server-alter-database-set-enable-broker-hanging/"
- },
- {
   "question": "Will this survive the next failover?",
   "answer": "Only on the node you ran it against, because msdb is per instance. Run it on every replica.",
   "post_title": "SQL Server: ALTER DATABASE SET ENABLE_BROKER Taking a Long Time (Fix)",
@@ -5893,7 +5983,7 @@
  },
  {
   "question": "How current is this page?",
-  "answer": "The data-checked date in the banner at the top is exact. The page is regenerated from Microsoft\u2019s published build tables after each SQL Server patch release, normally within a few days of Patch Tuesday.",
+  "answer": "The checked date at the top of the Sources section is exact. The page is regenerated from Microsoft\u2019s published build tables after each SQL Server patch release, normally within a few days of Patch Tuesday.",
   "post_title": "SQL Server Builds: Complete Version List and Support Lifecycle",
   "url": "https://sqldba.blog/sql-server-builds-complete-version-list-and-support-lifecycle/"
  },
@@ -5905,7 +5995,7 @@
  },
  {
   "question": "My version is out of support. What are my options?",
-  "answer": "Three realistic paths: upgrade to a supported version, buy Extended Security Updates where the program still runs (2014 and 2016 as of the data-checked date, 2012 has ended), or move the workload to Azure where ESUs are included. My upgrade readiness script is the place to start planning.",
+  "answer": "Three realistic paths: upgrade to a supported version, buy Extended Security Updates where the program still runs (2014 and 2016 as of the checked date under Sources, 2012 has ended), or move the workload to Azure where ESUs are included. My upgrade readiness script is the place to start planning.",
   "post_title": "SQL Server Builds: Complete Version List and Support Lifecycle",
   "url": "https://sqldba.blog/sql-server-builds-complete-version-list-and-support-lifecycle/"
  },
@@ -6067,7 +6157,7 @@
  },
  {
   "question": "Should I just raise locks to a bigger number?",
-  "answer": "No. Set it to 0 and let SQL Server manage the pool, which is what MS Docs recommends. Raising a fixed ceiling trades one arbitrary number for a slightly larger arbitrary number, and the reproduction behind this page shows why you cannot calculate a safe one: a setting of 5000 gave out between 3,000 and 3,500 rows, because the pool is shared with every other session and with the page, object and owner structures. The option is also marked for removal in a future version of SQL Server, so any value you pick now is temporary by design.",
+  "answer": "No. Set it to 0 and let SQL Server manage the pool, which is what MS Docs recommends. Raising a fixed ceiling trades one arbitrary number for a slightly larger arbitrary number, and the test above shows why you cannot calculate a safe one: a setting of 5000 gave out between 3,000 and 3,500 rows, because the pool is shared with every other session and with the page, object and owner structures. The option is also marked for removal in a future version of SQL Server, so any value you pick now is temporary by design.",
   "post_title": "SQL Server Cannot Obtain a LOCK Resource at This Time (Error 1204)",
   "url": "https://sqldba.blog/sql-server-cannot-obtain-a-lock-resource-1204/"
  },
@@ -6288,6 +6378,12 @@
   "url": "https://sqldba.blog/sql-server-configuration-manager/"
  },
  {
+  "question": "What is the path of SQL Server Configuration Manager?",
+  "answer": "C:\\Windows\\SysWOW64\\SQLServerManager17.msc for SQL Server 2025. Use 16 in place of 17 for 2022, 15 for 2019 and 14 for 2017; the table above has every version. There may also be a copy in C:\\Windows\\System32.",
+  "post_title": "SQL Server Configuration Manager: Where to Find It and What a DBA Uses It For",
+  "url": "https://sqldba.blog/sql-server-configuration-manager/"
+ },
+ {
   "question": "Where is SQL Server Configuration Manager in Windows 11?",
   "answer": "Not in the app list, because it is an MMC snap-in rather than a program. Open it by name: Win+R, SQLServerManager17.msc for SQL Server 2025, 16 for 2022, 15 for 2019. Pin it once you have found it.",
   "post_title": "SQL Server Configuration Manager: Where to Find It and What a DBA Uses It For",
@@ -6342,6 +6438,30 @@
   "url": "https://sqldba.blog/sql-server-could-not-drop-login-currently-logged-in-15434/"
  },
  {
+  "question": "Can the linked server name be different from the machine name?",
+  "answer": "Yes. @server is the name used in queries and @datasrc is the machine it connects to. Keeping the old name and changing only the data source means no code has to change.",
+  "post_title": "Could Not Find Server in sys.servers (Error 7202)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-server-in-sys-servers-7202/"
+ },
+ {
+  "question": "Do linked servers come across with a database restore?",
+  "answer": "No. They are stored at instance level, so a backup of a user database does not contain them. Script them from the old instance and create them on the new one.",
+  "post_title": "Could Not Find Server in sys.servers (Error 7202)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-server-in-sys-servers-7202/"
+ },
+ {
+  "question": "Does Msg 7202 mean the remote server is down?",
+  "answer": "No. SQL Server did not try to connect. It looked for the name in sys.servers on the local instance and stopped there. A server that is down gives a different error, after the name has been found.",
+  "post_title": "Could Not Find Server in sys.servers (Error 7202)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-server-in-sys-servers-7202/"
+ },
+ {
+  "question": "Why does a query with no linked server in it raise Msg 7202?",
+  "answer": "It has a four-part name by accident, usually an extra dot or a column added to a three-part table name. The first part is then read as a server. Count the dots in the name the message quotes.",
+  "post_title": "Could Not Find Server in sys.servers (Error 7202)",
+  "url": "https://sqldba.blog/sql-server-could-not-find-server-in-sys-servers-7202/"
+ },
+ {
   "question": "Does TRY...CATCH catch error 2812?",
   "answer": "Yes. BEGIN TRY EXEC dbo.usp_Nope; END TRY BEGIN CATCH... END CATCH catches it, and ERROR_NUMBER() returns 2812.",
   "post_title": "Could Not Find Stored Procedure (Error 2812)",
@@ -6364,6 +6484,30 @@
   "answer": "Because Object Explorer shows every database and your query runs in one. Check SELECT DB_NAME(), SCHEMA_NAME(); in the window that failed, then call it with its schema, or its full three-part name.",
   "post_title": "Could Not Find Stored Procedure (Error 2812)",
   "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
+  "question": "Do I need to restart SQL Server to clear Msg 1807?",
+  "answer": "No. The lock belongs to a session, and it goes when that session changes database, disconnects or is killed. A restart would clear it too, but it takes every other connection down with it.",
+  "post_title": "Could Not Obtain Exclusive Lock on Database \u2018model\u2019 (Error 1807)",
+  "url": "https://sqldba.blog/sql-server-could-not-obtain-exclusive-lock-on-model-1807/"
+ },
+ {
+  "question": "Is it safe to kill a session that is in model?",
+  "answer": "Check what it last ran first. KILL rolls back any open transaction in that session and disconnects it. An idle query window loses nothing but its connection.",
+  "post_title": "Could Not Obtain Exclusive Lock on Database \u2018model\u2019 (Error 1807)",
+  "url": "https://sqldba.blog/sql-server-could-not-obtain-exclusive-lock-on-model-1807/"
+ },
+ {
+  "question": "Why did the same CREATE DATABASE work a minute later?",
+  "answer": "The session that was in model left. Nothing else changed. If it comes and goes like this, look for a login that defaults to model or a tool that connects to it on a schedule.",
+  "post_title": "Could Not Obtain Exclusive Lock on Database \u2018model\u2019 (Error 1807)",
+  "url": "https://sqldba.blog/sql-server-could-not-obtain-exclusive-lock-on-model-1807/"
+ },
+ {
+  "question": "Why does Msg 1802 talk about file names?",
+  "answer": "It is the closing line when a CREATE DATABASE starts and cannot finish. When 1807 is printed above it, the cause is the lock on model and the file names are fine.",
+  "post_title": "Could Not Obtain Exclusive Lock on Database \u2018model\u2019 (Error 1807)",
+  "url": "https://sqldba.blog/sql-server-could-not-obtain-exclusive-lock-on-model-1807/"
  },
  {
   "question": "My application hit this, not a person. Same fix?",
@@ -6508,6 +6652,36 @@
   "answer": "When you have confirmed the database is meant to accept writes and is not serving as a restore or secondary copy.",
   "post_title": "SQL Server Error 3906: Writes Fail Because the Database Is Read-Only",
   "url": "https://sqldba.blog/sql-server-database-is-read-only-3906/"
+ },
+ {
+  "question": "A non-sysadmin gets a permission error calling sp_send_dbmail.",
+  "answer": "Sending needs membership of DatabaseMailUserRole in msdb, and the login needs access to a profile, either a public one or one granted with sysmail_add_principalprofile_sp. Without the role the call is refused with an EXECUTE permission error before anything is queued, so nothing shows in the queue script either.",
+  "post_title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
+ },
+ {
+  "question": "Database Mail stopped working after msdb was restored. What changed?",
+  "answer": "Usually Service Broker: the Service Broker check shows is_broker_enabled at 0. Check the profile and account too, since a restore from another server brings that server's SMTP settings with it.",
+  "post_title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
+ },
+ {
+  "question": "Do I need to restart SQL Server to fix Database Mail?",
+  "answer": "No. sysmail_stop_sp and sysmail_start_sp restart Database Mail without touching the engine, and Database Mail XPs takes effect at RECONFIGURE. The one restart that matters is the Agent service, after you change its mail profile.",
+  "post_title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
+ },
+ {
+  "question": "Do sent mail and the mail log stay in msdb forever?",
+  "answer": "Yes, until something deletes them. msdb Is Growing: Purge Backup, Job and Mail History Safely covers sysmail_delete_mailitems_sp and sysmail_delete_log_sp on a schedule.",
+  "post_title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
+ },
+ {
+  "question": "How do I resend failed Database Mail items?",
+  "answer": "There is no resend procedure. Fix the cause, confirm it with one test message, then send the failed items again with sp_send_dbmail, taking the recipients, subject and body from msdb.dbo.sysmail_faileditems. Items that are still unsent go on their own once sysmail_start_sp has run.",
+  "post_title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
  },
  {
   "question": "Can I attach the data file without the log, or rebuild the log?",
@@ -6790,6 +6964,30 @@
   "answer": "Severity 20 and above usually end the connection, so the client often reports a generic transport failure instead of the real message. That is why the error log is the first stop rather than the last.",
   "post_title": "SQL Server Errors: The Complete Guide",
   "url": "https://sqldba.blog/sql-server-errors/"
+ },
+ {
+  "question": "Do I have to rename the logical file names in the copy?",
+  "answer": "No. The copy keeps the logical names from the backup, and they only have to be unique inside one database. To rename them anyway, run ALTER DATABASE OrdersDemo_Copy MODIFY FILE (NAME = N'OrdersDemo', NEWNAME = N'OrdersDemo_Copy'); and the same for the log.",
+  "post_title": "RESTORE Fails: The File Cannot Be Overwritten (Error 1834)",
+  "url": "https://sqldba.blog/sql-server-file-cannot-be-overwritten-1834/"
+ },
+ {
+  "question": "Does WITH REPLACE fix Msg 1834?",
+  "answer": "No. The restore fails with the same messages. REPLACE lets a restore overwrite a database with a different one, but it does not let it take files that belong to another database. Use MOVE.",
+  "post_title": "RESTORE Fails: The File Cannot Be Overwritten (Error 1834)",
+  "url": "https://sqldba.blog/sql-server-file-cannot-be-overwritten-1834/"
+ },
+ {
+  "question": "Does the original database have to be offline for the copy to restore?",
+  "answer": "No. With a MOVE for every file, the restore creates the copy beside the original, which stays online and in use throughout. Taking it offline would not help either: the restore fails with the same Msg 1834.",
+  "post_title": "RESTORE Fails: The File Cannot Be Overwritten (Error 1834)",
+  "url": "https://sqldba.blog/sql-server-file-cannot-be-overwritten-1834/"
+ },
+ {
+  "question": "Why do I get Msg 1834 when the backup came from another server?",
+  "answer": "A database on this server already uses that exact path and file name. The message names the database that owns the file. The fix is the same: a MOVE to a path that is free.",
+  "post_title": "RESTORE Fails: The File Cannot Be Overwritten (Error 1834)",
+  "url": "https://sqldba.blog/sql-server-file-cannot-be-overwritten-1834/"
  },
  {
   "question": "Can I remove PRIMARY?",
@@ -7135,7 +7333,7 @@
  },
  {
   "question": "My own SSMS session on the server shows NTLM. Is that the problem?",
-  "answer": "Not on its own. A session opened on the server itself says something about that session only: on a standalone box every local connection reads NTLM (every one on the lab does, over TCP), and on a domain member a local session can go either way depending on the SPN. Run the query while the application is connected and read its rows, not yours.",
+  "answer": "Not on its own. A session opened on the server itself says something about that session only: on a standalone box every local connection reads NTLM (every one in the shot above does, over TCP), and on a domain member a local session can go either way depending on the SPN. Run the query while the application is connected and read its rows, not yours.",
   "post_title": "Kerberos vs NTLM in SQL Server: Best Practices",
   "url": "https://sqldba.blog/sql-server-kerberos-vs-ntlm/"
  },
@@ -7357,7 +7555,7 @@
  },
  {
   "question": "Is sp_help_revlogin still the right tool in 2026?",
-  "answer": "For what it does, yes, and it covers more than most people assume. Reading the source, it scripts the password hash, the SID, the default database, both password policy options, an ALTER LOGIN... DISABLE for disabled logins and a DENY CONNECT SQL where one exists. It is not deprecated and it still works. What it genuinely does not carry is DEFAULT_LANGUAGE and server role membership, and it has never claimed to handle credentials, proxies or contained users. The real risk is not the procedure. It is that people say \"we scripted the logins\" while having used something else entirely, such as SSMS Script Login as CREATE To, which emits neither the password nor the SID.",
+  "answer": "For what it does, yes, and it covers more than most people assume. Reading the source, it scripts the password hash, the SID, the default database, the default language, both password policy options, an ALTER LOGIN... DISABLE for disabled logins, a DENY CONNECT SQL where one exists and membership of the fixed server roles. It is not deprecated and it still works. What it does not carry is server-level permissions beyond CONNECT SQL and membership of user-defined server roles, and it has never claimed to handle credentials, proxies or contained users. The real risk is not the procedure. It is that people say \"we scripted the logins\" while having used something else entirely, such as SSMS Script Login as CREATE To, which emits neither the password nor the SID.",
   "post_title": "SQL Server Login Migration: What Gets Silently Left Behind",
   "url": "https://sqldba.blog/sql-server-login-migration-what-gets-left-behind/"
  },
@@ -7369,7 +7567,7 @@
  },
  {
   "question": "Should I just use dbatools Copy-DbaLogin instead?",
-  "answer": "If PowerShell against both servers is an option, it is the strongest tool for the job, and it is what most of the community now recommends: Copy-DbaLogin preserves the password hash and SID the same way, and unlike sp_help_revlogin it can carry server role memberships and server-level permissions across with it. It does not change the thesis of this post. Whichever tool produces your script, the question is still what it emits and what it silently skips. Credentials, linked server passwords and contained users sit outside every login transfer, and the checklist above is how you verify the target regardless of which tool built it.",
+  "answer": "If PowerShell against both servers is an option, it is the strongest tool for the job, and it is what most of the community now recommends: Copy-DbaLogin preserves the password hash and SID the same way, and unlike sp_help_revlogin it can carry server-level permissions and user-defined server role memberships across with it. It does not change the thesis of this post. Whichever tool produces your script, the question is still what it emits and what it silently skips. Credentials, linked server passwords and contained users sit outside every login transfer, and the checklist above is how you verify the target regardless of which tool built it.",
   "post_title": "SQL Server Login Migration: What Gets Silently Left Behind",
   "url": "https://sqldba.blog/sql-server-login-migration-what-gets-left-behind/"
  },
@@ -7573,13 +7771,13 @@
  },
  {
   "question": "How do I know synchronisation is really finished?",
-  "answer": "Look at the redo queue on the secondary rather than at a green health icon. Data that has arrived but not been applied is exactly the data that extends your failover time.",
+  "answer": "Look at the redo queue on the secondary rather than at a green health icon ( Understanding SQL Server AG Latency explains the numbers). Data that has arrived but not been applied is exactly the data that extends your failover time.",
   "post_title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
  {
   "question": "What if the new servers are in a different cluster?",
-  "answer": "Then adding replicas is not an option, because an availability group lives inside one Windows Server Failover Cluster. A distributed availability group spans two AGs on separate clusters, and migration to new hardware or a new operating system is one of the uses Microsoft names for it. It is Enterprise edition only.",
+  "answer": "Then adding replicas is not an option, because an availability group lives inside one Windows Server Failover Cluster. A distributed availability group spans 2 AGs on separate clusters, and migration to new hardware or a new operating system is one of the uses Microsoft names for it. It needs Enterprise edition on both sides. Standard edition can use one only to connect to Azure, for the Managed Instance link.",
   "post_title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
@@ -7807,7 +8005,7 @@
  },
  {
   "question": "It says it succeeded, so is there a problem?",
-  "answer": "Yes. The data is fine right now and the hardware is not. SQL Server had to retry a read because the storage returned bad data. This is the warning that arrives before 823 and 824, which are the ones that take a database offline.",
+  "answer": "Yes. The data is fine right now and the hardware is not. SQL Server had to retry a read because the storage returned bad data. This is the warning that arrives before 823 and 824, which are severity 24 and drop the connection.",
   "post_title": "A Read of the File Succeeded After Failing (Error 825, the Read-Retry Warning)",
   "url": "https://sqldba.blog/sql-server-read-retry-825/"
  },
@@ -7819,7 +8017,7 @@
  },
  {
   "question": "Why did nothing alert me?",
-  "answer": "Severity 10 is informational, so no default alert fires, no job fails and the application sees nothing. Setting an Agent alert on message 825 is the single most valuable thing in this post.",
+  "answer": "Severity 10 is informational, so no default alert fires, no job fails and the application sees nothing. An Agent alert on message 825 closes that gap, and the statement for it is under Stopping It Being Missed.",
   "post_title": "A Read of the File Succeeded After Failing (Error 825, the Read-Retry Warning)",
   "url": "https://sqldba.blog/sql-server-read-retry-825/"
  },
@@ -8737,7 +8935,7 @@
  },
  {
   "question": "What happens when it does not know something?",
-  "answer": "It says so. It tells you the topic is not in the library rather than filling the gap, and it points you at the index so you can check for yourself. Of the 48 errors it carries, 43 have a full write-up to link to and 5 do not. Those 5 still return the message text, meaning and severity, and the answer says no article exists yet, so an assistant can quote them and knows it cannot cite them.",
+  "answer": "It says so. It tells you the topic is not in the library rather than filling the gap, and it points you at the index so you can check for yourself. Of the 92 errors it carries, 88 have a full write-up to link to and 4 do not. Those 4 still return the message text, meaning and severity, and the answer says no article exists yet, so an assistant can quote them and knows it cannot cite them.",
   "post_title": "The sqldba MCP Server: Give Your AI Assistant a Verified SQL Server Reference",
   "url": "https://sqldba.blog/sqldba-mcp-server/"
  },
@@ -8820,14 +9018,8 @@
   "url": "https://sqldba.blog/ssms-execution-timeout-expired/"
  },
  {
-  "question": "Does it replace fixing the query?",
-  "answer": "No. A hint pins one behaviour of the optimizer and stays pinned when the data changes. Use it to buy time, then fix the cause and remove it.",
-  "post_title": "SSMS Query Hint Recommendation Tool: Let SSMS Find the Hint",
-  "url": "https://sqldba.blog/ssms-query-hint-recommendation-tool/"
- },
- {
-  "question": "Is it safe to run on production?",
-  "answer": "It runs the query repeatedly for up to the whole time budget, so it adds real load. Use a restored copy where you can. If production is the only place the problem shows, keep the time budget short and run it outside busy hours.",
+  "question": "What if no hint clears the minimum improvement?",
+  "answer": "Then a hint is not the fix for this query. Lower the minimum improvement percentage to see whether anything helps at all, and if every row is still skipped or under the bar, look at the plan itself: missing indexes, stale statistics and implicit conversions are not things a hint can repair.",
   "post_title": "SSMS Query Hint Recommendation Tool: Let SSMS Find the Hint",
   "url": "https://sqldba.blog/ssms-query-hint-recommendation-tool/"
  },
@@ -8839,13 +9031,7 @@
  },
  {
   "question": "Which SSMS version has the Query Hint Recommendation Tool?",
-  "answer": "SSMS 22. It was a preview at the 22.0 release and has been generally available since 22.4.1. Install and Update SSMS gets you onto the current release.",
-  "post_title": "SSMS Query Hint Recommendation Tool: Let SSMS Find the Hint",
-  "url": "https://sqldba.blog/ssms-query-hint-recommendation-tool/"
- },
- {
-  "question": "Why is it not in my Tools menu?",
-  "answer": "It is an optional component. In the Visual Studio Installer, Modify your SSMS 22 installation, and on the Individual components tab tick Query Hint Recommendation Tool under Code tools. Reopen SSMS afterwards.",
+  "answer": "SSMS 22. Earlier versions do not have it, and on 22 it still has to be added as a component. Install and Update SSMS gets you onto the current release.",
   "post_title": "SSMS Query Hint Recommendation Tool: Let SSMS Find the Hint",
   "url": "https://sqldba.blog/ssms-query-hint-recommendation-tool/"
  },
@@ -9151,7 +9337,13 @@
  },
  {
   "question": "Is there another way to copy a table with no rows?",
-  "answer": "SELECT TOP (0) * INTO dbo.copy FROM dbo.source; does the same job and reads more plainly. On the lab it produced 0 rows and kept the IDENTITY property, the same as WHERE 1=2. Neither copies indexes or constraints.",
+  "answer": "SELECT TOP (0) * INTO dbo.copy FROM dbo.source; does the same job and reads more plainly. It produces 0 rows and keeps the IDENTITY property, the same as WHERE 1=2. Neither copies indexes or constraints.",
+  "post_title": "Understanding WHERE 1=1 and WHERE 1=2 in SQL Queries",
+  "url": "https://sqldba.blog/understanding-where-1-1-and-where-1-2-in-sql/"
+ },
+ {
+  "question": "What does WHERE 1=2 mean in SQL?",
+  "answer": "It is always false, so the query returns no rows and does not read the table. Combined with SELECT... INTO, it copies a table\u2019s columns and nothing else.",
   "post_title": "Understanding WHERE 1=1 and WHERE 1=2 in SQL Queries",
   "url": "https://sqldba.blog/understanding-where-1-1-and-where-1-2-in-sql/"
  },
@@ -9313,13 +9505,13 @@
  },
  {
   "question": "The database says RESTORING but nobody is restoring anything. Why?",
-  "answer": "Almost always because a restore was run with NORECOVERY, which deliberately leaves the database ready for more log backups to be applied. It will sit there indefinitely until someone finishes the sequence with RESTORE DATABASE \u2026 WITH RECOVERY.",
+  "answer": "Usually because a restore was run with NORECOVERY, which deliberately leaves the database ready for more log backups to be applied. It will sit there indefinitely until someone finishes the sequence with RESTORE DATABASE \u2026 WITH RECOVERY.",
   "post_title": "Why Is the Database in \u201cIn Recovery\u201d Mode?",
   "url": "https://sqldba.blog/why-is-the-database-in-in-recovery-mode/"
  },
  {
   "question": "What is the difference between RECOVERING and RECOVERY_PENDING?",
-  "answer": "RECOVERING means recovery is running. RECOVERY_PENDING means SQL Server could not start it, usually because a data or log file it needs is missing or unreadable. Waiting fixes the first and does nothing whatsoever for the second, which is why reading state_desc before acting matters so much.",
+  "answer": "RECOVERING means recovery is running. RECOVERY_PENDING means SQL Server could not start it, usually because a data or log file it needs is missing or unreadable. Waiting fixes the first and does nothing for the second, which is why you read state_desc before acting.",
   "post_title": "Why Is the Database in \u201cIn Recovery\u201d Mode?",
   "url": "https://sqldba.blog/why-is-the-database-in-in-recovery-mode/"
  },
@@ -9331,13 +9523,13 @@
  },
  {
   "question": "Do I need to stop SQL Server first?",
-  "answer": "The upgrade will handle the services, but stopping Agent first is recommended so jobs do not fire during the restart sequence and leave you diagnosing two problems at once.",
+  "answer": "The upgrade will handle the services, but stopping Agent first is recommended so jobs do not fire during the restart sequence and leave you diagnosing 2 problems at once.",
   "post_title": "Windows Server OS Upgrade Runbook for SQL Server",
   "url": "https://sqldba.blog/windows-server-os-upgrade-runbook-for-sql-server/"
  },
  {
   "question": "Is an in-place Windows upgrade safe under SQL Server?",
-  "answer": "It is supported on specific paths, and two checks decide it: the Windows upgrade path itself, and whether your SQL Server version is supported on the new OS at all. Windows Server 2025 starts at SQL Server 2019. What makes it risky is not the upgrade itself but doing it without a verified backup and a rollback you have thought through.",
+  "answer": "It is supported on specific paths, and 2 checks decide it: the Windows upgrade path itself, and whether your SQL Server version is supported on the new OS at all. Windows Server 2025 starts at SQL Server 2019. What makes it risky is not the upgrade itself but doing it without a verified backup and a rollback you have thought through.",
   "post_title": "Windows Server OS Upgrade Runbook for SQL Server",
   "url": "https://sqldba.blog/windows-server-os-upgrade-runbook-for-sql-server/"
  },

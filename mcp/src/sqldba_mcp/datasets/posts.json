@@ -41,12 +41,12 @@
  },
  {
   "title": "Check SQL Server Connection Encryption and Protocol",
-  "lead": "Query sys.dm_exec_connections: encrypt_option is TRUE or FALSE for what is actually on the wire, net_transport is the protocol, and auth_scheme is SQL, NTLM or KERBEROS.",
+  "lead": "This post covers how to check whether connections to SQL Server are encrypted, which protocol each one is using, and how each login was authenticated.",
   "url": "https://sqldba.blog/check-sql-server-connection-encryption-and-protocol/"
  },
  {
   "title": "Check When SQL Server Was Last Restarted",
-  "lead": "Knowing when SQL Server last restarted is one of the simplest checks a DBA can perform, and one of the most useful.",
+  "lead": "To check when SQL Server last restarted, query sqlserver_start_time in sys.dm_os_sys_info.",
   "url": "https://sqldba.blog/check-when-sql-server-was-last-restarted/"
  },
  {
@@ -73,6 +73,11 @@
   "title": "DBA Scripts: Backups and Recovery",
   "lead": "Backup and recovery is the one area of SQL Server administration where \"probably fine\" isn't good enough, a backup you haven't verified restores is a belief, not a backup.",
   "url": "https://sqldba.blog/dba-scripts-backups-and-recovery/"
+ },
+ {
+  "title": "DBA Scripts: Blocked Process Report",
+  "lead": "Blocking that has cleared leaves nothing behind. Three scripts turn on the SQL Server blocked process report, read every report back as one row, and turn it off again.",
+  "url": "https://sqldba.blog/dba-scripts-blocked-process-report/"
  },
  {
   "title": "DBA Scripts: Blocking and Locking",
@@ -121,7 +126,7 @@
  },
  {
   "title": "DBA Scripts: The Complete Guide",
-  "lead": "The DBA Scripts series covers backups, blocking, indexes, SQL Agent, query performance, extended events tracing, server inventory, and security, organized into eight areas of the job.",
+  "lead": "Looking for one script by name?",
   "url": "https://sqldba.blog/dba-scripts-complete-guide/"
  },
  {
@@ -991,7 +996,7 @@
  },
  {
   "title": "How to Check Listening Ports on Windows",
-  "lead": "An application cannot connect, and before you look at firewalls, DNS or logins you need one fact: is SQL Server listening on this machine, and on which port?",
+  "lead": "To check listening ports on Windows, run Get-NetTCPConnection -State Listen in PowerShell, or netstat -ano | findstr LISTENING on builds too old for the cmdlets.",
   "url": "https://sqldba.blog/how-to-check-listening-ports-on-windows/"
  },
  {
@@ -1011,7 +1016,7 @@
  },
  {
   "title": "Dark Mode and Themes in SSMS",
-  "lead": "Dark mode is what DBAs were hoping for in SQL Server Management Studio for a long time.",
+  "lead": "To turn on dark mode in SSMS, open Tools, point at Theme and pick Dark.",
   "url": "https://sqldba.blog/how-to-enable-dark-mode-in-ssms/"
  },
  {
@@ -1026,7 +1031,7 @@
  },
  {
   "title": "How to Kill a SPID in SQL Server",
-  "lead": "In SQL Server, every connection to the database engine is assigned a Session Process ID, commonly known as a SPID.",
+  "lead": "To kill a SPID in SQL Server, run KILL followed by the session id, for example KILL 69;.",
   "url": "https://sqldba.blog/how-to-kill-a-spid-in-sql-server/"
  },
  {
@@ -1036,7 +1041,7 @@
  },
  {
   "title": "How to Open PowerShell as Administrator on Windows",
-  "lead": "Running PowerShell as Administrator is required for many system-level tasks such as configuring Windows, installing software, or running administrative scripts.",
+  "lead": "To open PowerShell as Administrator, press the Windows key, type PowerShell and choose Run as administrator.",
   "url": "https://sqldba.blog/how-to-open-powershell-as-administrator-on-windows/"
  },
  {
@@ -1046,7 +1051,7 @@
  },
  {
   "title": "How to Restore a Database in SQL Server",
-  "lead": "You have a.bak and a database to bring back, or a copy to stand up on another server.",
+  "lead": "Restoring a database in SQL Server takes a backup file (a.bak ) and turns it back into a working database, either over the one you lost or as a copy on another server.",
   "url": "https://sqldba.blog/how-to-restore-a-database-in-sql-server/"
  },
  {
@@ -1056,7 +1061,7 @@
  },
  {
   "title": "How to Show Line Numbers in SSMS",
-  "lead": "\u26a1 Tools \u2192 Options, search for \u201cline numbers\u201d, and tick Line numbers.",
+  "lead": "Line numbers sit down the left margin of every query window in SSMS 21 and later, with nothing to switch on ( Install and Update SSMS if you are on an older version).",
   "url": "https://sqldba.blog/how-to-show-line-numbers-in-ssms/"
  },
  {
@@ -1076,7 +1081,7 @@
  },
  {
   "title": "Instant File Initialization: What It Actually Does and How to Enable It",
-  "lead": "Instant File Initialization is one of the few SQL Server settings that's genuinely free performance: no license cost and no downside for the overwhelming majority of installs.",
+  "lead": "A restore or a data file growth that takes far longer than the disk should need is often SQL Server writing zeros across the new space before it will use it.",
   "url": "https://sqldba.blog/instant-file-initialization-what-it-does-and-how-to-enable-it/"
  },
  {
@@ -1086,7 +1091,7 @@
  },
  {
   "title": "Kill All User Sessions on a Database in SQL Server",
-  "lead": "When you need to drop, restore, or change database settings, active user sessions often get in the way.",
+  "lead": "DROP DATABASE fails with Msg 3702, a restore stops with Msg 3101, or an ALTER DATABASE sits there and never finishes.",
   "url": "https://sqldba.blog/kill-all-user-sessions-on-a-database-in-sql-server/"
  },
  {
@@ -1335,9 +1340,19 @@
   "url": "https://sqldba.blog/sql-server-could-not-drop-login-currently-logged-in-15434/"
  },
  {
+  "title": "Could Not Find Server in sys.servers (Error 7202)",
+  "lead": "Msg 7202 means the first part of a four-part name is not a linked server on this instance. Check sys.servers, find the code that expects it, and add it.",
+  "url": "https://sqldba.blog/sql-server-could-not-find-server-in-sys-servers-7202/"
+ },
+ {
   "title": "Could Not Find Stored Procedure (Error 2812)",
   "lead": "Could not find stored procedure: the wrong database, the missing schema, and the name SQL Server actually looked for, with a query that finds it anywhere.",
   "url": "https://sqldba.blog/sql-server-could-not-find-stored-procedure-2812/"
+ },
+ {
+  "title": "Could Not Obtain Exclusive Lock on Database \u2018model\u2019 (Error 1807)",
+  "lead": "CREATE DATABASE fails with Msg 1807 when another session is connected to model. Find the session with sys.dm_tran_locks, clear it, and create the database.",
+  "url": "https://sqldba.blog/sql-server-could-not-obtain-exclusive-lock-on-model-1807/"
  },
  {
   "title": "CREATE DATABASE Permission Denied (Error 262)",
@@ -1363,6 +1378,11 @@
   "title": "SQL Server Error 3906: Writes Fail Because the Database Is Read-Only",
   "lead": "Msg 3906 means SQL Server considers the target database read-only. Check its state and recovery role before changing it. A log-shipping secondary may be read-only by design.",
   "url": "https://sqldba.blog/sql-server-database-is-read-only-3906/"
+ },
+ {
+  "title": "SQL Server Database Mail Not Sending: What to Check, in Order",
+  "lead": "sp_send_dbmail said Mail queued and nothing arrived. Find the message in the queue, then follow its status to the event log, the account, the external program or the Agent side.",
+  "url": "https://sqldba.blog/sql-server-database-mail-not-sending/"
  },
  {
   "title": "Database Marked SUSPECT (Error 926): EMERGENCY, CHECKDB, or the Backup",
@@ -1423,6 +1443,11 @@
   "title": "SQL Server Errors: The Complete Guide",
   "lead": "Every entry here is a message somebody pasted into a search box while something was broken.",
   "url": "https://sqldba.blog/sql-server-errors/"
+ },
+ {
+  "title": "RESTORE Fails: The File Cannot Be Overwritten (Error 1834)",
+  "lead": "Restoring a copy of a database on the same server fails with Msg 1834 and Msg 3156. Read the logical names with RESTORE FILELISTONLY, then restore WITH MOVE.",
+  "url": "https://sqldba.blog/sql-server-file-cannot-be-overwritten-1834/"
  },
  {
   "title": "The Filegroup Cannot Be Removed Because It Is Not Empty (Error 5042)",
@@ -1556,7 +1581,7 @@
  },
  {
   "title": "SQL Server Migration Runbook: Availability Groups and Failover Clusters",
-  "lead": "Migrating a highly available instance is not one job, it is two different jobs that people frequently confuse.",
+  "lead": "Migrating a highly available instance is not one job, it is 2 different jobs that people frequently confuse.",
   "url": "https://sqldba.blog/sql-server-migration-runbook-availability-groups-and-clusters/"
  },
  {
@@ -2191,7 +2216,7 @@
  },
  {
   "title": "LCK_M_SCH_M Wait Type in SQL Server",
-  "lead": "\u26a1 LCK_M_SCH_M is DDL waiting for a schema modification lock, and while it waits, new queries on the same table queue up behind it.",
+  "lead": "LCK_M_SCH_M is DDL waiting for a schema modification lock, and while it waits, new queries on the same table queue up behind it.",
   "url": "https://sqldba.blog/sql-server-wait-lck-m-sch-m/"
  },
  {
@@ -2756,7 +2781,7 @@
  },
  {
   "title": "LCK_M_X, LCK_M_S, and LCK_M_U Wait Types in SQL Server",
-  "lead": "\u26a1 An LCK_M_* wait is a session stuck behind a lock another session holds, and one open transaction is usually behind the whole pile-up.",
+  "lead": "An LCK_M_* wait is a session stuck behind a lock another session holds, and one open transaction is usually behind the whole pile-up.",
   "url": "https://sqldba.blog/sql-server-wait-statistics-lock-waits/"
  },
  {
@@ -3011,7 +3036,7 @@
  },
  {
   "title": "Understanding WHERE 1=1 and WHERE 1=2 in SQL Queries",
-  "lead": "\u26a1 Neither changes the plan or the speed of a query.",
+  "lead": "You have opened someone else's script and found WHERE 1=1 or WHERE 1=2 in it.",
   "url": "https://sqldba.blog/understanding-where-1-1-and-where-1-2-in-sql/"
  },
  {
@@ -3036,7 +3061,7 @@
  },
  {
   "title": "What WITH (NOLOCK) Actually Does in SQL Server",
-  "lead": "Almost every SQL Server developer has copied WITH (NOLOCK) onto the end of a query at some point, usually because someone said it \"makes queries faster\" or \"avoids blocking.\" Both of those things are technically true.",
+  "lead": "WITH (NOLOCK) is a table hint that reads rows without taking shared locks and without waiting behind other transactions\u2019 data locks, which is why it can return data that was never committed.",
   "url": "https://sqldba.blog/what-with-nolock-actually-does-in-sql-server/"
  },
  {
@@ -3056,7 +3081,7 @@
  },
  {
   "title": "Why Is the Database in \u201cIn Recovery\u201d Mode?",
-  "lead": "A database stuck in Recovery mode usually shows up at the worst possible time: after a restart, a restore, or an unexpected shutdown.",
+  "lead": "A database showing (In Recovery) in SSMS is running crash recovery: SQL Server is working through the transaction log so the database comes back consistent after a restart, a restore or an unexpected shutdown.",
   "url": "https://sqldba.blog/why-is-the-database-in-in-recovery-mode/"
  },
  {
